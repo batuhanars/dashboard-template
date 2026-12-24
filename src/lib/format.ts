@@ -1,8 +1,7 @@
 import dayjs from 'dayjs'
 import 'dayjs/locale/tr'
+import { i18n } from '@/lib/i18n'
 import type { Granularity } from '@/types/api'
-
-dayjs.locale('tr')
 
 export function formatCurrency(amount: number, currency = 'TRY'): string {
   const locale = currency === 'USD' ? 'en-US' : currency === 'EUR' ? 'de-DE' : 'tr-TR'
@@ -18,9 +17,10 @@ export function formatNumber(value: number): string {
   return new Intl.NumberFormat('tr-TR').format(value)
 }
 
+/** Seçili dilde yazar; şablonda çağrıldığında dil değişince kendiliğinden yenilenir. */
 export function formatDate(dateStr: string | null | undefined): string {
   if (!dateStr) return '—'
-  return dayjs(dateStr).format('DD MMM YYYY')
+  return dayjs(dateStr).locale(i18n.global.locale.value).format('DD MMM YYYY')
 }
 
 export function formatDateShort(dateStr: string | null | undefined): string {

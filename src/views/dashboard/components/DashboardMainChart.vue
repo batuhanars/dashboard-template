@@ -29,7 +29,8 @@ const chartData = computed<ChartData<'line'>>(() => {
     datasets: [
       {
         label: t('dashboard.chart.currentPeriod'),
-        data: current,
+        // Kopya: Chart.js dizilere dinleyici ekler, sorgu verisi ise salt okunurdur
+        data: [...current],
         borderColor: series1,
         backgroundColor: `${series1}1a`,
         pointBackgroundColor: series1,
@@ -43,7 +44,7 @@ const chartData = computed<ChartData<'line'>>(() => {
       },
       {
         label: t('dashboard.chart.previousPeriod'),
-        data: series?.previous ?? [],
+        data: [...(series?.previous ?? [])],
         borderColor: muted,
         backgroundColor: muted,
         pointBorderColor: surface,
