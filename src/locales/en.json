@@ -22,7 +22,8 @@
     "previousPage": "Previous page",
     "nextPage": "Next page",
     "retry": "Try again",
-    "close": "Close"
+    "close": "Close",
+    "noData": "No data"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -38,7 +39,8 @@
     "uiKitFeedback": "Alerts & Feedback",
     "uiKitForms": "Buttons & Forms",
     "uiKitWidgets": "Widgets",
-    "uiKitCalendar": "Calendar"
+    "uiKitCalendar": "Calendar",
+    "uiKitMaps": "Maps"
   },
   "auth": {
     "login": {
@@ -600,6 +602,34 @@
         "measurement": "Site survey",
         "delivery": "Prepare delivery",
         "subscription": "Renew subscription"
+      }
+    },
+    "maps": {
+      "description": "Sales, customers and orders by province. Needs no internet connection or map service.",
+      "provinces": "Map of Türkiye by province",
+      "provincesDesc": "Click a province for details",
+      "mapLabel": "Map of {metric} by province",
+      "metric": {
+        "revenue": "Sales",
+        "customers": "Customers",
+        "orders": "Orders"
+      },
+      "detail": "Province details",
+      "choose": "Choose a province",
+      "emptyDetail": "Pick a province from the map or the list",
+      "rank": "Rank {rank} · {share} share",
+      "top": "Top provinces",
+      "topDesc": "Ranked by the selected metric",
+      "regions": "Regions",
+      "regionsDesc": "Click to focus the map and list on a region",
+      "region": {
+        "marmara": "Marmara",
+        "aegean": "Aegean",
+        "mediterranean": "Mediterranean",
+        "centralAnatolia": "Central Anatolia",
+        "blackSea": "Black Sea",
+        "easternAnatolia": "Eastern Anatolia",
+        "southeasternAnatolia": "Southeastern Anatolia"
       }
     }
   }

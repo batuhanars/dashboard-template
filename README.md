@@ -11,7 +11,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
-- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form, hazır kart ve takvim örnekleri
+- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form, hazır kart, takvim ve Türkiye il haritası örnekleri
 - **Animasyonlu veriler** — sayılar ve grafikler açılışta ve filtre değişiminde baştan oynar (`prefers-reduced-motion` desteklenir)
 - **Type-safe** — TypeScript strict, Zod şemaları, VeeValidate form validasyonu
 
@@ -96,6 +96,12 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | Dark | Light |
 |------|-------|
 | ![UI Kit: Takvim (dark)](docs/ui-kit-calendar-dark.webp) | ![UI Kit: Takvim (light)](docs/ui-kit-calendar-light.webp) |
+
+**UI Kit: Harita**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Harita (dark)](docs/ui-kit-maps-dark.webp) | ![UI Kit: Harita (light)](docs/ui-kit-maps-light.webp) |
 
 **Giriş**
 
@@ -200,7 +206,7 @@ src/
     ├── dashboard/             # DashboardView
     ├── users/                 # UsersListView · UserDetailView
     ├── settings/              # SettingsView
-    └── ui-kit/                # Bileşen vitrini (6 sayfa)
+    └── ui-kit/                # Bileşen vitrini (7 sayfa)
 ```
 
 ## Özelleştirme
@@ -254,3 +260,5 @@ location / {
 ## Lisans
 
 MIT
+
+İl sınırları [Natural Earth](https://www.naturalearthdata.com/) verisinden alınmıştır (kamu malı).

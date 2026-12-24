@@ -76,6 +76,12 @@ const router = createRouter({
               component: () => import('@/views/ui-kit/UiKitCalendarView.vue'),
               meta: { requiresAuth: true, titleKey: 'nav.uiKitCalendar' },
             },
+            {
+              path: 'maps',
+              name: 'ui-kit-maps',
+              component: () => import('@/views/ui-kit/UiKitMapsView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.uiKitMaps' },
+            },
           ],
         },
       ],

@@ -22,7 +22,8 @@
     "previousPage": "Önceki sayfa",
     "nextPage": "Sonraki sayfa",
     "retry": "Tekrar dene",
-    "close": "Kapat"
+    "close": "Kapat",
+    "noData": "Veri yok"
   },
   "nav": {
     "dashboard": "Gösterge Paneli",
@@ -38,7 +39,8 @@
     "uiKitFeedback": "Uyarı ve Bildirim",
     "uiKitForms": "Buton ve Form",
     "uiKitWidgets": "Hazır Kartlar",
-    "uiKitCalendar": "Takvim"
+    "uiKitCalendar": "Takvim",
+    "uiKitMaps": "Harita"
   },
   "auth": {
     "login": {
@@ -600,6 +602,34 @@
         "measurement": "Keşif randevusu",
         "delivery": "Teslimat hazırlığı",
         "subscription": "Abonelik yenileme"
+      }
+    },
+    "maps": {
+      "description": "İllere göre satış, müşteri ve sipariş dağılımı. İnternet bağlantısı veya harita servisi istemez.",
+      "provinces": "Türkiye il haritası",
+      "provincesDesc": "Ayrıntı için bir ile tıklayın",
+      "mapLabel": "İllere göre {metric} haritası",
+      "metric": {
+        "revenue": "Satış",
+        "customers": "Müşteri",
+        "orders": "Sipariş"
+      },
+      "detail": "İl ayrıntısı",
+      "choose": "İl seçin",
+      "emptyDetail": "Haritadan veya listeden bir il seçin",
+      "rank": "{rank}. sırada · Payı {share}",
+      "top": "Öne çıkan iller",
+      "topDesc": "Seçili ölçüye göre sıralı",
+      "regions": "Bölgeler",
+      "regionsDesc": "Tıklayınca harita ve liste o bölgeye odaklanır",
+      "region": {
+        "marmara": "Marmara",
+        "aegean": "Ege",
+        "mediterranean": "Akdeniz",
+        "centralAnatolia": "İç Anadolu",
+        "blackSea": "Karadeniz",
+        "easternAnatolia": "Doğu Anadolu",
+        "southeasternAnatolia": "Güneydoğu Anadolu"
       }
     }
   }

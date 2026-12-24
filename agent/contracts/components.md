@@ -87,6 +87,24 @@ defineProps<{
 
 **Animasyon:** Kart mount olunca oynar. Veri değişince baştan oynatmak için karta `:key` ver (bkz. `useDashboardSummary` → `viewKey`). Grafik kapsayıcısı `chart-frame` sınıfını kullanmalı; küsuratlı genişlik Chart.js'in açılış animasyonunu iptal eder.
 
+## TurkeyMap — `components/shared/TurkeyMap.vue`
+
+Türkiye il haritası (SVG, dış servis istemez). İl verisi: `lib/turkey-provinces.ts`.
+
+```ts
+props: {
+  values: Record<number, number>       // plaka kodu → değer; eksik il "veri yok" renginde
+  label: string                        // ekran okuyucu etiketi
+  format?: (value: number) => string
+  highlighted?: number[] | null        // verilirse diğer iller soluklaşır
+}
+v-model:selected: number | null        // seçili plaka
+```
+
+Renkler `--chart-1` tonlarıdır; iller değerlerine göre eşit kalabalıkta 5 gruba ayrılır. İller klavyeyle gezilmez, bu yüzden yanına bir seçim kutusu koy (bkz. `MapsDetail`).
+
+---
+
 ## FormField — `components/shared/FormField.vue`
 
 VeeValidate + shadcn input için ince sarmalı. Label + input + hata mesajı düzenini standartlaştırır.
