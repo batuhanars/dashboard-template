@@ -78,3 +78,13 @@ const { theme, isDark } = storeToRefs(ui)
 
 - `[Serbest]` İç yardımcı computed/fonksiyon eklenebilir.
 - `[Serbest]` `theme`'e ileride `'system'` eklenebilir — ama M1 kapsamında sadece `light|dark`. Eklenecekse PM'e sor.
+
+---
+
+## useCalendarStore — `src/stores/calendar.ts`
+
+UI Kit takviminin etkinlikleri ve hatırlatıcıları. Tipler ve tarih hesapları `src/lib/calendar.ts` içindedir.
+
+- Veri örnektir (`src/lib/mocks/data/calendar.ts`) ve bellekte tutulur; sayfa yenilenince sıfırlanır. Gerçek projede `events` ile ekleme/güncelleme/silme fonksiyonları API'ye bağlanır.
+- Hatırlatıcılar 15 saniyede bir denetlenir ve toast olarak gösterilir. Store ilk kez takvim sayfasında oluşur; sonrasında oturum açıkken her sayfada çalışır.
+- `moveEvent` ve `removeEvent` için geri alma: önceki kayıtla `restoreEvent(previous)`.

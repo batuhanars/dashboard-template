@@ -37,7 +37,8 @@
     "uiKitTables": "Tablolar",
     "uiKitFeedback": "Uyarı ve Bildirim",
     "uiKitForms": "Buton ve Form",
-    "uiKitWidgets": "Hazır Kartlar"
+    "uiKitWidgets": "Hazır Kartlar",
+    "uiKitCalendar": "Takvim"
   },
   "auth": {
     "login": {
@@ -537,6 +538,68 @@
         "reports": "Temel raporlar",
         "export": "Dışa aktarma",
         "support": "Öncelikli destek"
+      }
+    },
+    "calendar": {
+      "description": "Etkinlik, görev ve hatırlatıcılar için ay, hafta ve gün görünümlü takvim.",
+      "view": {
+        "month": "Ay",
+        "week": "Hafta",
+        "day": "Gün"
+      },
+      "today": "Bugün",
+      "previous": "Önceki dönem",
+      "next": "Sonraki dönem",
+      "new": "Yeni etkinlik",
+      "more": "+{n} daha",
+      "upcoming": "Yaklaşanlar",
+      "categories": "Etkinlik türleri",
+      "empty": "Etkinlik yok",
+      "category": {
+        "meeting": "Toplantı",
+        "task": "Görev",
+        "reminder": "Hatırlatıcı"
+      },
+      "newTitle": "Yeni etkinlik",
+      "editTitle": "Etkinliği düzenle",
+      "formDesc": "Hatırlatmalar panel açıkken ekranda belirir.",
+      "endAfterStart": "Bitiş, başlangıçtan sonra olmalıdır",
+      "field": {
+        "title": "Başlık",
+        "titlePlaceholder": "Örn. Müşteri görüşmesi",
+        "category": "Tür",
+        "date": "Tarih",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "reminder": "Hatırlatma",
+        "note": "Not"
+      },
+      "reminder": {
+        "0": "Başladığında",
+        "10": "10 dakika önce",
+        "30": "30 dakika önce",
+        "60": "1 saat önce",
+        "1440": "1 gün önce",
+        "none": "Hatırlatma yok"
+      },
+      "reminderToast": "Hatırlatma: {time} başlangıçlı",
+      "added": "Etkinlik eklendi",
+      "updated": "Etkinlik güncellendi",
+      "moved": "Etkinlik taşındı",
+      "deleted": "Etkinlik silindi",
+      "sample": {
+        "monthlyReport": "Aylık rapor",
+        "customerVisit": "Müşteri ziyareti",
+        "invoice": "Fatura ödemesi",
+        "designReview": "Tasarım incelemesi",
+        "stockCount": "Stok sayımı",
+        "teamMeeting": "Ekip toplantısı",
+        "proposal": "Teklif hazırlığı",
+        "callSupplier": "Tedarikçiyi ara",
+        "demo": "Ürün tanıtımı",
+        "measurement": "Keşif randevusu",
+        "delivery": "Teslimat hazırlığı",
+        "subscription": "Abonelik yenileme"
       }
     }
   }

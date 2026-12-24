@@ -37,7 +37,8 @@
     "uiKitTables": "Tables",
     "uiKitFeedback": "Alerts & Feedback",
     "uiKitForms": "Buttons & Forms",
-    "uiKitWidgets": "Widgets"
+    "uiKitWidgets": "Widgets",
+    "uiKitCalendar": "Calendar"
   },
   "auth": {
     "login": {
@@ -537,6 +538,68 @@
         "reports": "Basic reports",
         "export": "Data export",
         "support": "Priority support"
+      }
+    },
+    "calendar": {
+      "description": "Calendar with month, week and day views for events, tasks and reminders.",
+      "view": {
+        "month": "Month",
+        "week": "Week",
+        "day": "Day"
+      },
+      "today": "Today",
+      "previous": "Previous period",
+      "next": "Next period",
+      "new": "New event",
+      "more": "+{n} more",
+      "upcoming": "Upcoming",
+      "categories": "Event types",
+      "empty": "No events",
+      "category": {
+        "meeting": "Meeting",
+        "task": "Task",
+        "reminder": "Reminder"
+      },
+      "newTitle": "New event",
+      "editTitle": "Edit event",
+      "formDesc": "Reminders appear on screen while the panel is open.",
+      "endAfterStart": "End must be after start",
+      "field": {
+        "title": "Title",
+        "titlePlaceholder": "e.g. Customer call",
+        "category": "Type",
+        "date": "Date",
+        "start": "Start",
+        "end": "End",
+        "reminder": "Reminder",
+        "note": "Note"
+      },
+      "reminder": {
+        "0": "When it starts",
+        "10": "10 minutes before",
+        "30": "30 minutes before",
+        "60": "1 hour before",
+        "1440": "1 day before",
+        "none": "No reminder"
+      },
+      "reminderToast": "Reminder: starts at {time}",
+      "added": "Event added",
+      "updated": "Event updated",
+      "moved": "Event moved",
+      "deleted": "Event deleted",
+      "sample": {
+        "monthlyReport": "Monthly report",
+        "customerVisit": "Customer visit",
+        "invoice": "Invoice payment",
+        "designReview": "Design review",
+        "stockCount": "Stock count",
+        "teamMeeting": "Team meeting",
+        "proposal": "Prepare proposal",
+        "callSupplier": "Call supplier",
+        "demo": "Product demo",
+        "measurement": "Site survey",
+        "delivery": "Prepare delivery",
+        "subscription": "Renew subscription"
       }
     }
   }

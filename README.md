@@ -11,7 +11,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
-- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form ve hazır kart örnekleri
+- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form, hazır kart ve takvim örnekleri
 - **Animasyonlu veriler** — sayılar ve grafikler açılışta ve filtre değişiminde baştan oynar (`prefers-reduced-motion` desteklenir)
 - **Type-safe** — TypeScript strict, Zod şemaları, VeeValidate form validasyonu
 
@@ -90,6 +90,12 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | Dark | Light |
 |------|-------|
 | ![UI Kit: Hazır Kartlar (dark)](docs/ui-kit-widgets-dark.webp) | ![UI Kit: Hazır Kartlar (light)](docs/ui-kit-widgets-light.webp) |
+
+**UI Kit: Takvim**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Takvim (dark)](docs/ui-kit-calendar-dark.webp) | ![UI Kit: Takvim (light)](docs/ui-kit-calendar-light.webp) |
 
 **Giriş**
 
@@ -187,14 +193,14 @@ src/
 │   └── query-client.ts        # @tanstack/vue-query QueryClient yapılandırması
 ├── locales/                   # tr.json · en.json
 ├── router/                    # index.ts · guards.ts
-├── stores/                    # auth.ts · ui.ts
+├── stores/                    # auth.ts · ui.ts · calendar.ts
 ├── types/                     # api.ts (Zod'dan infer) · router.d.ts
 └── views/
     ├── auth/                  # LoginView · ForgotPasswordView
     ├── dashboard/             # DashboardView
     ├── users/                 # UsersListView · UserDetailView
     ├── settings/              # SettingsView
-    └── ui-kit/                # Bileşen vitrini (5 sayfa)
+    └── ui-kit/                # Bileşen vitrini (6 sayfa)
 ```
 
 ## Özelleştirme
