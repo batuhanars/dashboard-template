@@ -10,7 +10,7 @@ const { user } = storeToRefs(authStore)
 
 <template>
   <div class="space-y-5">
-    <h1 class="text-2xl font-semibold text-foreground">{{ $t('settings.title') }}</h1>
+    <h1 class="text-foreground text-xl font-bold tracking-tight">{{ $t('settings.title') }}</h1>
 
     <Tabs default-value="profile">
       <TabsList class="mb-4">

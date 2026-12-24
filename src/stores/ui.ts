@@ -15,7 +15,8 @@ export const useUiStore = defineStore('ui', () => {
     (val) => {
       document.documentElement.classList.toggle('dark', val === 'dark')
     },
-    { immediate: true },
+    // sync: grafik renkleri CSS değişkenlerinden okunur, sınıf önce güncellenmeli
+    { immediate: true, flush: 'sync' },
   )
 
   function setTheme(value: Theme): void {

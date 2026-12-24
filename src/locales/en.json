@@ -14,15 +14,30 @@
     "actions": "Actions",
     "back": "Back",
     "all": "All",
-    "search": "Search..."
+    "search": "Search...",
+    "selectAll": "Select all",
+    "selectRow": "Select row",
+    "noRecords": "No records found",
+    "page": "Page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "retry": "Try again",
+    "close": "Close"
   },
   "nav": {
     "dashboard": "Dashboard",
     "users": "Users",
     "settings": "Settings",
     "group": {
-      "management": "Management"
-    }
+      "management": "Management",
+      "resources": "Resources"
+    },
+    "uiKit": "UI Kit",
+    "uiKitCharts": "Charts & Stats",
+    "uiKitTables": "Tables",
+    "uiKitFeedback": "Alerts & Feedback",
+    "uiKitForms": "Buttons & Forms",
+    "uiKitWidgets": "Widgets"
   },
   "auth": {
     "login": {
@@ -79,11 +94,15 @@
       "conversion": "Conversion"
     },
     "chart": {
-      "revenue": "Monthly Revenue",
-      "weeklyRevenue": "Weekly Revenue Summary",
+      "weeklyRevenue": "Weekly Revenue",
       "txDistribution": "Transaction Distribution",
       "currentPeriod": "Current Period",
-      "previousPeriod": "Previous Period"
+      "previousPeriod": "Previous Period",
+      "performance": "Performance",
+      "performanceDesc": "Selected period against the one before it",
+      "weeklyRevenueDesc": "Totals for the last 8 full weeks",
+      "txDistributionDesc": "Orders in the selected period",
+      "total": "Total"
     },
     "recentTransactions": "Recent Transactions",
     "txStatus": {
@@ -99,6 +118,13 @@
       "custom": "Custom",
       "apply": "Apply",
       "selectRange": "Select a date range"
+    },
+    "compare": {
+      "today": "vs yesterday",
+      "week": "vs last week",
+      "month": "vs last month",
+      "year": "vs last year",
+      "custom": "vs previous period"
     }
   },
   "users": {
@@ -233,5 +259,285 @@
     "dashboard": "Dashboard content coming in M6.",
     "users": "User list coming in M6.",
     "settings": "Settings page coming in M6."
+  },
+  "uiKit": {
+    "tone": {
+      "success": "Success",
+      "info": "Info",
+      "warning": "Warning",
+      "danger": "Error",
+      "neutral": "Neutral"
+    },
+    "city": {
+      "istanbul": "Istanbul",
+      "ankara": "Ankara",
+      "izmir": "Izmir",
+      "bursa": "Bursa",
+      "antalya": "Antalya"
+    },
+    "product": {
+      "headphones": "Wireless Headphones",
+      "keyboard": "Mechanical Keyboard",
+      "monitor": "27\" Monitor",
+      "webcam": "HD Webcam"
+    },
+    "charts": {
+      "description": "Stat cards, charts and goal indicators. Colors come from the theme.",
+      "replay": "Replay animations",
+      "stats": "Stat cards",
+      "gallery": "Chart cards",
+      "goals": "Goals & progress",
+      "density": "Density",
+      "stat": {
+        "revenue": "Net Revenue",
+        "sessions": "Sessions",
+        "rating": "Average Rating",
+        "responseTime": "Response Time"
+      },
+      "channel": {
+        "organic": "Organic",
+        "ads": "Ads",
+        "social": "Social"
+      },
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobile",
+        "tablet": "Tablet",
+        "other": "Other"
+      },
+      "area": "Area chart",
+      "areaDesc": "One series over time",
+      "multiLine": "Multi-line",
+      "multiLineDesc": "Sessions by channel",
+      "stacked": "Stacked columns",
+      "stackedDesc": "Total and share per channel",
+      "grouped": "Grouped columns",
+      "groupedDesc": "Sales this year and last year",
+      "ranking": "Horizontal ranking",
+      "rankingDesc": "Orders by city",
+      "donut": "Donut chart",
+      "donutDesc": "Breakdown by device",
+      "gauge": "Goal gauge",
+      "gaugeDesc": "Progress towards the monthly goal",
+      "goal": {
+        "sales": "Sales",
+        "signup": "Sign-ups"
+      },
+      "usage": "Resource usage",
+      "usageDesc": "Color shows how full it is",
+      "resource": {
+        "cpu": "CPU",
+        "memory": "Memory",
+        "disk": "Disk"
+      },
+      "funnel": "Sales funnel",
+      "funnelDesc": "From visit to payment",
+      "step": {
+        "visit": "Visit",
+        "cart": "Cart",
+        "checkout": "Checkout",
+        "paid": "Purchase"
+      },
+      "heatmap": "Heatmap",
+      "heatmapDesc": "Visits by day and hour",
+      "less": "Less",
+      "more": "More",
+      "visits": "{count} visits"
+    },
+    "tables": {
+      "description": "Interactive data table, simple tables, and loading and empty states.",
+      "data": "Data table",
+      "dataDesc": "Search, sorting, row selection and pagination",
+      "simple": "Simple tables",
+      "states": "States",
+      "loading": "Loading",
+      "empty": "Empty result",
+      "emptyDesc": "Try changing your filters.",
+      "stock": "Stock levels",
+      "stockDesc": "Inline progress bar",
+      "invoice": "Invoice summary",
+      "invoiceDesc": "Table with a total row",
+      "vat": "VAT (20%)",
+      "col": {
+        "order": "Order",
+        "customer": "Customer",
+        "date": "Date",
+        "status": "Status",
+        "amount": "Amount",
+        "product": "Product",
+        "sku": "SKU",
+        "stock": "Stock",
+        "quantity": "Qty"
+      }
+    },
+    "feedback": {
+      "description": "Alert banners, toasts, confirmation dialogs and empty states.",
+      "alerts": "Alert messages",
+      "restore": "Restore dismissed",
+      "update": "Update now",
+      "later": "Later",
+      "alert": {
+        "success": {
+          "title": "Payment received",
+          "desc": "Your invoice has been emailed to you."
+        },
+        "info": {
+          "title": "Scheduled maintenance",
+          "desc": "Expect brief interruptions on Sunday, 02:00–04:00."
+        },
+        "warning": {
+          "title": "Storage is running low",
+          "desc": "90% of your space is used. Consider deleting old files."
+        },
+        "danger": {
+          "title": "Connection failed",
+          "desc": "The server cannot be reached. Try again shortly."
+        },
+        "neutral": {
+          "title": "A new version is available",
+          "desc": "Example of an alert with action buttons."
+        }
+      },
+      "toasts": "Toasts",
+      "toastsDesc": "Appear in the corner, then fade away",
+      "withAction": "With undo",
+      "promise": "Promise",
+      "undo": "Undo",
+      "toast": {
+        "success": "Changes saved",
+        "info": "You have a new comment",
+        "warning": "Your session is about to expire",
+        "danger": "File upload failed",
+        "archived": "Project archived",
+        "restored": "Project restored",
+        "saving": "Saving..."
+      },
+      "dialogs": "Dialogs",
+      "dialogsDesc": "Confirmation dialog and side panel",
+      "dialog": {
+        "publish": {
+          "title": "Publish this page?",
+          "desc": "The page will be visible to everyone.",
+          "action": "Publish"
+        },
+        "delete": {
+          "title": "Delete this project?",
+          "desc": "This cannot be undone.",
+          "action": "Delete project"
+        },
+        "accepted": "Confirmed",
+        "cancelled": "Cancelled"
+      },
+      "openSheet": "Open side panel",
+      "sheetTitle": "Side panel",
+      "sheetDesc": "Use it for details and filters.",
+      "states": "Empty & loading",
+      "empty": "Empty state",
+      "emptyTitle": "No projects yet",
+      "emptyDesc": "Create your first project to get started.",
+      "newProject": "New project",
+      "skeleton": "Skeleton",
+      "spinner": "Spinner"
+    },
+    "forms": {
+      "description": "Buttons, badges, form controls and validation.",
+      "buttons": "Buttons",
+      "buttonsDesc": "Variants, sizes and states",
+      "variant": {
+        "default": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "ghost": "Ghost",
+        "destructive": "Destructive",
+        "link": "Link"
+      },
+      "size": {
+        "sm": "Small",
+        "default": "Default",
+        "lg": "Large"
+      },
+      "add": "Add",
+      "download": "Download",
+      "badges": "Badges",
+      "badgesDesc": "For statuses and labels",
+      "controls": "Form controls",
+      "controlsDesc": "Text, select, switch and checkbox",
+      "namePlaceholder": "Enter your name",
+      "city": "City",
+      "disabled": "Disabled field",
+      "billing": "Billing",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "notify": "Email notifications",
+      "terms": "I accept the terms of use",
+      "validation": "Validated form",
+      "validationDesc": "Submit it empty to see the errors",
+      "projectName": "Project name",
+      "projectPlaceholder": "e.g. New website",
+      "reset": "Reset"
+    },
+    "widgets": {
+      "description": "Ready-made cards to drop into your pages.",
+      "steps": "Stepper",
+      "stepsDesc": "For multi-step forms",
+      "step": {
+        "account": "Account",
+        "company": "Company",
+        "team": "Team",
+        "done": "Done"
+      },
+      "next": "Next",
+      "timeline": "Timeline",
+      "event": {
+        "deploy": {
+          "title": "New version released",
+          "time": "5 minutes ago"
+        },
+        "comment": {
+          "title": "Selin left a comment",
+          "time": "1 hour ago"
+        },
+        "payment": {
+          "title": "Payment awaiting approval",
+          "time": "3 hours ago"
+        },
+        "member": {
+          "title": "Can joined the team",
+          "time": "Yesterday"
+        }
+      },
+      "tasks": "Task list",
+      "task": {
+        "design": "Finish the design",
+        "review": "Review the code",
+        "tests": "Run the tests",
+        "release": "Ship the release"
+      },
+      "profile": "Profile card",
+      "role": "Product Designer",
+      "stat": {
+        "projects": "Projects",
+        "followers": "Followers",
+        "reviews": "Reviews"
+      },
+      "message": "Message",
+      "pricing": "Pricing",
+      "plan": {
+        "starter": "Starter",
+        "pro": "Professional",
+        "enterprise": "Enterprise"
+      },
+      "popular": "Popular",
+      "perMonth": "/ month",
+      "choose": "Choose plan",
+      "feature": {
+        "users3": "3 users",
+        "users25": "25 users",
+        "unlimited": "Unlimited users",
+        "reports": "Basic reports",
+        "export": "Data export",
+        "support": "Priority support"
+      }
+    }
   }
 }

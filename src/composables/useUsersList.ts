@@ -49,6 +49,8 @@ export function useUsersList() {
     data.value ? Math.ceil(data.value.total / params.pageSize) : -1,
   )
 
+  const pageIndex = computed(() => params.page - 1)
+
   // ── Mutasyonlar ──────────────────────────────────────────────────────────
 
   const removeMutation = useMutation({
@@ -139,6 +141,7 @@ export function useUsersList() {
     data,
     isPending,
     pageCount,
+    pageIndex,
     bulkRemoveMutation,
     bulkDeactivateMutation,
     handleDelete,

@@ -1,27 +1,35 @@
 <script setup lang="ts">
-import { PanelLeft, PanelLeftClose, ChevronDown } from 'lucide-vue-next'
+import { ChevronDown } from 'lucide-vue-next'
 import { navGroups } from '@/lib/nav'
+import type { NavItem } from '@/lib/nav'
+
+/** Mobil panelde menü, masaüstündeki daraltma tercihinden bağımsız hep geniş açılır. */
+const props = defineProps<{ mobile?: boolean }>()
 
 const route = useRoute()
 const ui = useUiStore()
-const { sidebarCollapsed } = storeToRefs(ui)
+const sidebarCollapsed = computed(() => !props.mobile && ui.sidebarCollapsed)
 const { t } = useI18n()
 
 const appName = import.meta.env.VITE_APP_NAME || 'Dashboard'
 
 // Expanded accordion items
-const expandedItems = ref<Set<string>>(new Set())
+const expandedItems = ref<string[]>([])
 
 function toggleExpand(name: string) {
-  if (expandedItems.value.has(name)) {
-    expandedItems.value.delete(name)
-  } else {
-    expandedItems.value.add(name)
-  }
+  expandedItems.value = isExpanded(name)
+    ? expandedItems.value.filter((item) => item !== name)
+    : [...expandedItems.value, name]
+}
+
+// Dar menüde alt linkler görünmediği için önce menü genişletilir
+function openFromCollapsed(name: string) {
+  ui.setSidebarCollapsed(false)
+  if (!isExpanded(name)) toggleExpand(name)
 }
 
 function isExpanded(name: string): boolean {
-  return expandedItems.value.has(name)
+  return expandedItems.value.includes(name)
 }
 
 function isActive(name: string): boolean {
@@ -32,6 +40,15 @@ function isGroupActive(item: NavItem): boolean {
   if (item.name && isActive(item.name)) return true
   return item.children?.some((c) => isActive(c.name)) ?? false
 }
+
+watch(
+  () => route.name,
+  () => {
+    const active = navGroups.flatMap((g) => g.items).find((i) => i.children && isGroupActive(i))
+    if (active && !isExpanded(active.name)) toggleExpand(active.name)
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -41,27 +58,20 @@ function isGroupActive(item: NavItem): boolean {
       sidebarCollapsed ? 'w-16' : 'w-60',
     ]"
   >
-    <!-- Logo + toggle -->
+    <!-- Logo -->
     <div
       class="border-sidebar-border flex h-16 shrink-0 items-center border-b px-3"
       :class="sidebarCollapsed ? 'justify-center' : 'gap-2.5'"
     >
-      <template v-if="!sidebarCollapsed">
-        <div class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70 shadow-sm">
-          <span class="text-primary-foreground text-sm font-bold">D</span>
-        </div>
-        <span class="text-sidebar-foreground flex-1 truncate text-sm font-bold tracking-tight">
-          {{ appName }}
-        </span>
-      </template>
-      <button
-        :title="t('layout.toggleSidebar')"
-        class="text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent flex size-7 shrink-0 items-center justify-center rounded-md transition-colors"
-        @click="ui.toggleSidebar()"
+      <div class="from-primary to-primary/70 flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br shadow-sm">
+        <span class="text-primary-foreground text-sm font-bold">{{ appName.charAt(0) }}</span>
+      </div>
+      <span
+        v-if="!sidebarCollapsed"
+        class="text-sidebar-foreground flex-1 truncate text-sm font-bold tracking-tight"
       >
-        <PanelLeftClose v-if="!sidebarCollapsed" class="size-4" />
-        <PanelLeft v-else class="size-4" />
-      </button>
+        {{ appName }}
+      </span>
     </div>
 
     <!-- Nav -->
@@ -101,7 +111,7 @@ function isGroupActive(item: NavItem): boolean {
                             ? 'bg-primary/10 text-primary'
                             : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                         ]"
-                        @click="toggleExpand(item.name)"
+                        @click="openFromCollapsed(item.name)"
                       >
                         <component :is="item.icon" class="size-5 shrink-0" />
                       </button>
@@ -119,6 +129,7 @@ function isGroupActive(item: NavItem): boolean {
                         ? 'bg-primary/10 text-primary font-semibold'
                         : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                     ]"
+                    :aria-expanded="isExpanded(item.name)"
                     @click="toggleExpand(item.name)"
                   >
                     <component :is="item.icon" class="size-4.5 shrink-0" />

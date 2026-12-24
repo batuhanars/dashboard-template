@@ -34,7 +34,7 @@ export const api = {
     refresh(refreshToken: string): Promise<AuthTokens>,
   },
   dashboard: {
-    summary(): Promise<DashboardSummary>,
+    summary(params: DashboardParams): Promise<DashboardSummary>,
   },
   users: {
     list(params: UserListParams): Promise<Paginated<User>>,

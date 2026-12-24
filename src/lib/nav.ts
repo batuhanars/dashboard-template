@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, Settings } from 'lucide-vue-next'
+import { LayoutDashboard, Users, Settings, Blocks } from 'lucide-vue-next'
 import type { Component } from 'vue'
 
 export interface SubNavItem {
@@ -33,6 +33,22 @@ export const navGroups: NavGroup[] = [
       { name: 'settings', labelKey: 'nav.settings', icon: Settings, path: '/settings' },
     ],
   },
+  {
+    labelKey: 'nav.group.resources',
+    items: [
+      {
+        name: 'ui-kit',
+        labelKey: 'nav.uiKit',
+        icon: Blocks,
+        children: [
+          { name: 'ui-kit-charts', labelKey: 'nav.uiKitCharts', path: '/ui-kit/charts' },
+          { name: 'ui-kit-tables', labelKey: 'nav.uiKitTables', path: '/ui-kit/tables' },
+          { name: 'ui-kit-feedback', labelKey: 'nav.uiKitFeedback', path: '/ui-kit/feedback' },
+          { name: 'ui-kit-forms', labelKey: 'nav.uiKitForms', path: '/ui-kit/forms' },
+          { name: 'ui-kit-widgets', labelKey: 'nav.uiKitWidgets', path: '/ui-kit/widgets' },
+        ],
+      },
+    ],
+  },
 ]
 
-export const quickLinks: NavItem[] = navGroups.flatMap((g) => g.items)

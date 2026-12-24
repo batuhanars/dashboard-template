@@ -13,6 +13,7 @@ defineProps<{
   data: TData[]
   loading?: boolean
   pageCount?: number                     // server/mock-side pagination için
+  pageIndex?: number                     // verilirse sayfa parent'tan izlenir
   enableRowSelection?: boolean
 }>()
 
@@ -51,20 +52,23 @@ function useConfirm(): {
 
 ## StatCard — `components/shared/StatCard.vue`
 
-Dashboard KPI kartı (shadcn `Card` + Lucide ikon).
+KPI kartı: Lucide ikon, 0'dan sayan değer, dönem karşılaştırması ve mini trend.
 
 ```ts
 defineProps<{
   label: string            // i18n ile çözülmüş metin (parent çözer)
-  value: string            // formatlanmış değer (parent formatlar — Intl)
-  deltaPct?: number        // pozitifse yeşil ↑, negatifse kırmızı ↓ rozet
+  value: number | string   // sayı → AnimatedNumber ile 0'dan sayar; metin → olduğu gibi
+  format?: (value: number) => string  // sayı biçimi (Intl)
+  deltaPct?: number        // pozitifse yeşil ↑, negatifse kırmızı ↓
+  deltaLabel?: string      // örn. "geçen aya göre"
   icon?: Component         // lucide component
+  trend?: number[]         // mini çizgi grafik
 }>()
 ```
 
 ## ChartCard — `components/shared/ChartCard.vue`
 
-vue-chartjs sarmalı (Line/Bar). shadcn `Card` içinde başlık + grafik.
+vue-chartjs sarmalı (Line/Bar/Doughnut). `PanelCard` içinde başlık + grafik.
 
 ```ts
 defineProps<{
@@ -72,11 +76,16 @@ defineProps<{
   type: 'line' | 'bar' | 'doughnut'
   // chart.js data/options — tip için chart.js tiplerini import et
   data: ChartData
-  options?: ChartOptions
+  subtitle?: string
+  config?: CartesianConfig // eksen/biçim/lejant kısayolları (useChartTheme)
+  options?: ChartOptions   // üretilen seçeneklerin üst düzey alanlarını ezer
+  height?: string
 }>()
 ```
 
 **Sözleşme:** Chart.js gerekli controller/element'leri **bir kez** register edilir (`lib/` içinde bir `chart-register.ts` veya ChartCard içinde modül-seviye). Dark mode'da grid/label renkleri theme'e uymalı (`[Serbest]` reaktif options).
+
+**Animasyon:** Kart mount olunca oynar. Veri değişince baştan oynatmak için karta `:key` ver (bkz. `useDashboardSummary` → `viewKey`). Grafik kapsayıcısı `chart-frame` sınıfını kullanmalı; küsuratlı genişlik Chart.js'in açılış animasyonunu iptal eder.
 
 ## FormField — `components/shared/FormField.vue`
 

@@ -30,18 +30,12 @@ function handleCancel() {
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel @click="handleCancel">
-          {{ confirmState.options.cancelLabel ?? 'İptal' }}
+          {{ confirmState.options.cancelLabel ?? $t('common.cancel') }}
         </AlertDialogCancel>
-        <AlertDialogAction
-          :class="
-            confirmState.options.variant === 'destructive'
-              ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90'
-              : ''
-          "
-          @click="handleConfirm"
-        >
-          {{ confirmState.options.confirmLabel ?? 'Onayla' }}
-        </AlertDialogAction>
+        <!-- AlertDialogAction tıklamadan önce update:open yayar ve onayı iptale çevirir -->
+        <Button :variant="confirmState.options.variant ?? 'default'" @click="handleConfirm">
+          {{ confirmState.options.confirmLabel ?? $t('common.confirm') }}
+        </Button>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

@@ -12,6 +12,7 @@ const {
   data,
   isPending,
   pageCount,
+  pageIndex,
   bulkRemoveMutation,
   bulkDeactivateMutation,
   handleDelete,
@@ -31,7 +32,7 @@ const { columns } = useUsersColumns(
 <template>
   <div class="space-y-5">
     <div>
-      <h1 class="text-foreground text-2xl font-semibold">{{ $t('users.list.title') }}</h1>
+      <h1 class="text-foreground text-xl font-bold tracking-tight">{{ $t('users.list.title') }}</h1>
     </div>
 
     <Transition name="fade">
@@ -50,6 +51,7 @@ const { columns } = useUsersColumns(
       :data="data?.data ?? []"
       :loading="isPending"
       :page-count="pageCount"
+      :page-index="pageIndex"
       enable-row-selection
       @update:pagination="onPagination"
       @update:sorting="onSorting"

@@ -22,3 +22,6 @@ Chart.register(
   Legend,
   Filler,
 )
+
+Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif"
+Chart.defaults.font.size = 11

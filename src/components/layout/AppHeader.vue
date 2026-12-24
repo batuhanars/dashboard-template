@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { Menu, Bell, Sun, Moon, LogOut, User, Search } from 'lucide-vue-next'
+import { Menu, PanelLeftClose, PanelLeftOpen, Bell, Sun, Moon, LogOut, User, Search } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
-import { quickLinks } from '@/lib/nav'
 
 const emit = defineEmits<{
   'open-mobile-menu': []
 }>()
 
+const ui = useUiStore()
+const { sidebarCollapsed } = storeToRefs(ui)
 const authStore = useAuthStore()
 const { user } = storeToRefs(authStore)
 const router = useRouter()
-const route = useRoute()
 const { isDark, toggle: toggleTheme } = useTheme()
 const { locale, setLocale, available } = useLocale()
 const { t } = useI18n()
@@ -39,14 +39,10 @@ function nextLocale(): void {
   const next = available[(current + 1) % available.length]
   setLocale(next)
 }
-
-function isActive(name: string): boolean {
-  return route.name === name
-}
 </script>
 
 <template>
-  <header class="border-border bg-background/95 backdrop-blur-sm flex h-16 shrink-0 items-center gap-3 border-b px-4">
+  <header class="border-border bg-card/95 backdrop-blur-sm flex h-16 shrink-0 items-center gap-3 border-b px-4">
     <!-- Mobile menu trigger -->
     <button
       class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-9 items-center justify-center rounded-lg transition-colors lg:hidden"
@@ -56,21 +52,19 @@ function isActive(name: string): boolean {
       <Menu class="size-5" />
     </button>
 
-    <!-- Quick nav links -->
-    <nav class="hidden items-center gap-0.5 lg:flex">
-      <RouterLink
-        v-for="link in quickLinks"
-        :key="link.name"
-        :to="link.path"
-        class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors"
-        :class="isActive(link.name)
-          ? 'bg-accent text-foreground font-medium'
-          : 'text-muted-foreground hover:bg-accent hover:text-foreground'"
-      >
-        <component :is="link.icon" class="size-3.5 shrink-0" />
-        {{ t(link.labelKey) }}
-      </RouterLink>
-    </nav>
+    <!-- Sidebar toggle (masaüstü) -->
+    <button
+      class="text-muted-foreground hover:bg-accent hover:text-accent-foreground hidden size-9 shrink-0 items-center justify-center rounded-lg transition-colors lg:flex"
+      :title="t('layout.toggleSidebar')"
+      :aria-label="t('layout.toggleSidebar')"
+      :aria-expanded="!sidebarCollapsed"
+      @click="ui.toggleSidebar()"
+    >
+      <PanelLeftOpen v-if="sidebarCollapsed" class="size-5" />
+      <PanelLeftClose v-else class="size-5" />
+    </button>
+
+    <AppBreadcrumb class="hidden min-w-0 sm:block" />
 
     <div class="flex-1" />
 

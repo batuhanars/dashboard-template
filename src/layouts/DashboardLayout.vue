@@ -1,5 +1,11 @@
 <script setup lang="ts">
 const mobileOpen = ref(false)
+const route = useRoute()
+
+watch(
+  () => route.fullPath,
+  () => (mobileOpen.value = false),
+)
 </script>
 
 <template>
@@ -8,7 +14,7 @@ const mobileOpen = ref(false)
 
     <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
       <AppHeader @open-mobile-menu="mobileOpen = true" />
-      <main class="flex-1 overflow-y-auto p-6">
+      <main class="relative flex-1 overflow-y-auto p-4 sm:p-6">
         <RouterView />
       </main>
     </div>
@@ -17,7 +23,7 @@ const mobileOpen = ref(false)
   <Sheet v-model:open="mobileOpen">
     <SheetContent side="left" class="w-60 p-0">
       <SheetTitle class="sr-only">{{ $t('layout.sidebar') }}</SheetTitle>
-      <AppSidebar />
+      <AppSidebar mobile />
     </SheetContent>
   </Sheet>
 </template>

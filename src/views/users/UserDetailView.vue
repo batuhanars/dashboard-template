@@ -27,7 +27,7 @@ const { data: user, isPending } = useQuery({
         <ArrowLeft class="size-4" />
       </button>
       <div>
-        <h1 class="text-2xl font-semibold text-foreground">
+        <h1 class="text-foreground text-xl font-bold tracking-tight">
           {{ isPending ? $t('common.loading') : (user?.name ?? $t('users.detail.notFound')) }}
         </h1>
         <p v-if="user" class="text-sm text-muted-foreground">{{ user.email }}</p>

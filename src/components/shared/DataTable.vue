@@ -16,11 +16,14 @@ const props = withDefaults(
     data: TData[]
     loading?: boolean
     pageCount?: number
+    /** Verilirse sayfa parent'tan izlenir (filtre değişince başa dönmek gibi). */
+    pageIndex?: number
     enableRowSelection?: boolean
   }>(),
   {
     loading: false,
     pageCount: -1,
+    pageIndex: undefined,
     enableRowSelection: false,
   },
 )
@@ -39,7 +42,37 @@ const pagination = ref<PaginationState>({ pageIndex: 0, pageSize: 10 })
 const rowSelection = ref<RowSelectionState>({})
 const searchInput = ref('')
 
-watchDebounced(searchInput, (v) => emit('update:globalFilter', v), { debounce: 350 })
+function resetPage() {
+  if (pagination.value.pageIndex === 0) return
+  pagination.value = { ...pagination.value, pageIndex: 0 }
+  emit('update:pagination', { ...pagination.value })
+}
+
+watchDebounced(
+  searchInput,
+  (v) => {
+    emit('update:globalFilter', v)
+    resetPage()
+  },
+  { debounce: 350 },
+)
+
+watch(
+  () => props.pageIndex,
+  (pageIndex) => {
+    if (pageIndex !== undefined) pagination.value = { ...pagination.value, pageIndex }
+  },
+)
+
+// Seçim satır sırasına bağlıdır; satırlar değişince başka kayıtlara kaymamalı
+watch(
+  () => props.data,
+  () => {
+    if (!Object.keys(rowSelection.value).length) return
+    rowSelection.value = {}
+    emit('rowSelectionChange', [])
+  },
+)
 
 const resolvedColumns = computed<ColumnDef<TData, TValue>[]>(() => {
   if (!props.enableRowSelection) return props.columns
@@ -48,16 +81,21 @@ const resolvedColumns = computed<ColumnDef<TData, TValue>[]>(() => {
     id: 'select',
     header: ({ table }) =>
       h(Checkbox, {
-        checked: table.getIsAllPageRowsSelected(),
-        'onUpdate:checked': (val: boolean) => table.toggleAllPageRowsSelected(val),
-        'aria-label': 'Tümünü seç',
+        modelValue: table.getIsAllPageRowsSelected()
+          ? true
+          : table.getIsSomePageRowsSelected()
+            ? 'indeterminate'
+            : false,
+        'onUpdate:modelValue': (val: boolean | 'indeterminate') =>
+          table.toggleAllPageRowsSelected(val === true),
+        'aria-label': t('common.selectAll'),
         class: 'translate-y-px',
       }),
     cell: ({ row }) =>
       h(Checkbox, {
-        checked: row.getIsSelected(),
-        'onUpdate:checked': (val: boolean) => row.toggleSelected(val),
-        'aria-label': 'Satırı seç',
+        modelValue: row.getIsSelected(),
+        'onUpdate:modelValue': (val: boolean | 'indeterminate') => row.toggleSelected(val === true),
+        'aria-label': t('common.selectRow'),
         class: 'translate-y-px',
       }),
     enableSorting: false,
@@ -84,6 +122,7 @@ const table = useVueTable<TData>({
   onSortingChange(updater) {
     sorting.value = typeof updater === 'function' ? updater(sorting.value) : updater
     emit('update:sorting', sorting.value)
+    resetPage()
   },
   onPaginationChange(updater) {
     pagination.value = typeof updater === 'function' ? updater(pagination.value) : updater
@@ -120,7 +159,7 @@ function nextPage() {
 </script>
 
 <template>
-  <div class="rounded-xl bg-muted/60 dark:bg-muted overflow-hidden">
+  <div class="bg-card overflow-hidden rounded-xl border shadow-xs">
 
     <!-- Top bar: arama + ek araçlar (slot) -->
     <div class="flex flex-wrap items-center gap-2 px-4 py-3 border-b border-border/40">
@@ -211,7 +250,7 @@ function nextPage() {
               <TableCell :colspan="resolvedColumns.length" class="py-16">
                 <div class="flex flex-col items-center gap-3 text-muted-foreground">
                   <Users class="size-10 opacity-25" />
-                  <p class="text-sm">Kayıt bulunamadı</p>
+                  <p class="text-sm">{{ t('common.noRecords') }}</p>
                 </div>
               </TableCell>
             </TableRow>
@@ -223,11 +262,12 @@ function nextPage() {
     <!-- Pagination -->
     <div class="flex items-center justify-between border-t border-border/40 px-4 py-3">
       <span class="text-xs text-muted-foreground">
-        Sayfa <span class="font-medium text-foreground">{{ currentPage }}</span> / {{ totalPages }}
+        {{ t('common.page') }} <span class="font-medium text-foreground">{{ currentPage }}</span> / {{ totalPages }}
       </span>
       <div class="flex items-center gap-1">
         <button
           class="flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
+          :aria-label="t('common.previousPage')"
           :disabled="currentPage <= 1"
           @click="prevPage"
         >
@@ -248,6 +288,7 @@ function nextPage() {
 
         <button
           class="flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
+          :aria-label="t('common.nextPage')"
           :disabled="currentPage >= totalPages"
           @click="nextPage"
         >

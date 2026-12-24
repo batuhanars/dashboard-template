@@ -70,9 +70,40 @@ export const timeSeriesPointSchema = z.object({
 })
 export type TimeSeriesPoint = z.infer<typeof timeSeriesPointSchema>
 
+export const dashboardRangeSchema = z.enum(['today', 'week', 'month', 'year', 'custom'])
+export type DashboardRange = z.infer<typeof dashboardRangeSchema>
+
+/** `from` / `to` (YYYY-MM-DD) yalnızca `range: 'custom'` iken kullanılır. */
+export interface DashboardParams {
+  range: DashboardRange
+  from?: string
+  to?: string
+}
+
+export const granularitySchema = z.enum(['hour', 'day', 'month'])
+export type Granularity = z.infer<typeof granularitySchema>
+
+export const metricSeriesSchema = z.object({
+  key: kpiMetricSchema.shape.key,
+  /** Henüz yaşanmamış zaman dilimleri null gelir. */
+  current: z.array(z.number().nullable()),
+  previous: z.array(z.number().nullable()),
+})
+export type MetricSeries = z.infer<typeof metricSeriesSchema>
+
 export const dashboardSummarySchema = z.object({
+  granularity: granularitySchema,
+  /** Serilerin x ekseni: seçili dönemdeki her dilimin yerel başlangıcı (YYYY-MM-DDTHH:mm). */
+  buckets: z.array(z.string()),
   metrics: z.array(kpiMetricSchema),
-  revenueSeries: z.array(timeSeriesPointSchema),
+  series: z.array(metricSeriesSchema),
+  /** Tamamlanmış haftaların toplam geliri; `date` haftanın pazartesisi. */
+  weeklyRevenue: z.array(timeSeriesPointSchema),
+  transactionCounts: z.object({
+    completed: z.number(),
+    pending: z.number(),
+    failed: z.number(),
+  }),
   recentTransactions: z.array(transactionSchema),
 })
 export type DashboardSummary = z.infer<typeof dashboardSummarySchema>

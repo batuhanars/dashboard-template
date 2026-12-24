@@ -1,39 +1,50 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 import { ArrowUpRight, ArrowDownRight } from 'lucide-vue-next'
 
 defineProps<{
   label: string
-  value: string
+  /** Sayı verilirse 0'dan sayarak gelir; metin olduğu gibi yazılır. */
+  value: number | string
+  format?: (value: number) => string
   deltaPct?: number
-  variant?: 'a' | 'b'
+  deltaLabel?: string
+  icon?: Component
+  trend?: number[]
 }>()
 </script>
 
 <template>
-  <div
-    class="rounded-xl px-6 py-7 transition-all duration-150"
-    :class="variant === 'b'
-      ? 'bg-slate-200 dark:bg-slate-700'
-      : 'bg-slate-100 dark:bg-slate-800'"
-  >
-    <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-      {{ label }}
+  <div class="bg-card text-card-foreground flex flex-col rounded-xl border p-5 shadow-xs">
+    <div class="flex items-center justify-between gap-3">
+      <p class="text-muted-foreground truncate text-sm font-medium">{{ label }}</p>
+      <span
+        v-if="icon"
+        class="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg"
+      >
+        <component :is="icon" class="size-4" />
+      </span>
+    </div>
+
+    <p class="mt-2 text-2xl font-bold tracking-tight tabular-nums">
+      <AnimatedNumber v-if="typeof value === 'number'" :value="value" :format="format" />
+      <template v-else>{{ value }}</template>
     </p>
 
-    <div class="flex items-end gap-2">
-      <span class="text-3xl font-bold tracking-tight tabular-nums text-foreground">{{ value }}</span>
-
+    <p v-if="deltaPct !== undefined" class="mt-1.5 flex items-center gap-1.5 text-xs">
       <span
-        v-if="deltaPct !== undefined"
-        class="mb-0.5 inline-flex shrink-0 items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-semibold"
-        :class="deltaPct >= 0
-          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400'
-          : 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400'"
+        class="inline-flex shrink-0 items-center gap-0.5 font-semibold tabular-nums"
+        :class="deltaPct >= 0 ? 'text-success' : 'text-destructive'"
       >
-        {{ deltaPct >= 0 ? '+' : '' }}{{ deltaPct }}%
-        <ArrowUpRight v-if="deltaPct >= 0" class="size-3 shrink-0" />
-        <ArrowDownRight v-else class="size-3 shrink-0" />
+        <ArrowUpRight v-if="deltaPct >= 0" class="size-3.5" />
+        <ArrowDownRight v-else class="size-3.5" />
+        {{ deltaPct > 0 ? '+' : '' }}{{ deltaPct }}%
       </span>
+      <span v-if="deltaLabel" class="text-muted-foreground truncate">{{ deltaLabel }}</span>
+    </p>
+
+    <div v-if="trend" class="mt-3 h-8">
+      <SparkLine :points="trend" />
     </div>
   </div>
 </template>

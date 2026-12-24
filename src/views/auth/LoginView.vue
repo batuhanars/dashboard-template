@@ -32,7 +32,7 @@ const { value: rememberMe } = useField<boolean>('rememberMe')
 
 const onSubmit = handleSubmit(async (values) => {
   try {
-    await authStore.login(values)
+    await authStore.login({ ...values, rememberMe: values.rememberMe ?? false })
     const redirect = (route.query.redirect as string) || '/'
     router.push(redirect)
   } catch (err) {

@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import 'dayjs/locale/tr'
+import type { Granularity } from '@/types/api'
 
 dayjs.locale('tr')
 
@@ -25,4 +26,40 @@ export function formatDate(dateStr: string | null | undefined): string {
 export function formatDateShort(dateStr: string | null | undefined): string {
   if (!dateStr) return '—'
   return dayjs(dateStr).format('DD.MM.YYYY')
+}
+
+export function formatPercent(value: number, digits = 1): string {
+  return `${value.toFixed(digits)}%`
+}
+
+export function formatCompact(value: number, locale: string): string {
+  return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(
+    value,
+  )
+}
+
+const BUCKET_FORMATS: Record<Granularity, Intl.DateTimeFormatOptions> = {
+  hour: { hour: '2-digit', minute: '2-digit' },
+  day: { day: 'numeric', month: 'short' },
+  month: { month: 'short' },
+}
+
+/** Grafik ekseni etiketi. Tarihler yerel saatte yorumlanır. */
+export function formatBucket(
+  date: string,
+  granularity: Granularity,
+  locale: string,
+  withYear = false,
+): string {
+  const options = { ...BUCKET_FORMATS[granularity], ...(withYear && { year: '2-digit' as const }) }
+  return new Intl.DateTimeFormat(locale, options).format(dayjs(date).toDate())
+}
+
+export function initials(name: string): string {
+  return name
+    .split(' ')
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase()
+    .slice(0, 2)
 }

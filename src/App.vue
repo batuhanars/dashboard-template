@@ -1,7 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const { theme } = useTheme()
+</script>
 
 <template>
   <RouterView />
-  <Sonner rich-colors />
+  <Sonner rich-colors :theme="theme" />
   <ConfirmDialog />
 </template>

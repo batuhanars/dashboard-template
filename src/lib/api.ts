@@ -3,6 +3,7 @@ import type { AxiosRequestConfig } from 'axios'
 import type {
   Activity,
   AuthTokens,
+  DashboardParams,
   DashboardSummary,
   LoginRequest,
   Paginated,
@@ -82,7 +83,8 @@ const realAuth = {
 }
 
 const realDashboard = {
-  summary: () => http.get<DashboardSummary>('/dashboard/summary').then((r) => r.data),
+  summary: (params: DashboardParams) =>
+    http.get<DashboardSummary>('/dashboard/summary', { params }).then((r) => r.data),
 }
 
 const realUsers = {

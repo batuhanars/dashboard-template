@@ -1,6 +1,7 @@
 import type {
   Activity,
   AuthTokens,
+  DashboardParams,
   DashboardSummary,
   LoginRequest,
   Paginated,
@@ -10,7 +11,7 @@ import type {
 } from '@/types/api'
 import { delay } from './delay'
 import { demoUser, seedUsers } from './data/users'
-import { dashboardSummaryData } from './data/dashboard'
+import { buildDashboardSummary } from './data/dashboard'
 import { activityPool } from './data/activities'
 
 const DEMO_EMAIL = 'demo@example.com'
@@ -52,9 +53,11 @@ export async function authRefresh(refreshToken: string): Promise<AuthTokens> {
 
 // ── Dashboard ────────────────────────────────────────────────────────────────
 
-export async function mockDashboardSummary(): Promise<DashboardSummary> {
+export async function mockDashboardSummary(
+  params: DashboardParams,
+): Promise<DashboardSummary> {
   await delay()
-  return dashboardSummaryData
+  return buildDashboardSummary(params)
 }
 
 // ── Users — mutable in-memory state ─────────────────────────────────────────

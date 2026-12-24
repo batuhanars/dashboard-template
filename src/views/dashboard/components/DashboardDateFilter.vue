@@ -2,23 +2,23 @@
 import { onClickOutside } from '@vueuse/core'
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
-export type DateRange = 'today' | 'week' | 'month' | 'year' | 'custom'
-export type CustomRange = { from: string; to: string }
+import type { DashboardRange } from '@/types/api'
+import type { CustomRange } from '@/composables/useDashboardSummary'
 
 const props = defineProps<{
-  modelValue: DateRange
+  modelValue: DashboardRange
   customRange?: CustomRange
 }>()
 
 const emit = defineEmits<{
-  'update:modelValue': [value: DateRange]
+  'update:modelValue': [value: DashboardRange]
   'update:customRange': [value: CustomRange]
 }>()
 
 const { t, locale } = useI18n()
-const localeCode = computed(() => localeCode.value)
+const localeCode = computed(() => (locale.value === 'tr' ? 'tr-TR' : 'en-US'))
 
-const presets: { value: DateRange; labelKey: string }[] = [
+const presets: { value: DashboardRange; labelKey: string }[] = [
   { value: 'today', labelKey: 'dashboard.filter.today' },
   { value: 'week',  labelKey: 'dashboard.filter.week' },
   { value: 'month', labelKey: 'dashboard.filter.month' },
@@ -28,8 +28,8 @@ const presets: { value: DateRange; labelKey: string }[] = [
 // ── Calendar state ────────────────────────────────────────────────
 const showPicker = ref(false)
 const pickerRef  = ref<HTMLElement | null>(null)
-const leftYear   = ref(new Date().getFullYear())
-const leftMonth  = ref(new Date().getMonth())
+const leftYear   = ref(0)
+const leftMonth  = ref(0)
 const startDate  = ref<Date | null>(null)
 const endDate    = ref<Date | null>(null)
 const hovered    = ref<Date | null>(null)
@@ -51,8 +51,11 @@ watch(showPicker, (open) => {
     endDate.value   = null
     selecting.value = false
   }
-  leftYear.value  = new Date().getFullYear()
-  leftMonth.value = new Date().getMonth()
+  // Gelecek seçilemediği için içinde bulunulan ay sağda durur
+  const today = new Date()
+  const left = startDate.value ?? new Date(today.getFullYear(), today.getMonth() - 1, 1)
+  leftYear.value  = left.getFullYear()
+  leftMonth.value = left.getMonth()
 })
 
 // ── Date helpers ──────────────────────────────────────────────────
@@ -61,7 +64,8 @@ function toStr(d: Date): string {
 }
 
 function getGrid(year: number, month: number): { date: Date; current: boolean }[] {
-  const firstDay    = new Date(year, month, 1).getDay()
+  // Hafta pazartesi başlar
+  const firstDay    = (new Date(year, month, 1).getDay() + 6) % 7
   const daysInMonth = new Date(year, month + 1, 0).getDate()
   const cells: { date: Date; current: boolean }[] = []
   for (let i = firstDay - 1; i >= 0; i--)
@@ -100,6 +104,10 @@ function dayState(date: Date) {
 }
 
 // ── Interaction ───────────────────────────────────────────────────
+function isFuture(date: Date) {
+  return toStr(date) > toStr(new Date())
+}
+
 function handleClick(date: Date) {
   if (!selecting.value || !startDate.value) {
     startDate.value = date; endDate.value = null; selecting.value = true
@@ -129,7 +137,7 @@ function monthLabel(year: number, month: number) {
 const weekDays = computed(() => {
   const l = localeCode.value
   return Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(l, { weekday: 'short' }).format(new Date(2024, 0, 7 + i)).slice(0, 2),
+    new Intl.DateTimeFormat(l, { weekday: 'short' }).format(new Date(2024, 0, 1 + i)).slice(0, 2),
   )
 })
 
@@ -157,7 +165,7 @@ function applyRange() {
   showPicker.value = false
 }
 
-function selectPreset(value: DateRange) {
+function selectPreset(value: DashboardRange) {
   emit('update:modelValue', value)
   showPicker.value = false
 }
@@ -166,22 +174,22 @@ function selectPreset(value: DateRange) {
 <template>
   <div ref="pickerRef" class="relative">
     <!-- Segmented control -->
-    <div class="inline-flex items-center gap-0.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] p-1">
+    <div class="bg-card inline-flex max-w-full items-center gap-0.5 overflow-x-auto [scrollbar-width:none] rounded-lg border p-1 shadow-xs">
       <button
         v-for="opt in presets"
         :key="opt.value"
-        class="rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150"
+        class="shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150"
         :class="modelValue === opt.value
-          ? 'bg-background text-foreground shadow-sm'
+          ? 'bg-primary/10 text-primary'
           : 'text-muted-foreground hover:text-foreground'"
         @click="selectPreset(opt.value)"
       >
         {{ t(opt.labelKey) }}
       </button>
       <button
-        class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150"
+        class="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150"
         :class="modelValue === 'custom'
-          ? 'bg-background text-foreground shadow-sm'
+          ? 'bg-primary/10 text-primary'
           : 'text-muted-foreground hover:text-foreground'"
         @click="showPicker = !showPicker"
       >
@@ -201,7 +209,7 @@ function selectPreset(value: DateRange) {
     >
       <div
         v-if="showPicker"
-        class="absolute right-0 top-full z-50 mt-2 rounded-xl border border-border/50 bg-popover p-4 shadow-xl"
+        class="absolute left-0 top-full max-w-[calc(100vw-2rem)] overflow-x-auto sm:left-auto sm:right-0 z-50 mt-2 rounded-xl border border-border/50 bg-popover p-4 shadow-xl"
         @mouseleave="hovered = null"
       >
         <!-- Month navigation header -->
@@ -259,7 +267,7 @@ function selectPreset(value: DateRange) {
 
                 <!-- Day button -->
                 <button
-                  class="relative z-10 flex size-7 items-center justify-center rounded-full text-xs transition-colors"
+                  class="relative z-10 flex size-7 items-center justify-center rounded-full text-xs transition-colors disabled:pointer-events-none disabled:opacity-35"
                   :class="[
                     dayState(cell.date).isStart || dayState(cell.date).isEnd
                       ? 'bg-primary font-semibold text-primary-foreground'
@@ -269,6 +277,7 @@ function selectPreset(value: DateRange) {
                           ? 'text-foreground hover:bg-accent'
                           : 'text-muted-foreground/40 hover:bg-accent',
                   ]"
+                  :disabled="isFuture(cell.date)"
                   @click="handleClick(cell.date)"
                 >
                   {{ cell.date.getDate() }}

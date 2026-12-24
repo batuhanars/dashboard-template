@@ -14,15 +14,30 @@
     "actions": "İşlemler",
     "back": "Geri",
     "all": "Tümü",
-    "search": "Ara..."
+    "search": "Ara...",
+    "selectAll": "Tümünü seç",
+    "selectRow": "Satırı seç",
+    "noRecords": "Kayıt bulunamadı",
+    "page": "Sayfa",
+    "previousPage": "Önceki sayfa",
+    "nextPage": "Sonraki sayfa",
+    "retry": "Tekrar dene",
+    "close": "Kapat"
   },
   "nav": {
     "dashboard": "Gösterge Paneli",
     "users": "Kullanıcılar",
     "settings": "Ayarlar",
     "group": {
-      "management": "Yönetim"
-    }
+      "management": "Yönetim",
+      "resources": "Kaynaklar"
+    },
+    "uiKit": "UI Kit",
+    "uiKitCharts": "Grafik ve İstatistik",
+    "uiKitTables": "Tablolar",
+    "uiKitFeedback": "Uyarı ve Bildirim",
+    "uiKitForms": "Buton ve Form",
+    "uiKitWidgets": "Hazır Kartlar"
   },
   "auth": {
     "login": {
@@ -79,11 +94,15 @@
       "conversion": "Dönüşüm"
     },
     "chart": {
-      "revenue": "Aylık Gelir (₺)",
-      "weeklyRevenue": "Haftalık Gelir Özeti",
+      "weeklyRevenue": "Haftalık Gelir",
       "txDistribution": "İşlem Dağılımı",
       "currentPeriod": "Mevcut Dönem",
-      "previousPeriod": "Önceki Dönem"
+      "previousPeriod": "Önceki Dönem",
+      "performance": "Performans",
+      "performanceDesc": "Seçili dönem, bir önceki dönemle birlikte",
+      "weeklyRevenueDesc": "Tamamlanan son 8 haftanın toplamı",
+      "txDistributionDesc": "Seçili dönemdeki siparişler",
+      "total": "Toplam"
     },
     "recentTransactions": "Son İşlemler",
     "txStatus": {
@@ -99,6 +118,13 @@
       "custom": "Özel",
       "apply": "Uygula",
       "selectRange": "Tarih aralığı seçin"
+    },
+    "compare": {
+      "today": "düne göre",
+      "week": "geçen haftaya göre",
+      "month": "geçen aya göre",
+      "year": "geçen yıla göre",
+      "custom": "önceki döneme göre"
     }
   },
   "users": {
@@ -233,5 +259,285 @@
     "dashboard": "Gösterge Paneli içeriği M6'da gelecek.",
     "users": "Kullanıcı listesi M6'da gelecek.",
     "settings": "Ayarlar sayfası M6'da gelecek."
+  },
+  "uiKit": {
+    "tone": {
+      "success": "Başarılı",
+      "info": "Bilgi",
+      "warning": "Uyarı",
+      "danger": "Hata",
+      "neutral": "Nötr"
+    },
+    "city": {
+      "istanbul": "İstanbul",
+      "ankara": "Ankara",
+      "izmir": "İzmir",
+      "bursa": "Bursa",
+      "antalya": "Antalya"
+    },
+    "product": {
+      "headphones": "Kablosuz Kulaklık",
+      "keyboard": "Mekanik Klavye",
+      "monitor": "27\" Monitör",
+      "webcam": "HD Web Kamerası"
+    },
+    "charts": {
+      "description": "İstatistik kartları, grafikler ve hedef göstergeleri. Renkler temadan gelir.",
+      "replay": "Animasyonları oynat",
+      "stats": "İstatistik kartları",
+      "gallery": "Grafik kartları",
+      "goals": "Hedef ve ilerleme",
+      "density": "Yoğunluk",
+      "stat": {
+        "revenue": "Net Gelir",
+        "sessions": "Oturumlar",
+        "rating": "Ortalama Puan",
+        "responseTime": "Yanıt Süresi"
+      },
+      "channel": {
+        "organic": "Organik",
+        "ads": "Reklam",
+        "social": "Sosyal"
+      },
+      "device": {
+        "desktop": "Masaüstü",
+        "mobile": "Mobil",
+        "tablet": "Tablet",
+        "other": "Diğer"
+      },
+      "area": "Alan grafiği",
+      "areaDesc": "Tek serinin zaman içindeki değişimi",
+      "multiLine": "Çoklu çizgi",
+      "multiLineDesc": "Kanallara göre oturum",
+      "stacked": "Yığılmış sütun",
+      "stackedDesc": "Toplam ve kanal payları",
+      "grouped": "Karşılaştırmalı sütun",
+      "groupedDesc": "Bu yıl ve geçen yıl satışları",
+      "ranking": "Yatay sıralama",
+      "rankingDesc": "Şehirlere göre sipariş",
+      "donut": "Halka grafik",
+      "donutDesc": "Cihaz dağılımı",
+      "gauge": "Hedef göstergesi",
+      "gaugeDesc": "Aylık hedefin tamamlanan kısmı",
+      "goal": {
+        "sales": "Satış",
+        "signup": "Üyelik"
+      },
+      "usage": "Kaynak kullanımı",
+      "usageDesc": "Renk doluluk düzeyini gösterir",
+      "resource": {
+        "cpu": "İşlemci",
+        "memory": "Bellek",
+        "disk": "Disk"
+      },
+      "funnel": "Satış hunisi",
+      "funnelDesc": "Ziyaretten ödemeye",
+      "step": {
+        "visit": "Ziyaret",
+        "cart": "Sepet",
+        "checkout": "Ödeme adımı",
+        "paid": "Satın alma"
+      },
+      "heatmap": "Isı haritası",
+      "heatmapDesc": "Gün ve saate göre ziyaret",
+      "less": "Az",
+      "more": "Çok",
+      "visits": "{count} ziyaret"
+    },
+    "tables": {
+      "description": "Etkileşimli veri tablosu, sade tablolar ve yükleniyor/boş durumları.",
+      "data": "Veri tablosu",
+      "dataDesc": "Arama, sıralama, satır seçimi ve sayfalama",
+      "simple": "Sade tablolar",
+      "states": "Durumlar",
+      "loading": "Yükleniyor",
+      "empty": "Boş sonuç",
+      "emptyDesc": "Filtreleri değiştirip yeniden deneyin.",
+      "stock": "Stok durumu",
+      "stockDesc": "Satır içi ilerleme çubuğu",
+      "invoice": "Fatura özeti",
+      "invoiceDesc": "Toplam satırlı tablo",
+      "vat": "KDV (%20)",
+      "col": {
+        "order": "Sipariş",
+        "customer": "Müşteri",
+        "date": "Tarih",
+        "status": "Durum",
+        "amount": "Tutar",
+        "product": "Ürün",
+        "sku": "Stok kodu",
+        "stock": "Stok",
+        "quantity": "Adet"
+      }
+    },
+    "feedback": {
+      "description": "Uyarı kutuları, anlık bildirimler, onay pencereleri ve boş durumlar.",
+      "alerts": "Uyarı mesajları",
+      "restore": "Kapatılanları geri getir",
+      "update": "Şimdi güncelle",
+      "later": "Daha sonra",
+      "alert": {
+        "success": {
+          "title": "Ödeme alındı",
+          "desc": "Faturanız e-posta adresinize gönderildi."
+        },
+        "info": {
+          "title": "Planlı bakım",
+          "desc": "Pazar 02:00–04:00 arasında kısa kesintiler olabilir."
+        },
+        "warning": {
+          "title": "Depolama alanı azalıyor",
+          "desc": "Alanın %90’ı dolu. Eski dosyaları silmeyi düşünün."
+        },
+        "danger": {
+          "title": "Bağlantı kurulamadı",
+          "desc": "Sunucuya ulaşılamıyor. Birazdan tekrar deneyin."
+        },
+        "neutral": {
+          "title": "Yeni sürüm hazır",
+          "desc": "Aksiyon butonlu uyarı örneği."
+        }
+      },
+      "toasts": "Anlık bildirimler",
+      "toastsDesc": "Ekranın köşesinde belirip kaybolur",
+      "withAction": "Geri al butonlu",
+      "promise": "İşlem takibi",
+      "undo": "Geri al",
+      "toast": {
+        "success": "Değişiklikler kaydedildi",
+        "info": "Yeni bir yorumunuz var",
+        "warning": "Oturumunuz birazdan sona erecek",
+        "danger": "Dosya yüklenemedi",
+        "archived": "Proje arşivlendi",
+        "restored": "Proje geri alındı",
+        "saving": "Kaydediliyor..."
+      },
+      "dialogs": "Pencereler",
+      "dialogsDesc": "Onay penceresi ve yan panel",
+      "dialog": {
+        "publish": {
+          "title": "Yayınlansın mı?",
+          "desc": "Sayfa tüm ziyaretçilere açılacak.",
+          "action": "Yayınla"
+        },
+        "delete": {
+          "title": "Proje silinsin mi?",
+          "desc": "Bu işlem geri alınamaz.",
+          "action": "Projeyi sil"
+        },
+        "accepted": "Onaylandı",
+        "cancelled": "Vazgeçildi"
+      },
+      "openSheet": "Yan paneli aç",
+      "sheetTitle": "Yan panel",
+      "sheetDesc": "Detay ve filtreler için kullanın.",
+      "states": "Boş ve yükleniyor",
+      "empty": "Boş durum",
+      "emptyTitle": "Henüz proje yok",
+      "emptyDesc": "İlk projenizi oluşturarak başlayın.",
+      "newProject": "Yeni proje",
+      "skeleton": "İskelet",
+      "spinner": "Yükleme göstergesi"
+    },
+    "forms": {
+      "description": "Butonlar, rozetler, form alanları ve doğrulama.",
+      "buttons": "Butonlar",
+      "buttonsDesc": "Çeşitler, boyutlar ve durumlar",
+      "variant": {
+        "default": "Birincil",
+        "secondary": "İkincil",
+        "outline": "Çerçeveli",
+        "ghost": "Sade",
+        "destructive": "Tehlikeli",
+        "link": "Bağlantı"
+      },
+      "size": {
+        "sm": "Küçük",
+        "default": "Normal",
+        "lg": "Büyük"
+      },
+      "add": "Ekle",
+      "download": "İndir",
+      "badges": "Rozetler",
+      "badgesDesc": "Durum ve etiket gösterimi",
+      "controls": "Form alanları",
+      "controlsDesc": "Metin, seçim, anahtar ve onay kutusu",
+      "namePlaceholder": "Adınızı yazın",
+      "city": "Şehir",
+      "disabled": "Devre dışı alan",
+      "billing": "Faturalama",
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "notify": "E-posta bildirimleri",
+      "terms": "Kullanım koşullarını kabul ediyorum",
+      "validation": "Doğrulamalı form",
+      "validationDesc": "Boş göndererek hata durumunu görün",
+      "projectName": "Proje adı",
+      "projectPlaceholder": "Örn. Yeni web sitesi",
+      "reset": "Temizle"
+    },
+    "widgets": {
+      "description": "Sayfalarda doğrudan kullanılabilecek kart örnekleri.",
+      "steps": "Adım göstergesi",
+      "stepsDesc": "Çok adımlı formlar için",
+      "step": {
+        "account": "Hesap",
+        "company": "Şirket",
+        "team": "Ekip",
+        "done": "Tamamlandı"
+      },
+      "next": "İleri",
+      "timeline": "Zaman çizelgesi",
+      "event": {
+        "deploy": {
+          "title": "Yeni sürüm yayınlandı",
+          "time": "5 dakika önce"
+        },
+        "comment": {
+          "title": "Selin bir yorum ekledi",
+          "time": "1 saat önce"
+        },
+        "payment": {
+          "title": "Ödeme onay bekliyor",
+          "time": "3 saat önce"
+        },
+        "member": {
+          "title": "Can ekibe katıldı",
+          "time": "Dün"
+        }
+      },
+      "tasks": "Görev listesi",
+      "task": {
+        "design": "Tasarımı tamamla",
+        "review": "Kod incelemesi yap",
+        "tests": "Testleri çalıştır",
+        "release": "Sürümü yayınla"
+      },
+      "profile": "Profil kartı",
+      "role": "Ürün Tasarımcısı",
+      "stat": {
+        "projects": "Proje",
+        "followers": "Takipçi",
+        "reviews": "Yorum"
+      },
+      "message": "Mesaj",
+      "pricing": "Fiyatlandırma",
+      "plan": {
+        "starter": "Başlangıç",
+        "pro": "Profesyonel",
+        "enterprise": "Kurumsal"
+      },
+      "popular": "Popüler",
+      "perMonth": "/ ay",
+      "choose": "Planı seç",
+      "feature": {
+        "users3": "3 kullanıcı",
+        "users25": "25 kullanıcı",
+        "unlimited": "Sınırsız kullanıcı",
+        "reports": "Temel raporlar",
+        "export": "Dışa aktarma",
+        "support": "Öncelikli destek"
+      }
+    }
   }
 }

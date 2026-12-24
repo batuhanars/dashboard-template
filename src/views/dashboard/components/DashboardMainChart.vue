@@ -2,146 +2,102 @@
 import '@/lib/chart-register'
 import { Line } from 'vue-chartjs'
 import type { ChartData, ChartOptions } from 'chart.js'
-import type { KpiMetric } from '@/types/api'
+import type { DashboardSummary, KpiMetric } from '@/types/api'
+import { formatBucket, formatCompact, formatPercent } from '@/lib/format'
+import { kpiFormatters } from './kpiFormatters'
 
-const props = defineProps<{
-  series: Array<{ date: string; value: number }>
-  metrics: KpiMetric[]
-}>()
+const props = defineProps<{ summary: DashboardSummary; viewKey: string }>()
 
-const { t } = useI18n()
-const { isDark } = useTheme()
+const { t, locale } = useI18n()
+const { theme, colors, cartesianOptions } = useChartTheme()
 
-const activeTab = ref(0)
+const activeKey = ref<KpiMetric['key']>('revenue')
 
-const tabs = computed(() =>
-  props.metrics.map((m) => ({ key: m.key, label: t(`dashboard.kpi.${m.key}`) })),
-)
+const chartKey = computed(() => `${props.viewKey}-${activeKey.value}-${theme.value}`)
 
-const chartKey = computed(() => `main-${isDark.value ? 'd' : 'l'}-${activeTab.value}`)
-
-const chartData = computed<ChartData>(() => {
-  const full = props.series
-  if (!full.length) return { labels: [], datasets: [] }
-
-  const half = Math.floor(full.length / 2)
-  const prev = full.slice(0, half)
-  const curr = full.slice(half)
-
-  const metric = props.metrics[activeTab.value]
-  const currMax = Math.max(...curr.map((p) => p.value)) || 1
-  const scale = metric ? metric.value / currMax : 1
-
-  const labels = curr.map((p, i) => (i % 3 === 0 ? p.date.slice(5) : ''))
-
-  const dashFrom = Math.floor(curr.length * 0.75)
-
-  const currentColor = isDark.value ? '#e2e8f0' : '#1e293b'
-  const previousColor = isDark.value ? '#93c5fd' : '#bfdbfe'
+const chartData = computed<ChartData<'line'>>(() => {
+  const series = props.summary.series.find((s) => s.key === activeKey.value)
+  const current = series?.current ?? []
+  // Dönemin ilk diliminde çizgi oluşmaz; veri görünsün diye tek nokta çizilir
+  const hasSinglePoint = current.filter((v) => v !== null).length === 1
+  const { series1, muted, surface } = colors.value
+  const { buckets, granularity } = props.summary
+  const spansYears = buckets[0]?.slice(0, 4) !== buckets.at(-1)?.slice(0, 4)
 
   return {
-    labels,
+    labels: buckets.map((bucket) => formatBucket(bucket, granularity, locale.value, spansYears)),
     datasets: [
       {
         label: t('dashboard.chart.currentPeriod'),
-        data: curr.map((p) => Math.round(p.value * scale)),
-        borderColor: currentColor,
-        borderWidth: 2.5,
-        tension: 0.45,
-        fill: false,
-        pointRadius: 0,
+        data: current,
+        borderColor: series1,
+        backgroundColor: `${series1}1a`,
+        pointBackgroundColor: series1,
+        pointBorderColor: surface,
+        pointBorderWidth: 2,
+        borderWidth: 2,
+        cubicInterpolationMode: 'monotone',
+        fill: true,
+        pointRadius: hasSinglePoint ? 5 : 0,
         pointHoverRadius: 5,
-        pointHoverBackgroundColor: currentColor,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        segment: { borderDash: (ctx: any) => (ctx.p0DataIndex >= dashFrom ? [7, 4] : undefined) },
       },
       {
         label: t('dashboard.chart.previousPeriod'),
-        data: prev.map((p) => Math.round(p.value * scale * 0.82)),
-        borderColor: previousColor,
-        borderWidth: 2,
-        tension: 0.45,
-        fill: false,
+        data: series?.previous ?? [],
+        borderColor: muted,
+        backgroundColor: muted,
+        pointBorderColor: surface,
+        pointBorderWidth: 2,
+        borderWidth: 1.5,
+        cubicInterpolationMode: 'monotone',
         pointRadius: 0,
         pointHoverRadius: 5,
-        pointHoverBackgroundColor: previousColor,
       },
     ],
   }
 })
 
-const chartOptions = computed<ChartOptions<'line'>>(() => {
-  const gridColor = isDark.value ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
-  const tickColor = isDark.value ? '#94a3b8' : '#94a3b8'
-
-  return {
-    responsive: true,
-    maintainAspectRatio: false,
-    animation: false,
-    interaction: { mode: 'index', intersect: false },
-    plugins: {
-      legend: {
-        position: 'top',
-        align: 'end',
-        labels: {
-          color: tickColor,
-          boxWidth: 8,
-          boxHeight: 8,
-          borderRadius: 4,
-          useBorderRadius: true,
-          font: { size: 11 },
-          padding: 16,
-        },
-      },
-      tooltip: {
-        backgroundColor: isDark.value ? '#1e293b' : '#ffffff',
-        titleColor: isDark.value ? '#f1f5f9' : '#0f172a',
-        bodyColor: isDark.value ? '#94a3b8' : '#64748b',
-        borderColor: isDark.value ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
-        borderWidth: 1,
-        padding: 10,
-        cornerRadius: 8,
-        callbacks: {
-          label: (ctx) => ` ${ctx.dataset.label}: ${ctx.formattedValue}`,
-        },
-      },
-    },
-    scales: {
-      x: {
-        grid: { display: false },
-        border: { display: false },
-        ticks: { color: tickColor, font: { size: 11 }, maxRotation: 0 },
-      },
-      y: {
-        grid: { color: gridColor },
-        border: { display: false, dash: [4, 4] },
-        ticks: { color: tickColor, font: { size: 11 } },
-      },
-    },
-  }
-})
+const chartOptions = computed(
+  () =>
+    cartesianOptions({
+      legend: true,
+      formatValue: kpiFormatters[activeKey.value],
+      formatTick: (value) =>
+        activeKey.value === 'conversion'
+          ? formatPercent(value)
+          : formatCompact(value, locale.value),
+    }) as ChartOptions<'line'>,
+)
 </script>
 
 <template>
-  <div class="rounded-xl bg-muted/60 dark:bg-muted">
-    <!-- Header: tabs -->
-    <div class="flex flex-wrap items-center gap-x-1 gap-y-2 border-b border-border/40 px-5 py-3">
-      <button
-        v-for="(tab, i) in tabs"
-        :key="tab.key"
-        class="rounded-md px-3 py-1.5 text-sm font-medium transition-colors"
-        :class="activeTab === i
-          ? 'bg-accent text-foreground'
-          : 'text-muted-foreground hover:text-foreground'"
-        @click="activeTab = i"
-      >
-        {{ tab.label }}
-      </button>
-    </div>
+  <PanelCard :title="$t('dashboard.chart.performance')" :subtitle="$t('dashboard.chart.performanceDesc')">
+    <template #actions>
+      <div class="bg-muted flex max-w-full items-center gap-0.5 overflow-x-auto [scrollbar-width:none] rounded-lg p-1">
+        <button
+          v-for="metric in summary.metrics"
+          :key="metric.key"
+          class="shrink-0 rounded-md px-3 py-1 text-xs font-medium transition-colors"
+          :class="
+            activeKey === metric.key
+              ? 'bg-card text-foreground shadow-xs'
+              : 'text-muted-foreground hover:text-foreground'
+          "
+          :aria-pressed="activeKey === metric.key"
+          @click="activeKey = metric.key"
+        >
+          {{ $t(`dashboard.kpi.${metric.key}`) }}
+        </button>
+      </div>
+    </template>
 
-    <!-- Chart -->
-    <div class="h-64 px-2 py-4">
-      <Line :key="chartKey" :data="chartData" :options="chartOptions" />
+    <div class="chart-frame h-72">
+      <Line
+        :key="chartKey"
+        :aria-label="$t('dashboard.chart.performance')"
+        :data="chartData"
+        :options="chartOptions"
+      />
     </div>
-  </div>
+  </PanelCard>
 </template>
