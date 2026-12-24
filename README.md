@@ -2,7 +2,7 @@
 
 Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin panel şablonu. Mock data ile sıfır backend bağımlılığı, dark mode ve TR/EN i18n baştan kurulu.
 
-![Dashboard Dark](docs/dashboard-dark.png)
+![Gösterge Paneli (dark)](docs/dashboard-dark.webp)
 
 ## Özellikler
 
@@ -11,6 +11,8 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
+- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form ve hazır kart örnekleri
+- **Animasyonlu veriler** — sayılar ve grafikler açılışta ve filtre değişiminde baştan oynar (`prefers-reduced-motion` desteklenir)
 - **Type-safe** — TypeScript strict, Zod şemaları, VeeValidate form validasyonu
 
 ## Stack
@@ -35,17 +37,71 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 
 ## Ekran Görüntüleri
 
-**Dashboard**
+**Gösterge Paneli**
 
 | Dark | Light |
 |------|-------|
-| ![Dashboard Dark](docs/dashboard-dark.png) | ![Dashboard Light](docs/dashboard-light.png) |
+| ![Gösterge Paneli (dark)](docs/dashboard-dark.webp) | ![Gösterge Paneli (light)](docs/dashboard-light.webp) |
 
-**Login**
+**Kullanıcılar**
 
 | Dark | Light |
 |------|-------|
-| ![Login Dark](docs/login-dark.png) | ![Login Light](docs/login-light.png) |
+| ![Kullanıcılar (dark)](docs/users-dark.webp) | ![Kullanıcılar (light)](docs/users-light.webp) |
+
+**Kullanıcı Detayı**
+
+| Dark | Light |
+|------|-------|
+| ![Kullanıcı Detayı (dark)](docs/user-detail-dark.webp) | ![Kullanıcı Detayı (light)](docs/user-detail-light.webp) |
+
+**Ayarlar**
+
+| Dark | Light |
+|------|-------|
+| ![Ayarlar (dark)](docs/settings-dark.webp) | ![Ayarlar (light)](docs/settings-light.webp) |
+
+**UI Kit: Grafik ve İstatistik**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Grafik ve İstatistik (dark)](docs/ui-kit-charts-dark.webp) | ![UI Kit: Grafik ve İstatistik (light)](docs/ui-kit-charts-light.webp) |
+
+**UI Kit: Tablolar**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Tablolar (dark)](docs/ui-kit-tables-dark.webp) | ![UI Kit: Tablolar (light)](docs/ui-kit-tables-light.webp) |
+
+**UI Kit: Uyarı ve Bildirim**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Uyarı ve Bildirim (dark)](docs/ui-kit-feedback-dark.webp) | ![UI Kit: Uyarı ve Bildirim (light)](docs/ui-kit-feedback-light.webp) |
+
+**UI Kit: Buton ve Form**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Buton ve Form (dark)](docs/ui-kit-forms-dark.webp) | ![UI Kit: Buton ve Form (light)](docs/ui-kit-forms-light.webp) |
+
+**UI Kit: Hazır Kartlar**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Hazır Kartlar (dark)](docs/ui-kit-widgets-dark.webp) | ![UI Kit: Hazır Kartlar (light)](docs/ui-kit-widgets-light.webp) |
+
+**Giriş**
+
+| Dark | Light |
+|------|-------|
+| ![Giriş (dark)](docs/login-dark.webp) | ![Giriş (light)](docs/login-light.webp) |
+
+**Şifremi Unuttum**
+
+| Dark | Light |
+|------|-------|
+| ![Şifremi Unuttum (dark)](docs/forgot-password-dark.webp) | ![Şifremi Unuttum (light)](docs/forgot-password-light.webp) |
 
 ## Hızlı Başlangıç
 
@@ -80,7 +136,7 @@ npm run dev
 
 `http://localhost:5173` adresine gidin. Giriş ekranında demo hesap bilgileri görüntülenir.
 
-**Demo hesap:** `demo@example.com` / `demo1234`
+**Demo hesap:** `demo@example.com` / `demo123`
 
 ## Ortam Değişkenleri
 
@@ -119,8 +175,8 @@ src/
 ├── components/
 │   ├── ui/                    # shadcn-vue primitifleri (otomatik çözümlenir)
 │   ├── layout/                # AppSidebar · AppHeader · AppBreadcrumb
-│   └── shared/                # DataTable · ConfirmDialog · StatCard · ChartCard · FormField
-├── composables/               # useAuth · useConfirm · useTheme · useLocale
+│   └── shared/                # DataTable · StatCard · ChartCard · DonutCard · AlertBanner · EmptyState …
+├── composables/               # useConfirm · useTheme · useLocale · useCountUp · useChartTheme …
 ├── layouts/                   # AuthLayout · DashboardLayout
 ├── lib/
 │   ├── api.ts                 # Mock/gerçek API switch
@@ -137,14 +193,15 @@ src/
     ├── auth/                  # LoginView · ForgotPasswordView
     ├── dashboard/             # DashboardView
     ├── users/                 # UsersListView · UserDetailView
-    └── settings/              # SettingsView
+    ├── settings/              # SettingsView
+    └── ui-kit/                # Bileşen vitrini (5 sayfa)
 ```
 
 ## Özelleştirme
 
 ### Renk paleti
 
-Tailwind v4 CSS değişkenlerini `src/assets/main.css` içinde bulacaksınız. `--primary`, `--background`, `--foreground` vb. değerleri değiştirerek marka renginizi uygulayın.
+Tailwind v4 CSS değişkenlerini `src/style.css` içinde bulacaksınız. `--primary`, `--background`, `--foreground` vb. değerleri değiştirerek marka renginizi uygulayın. Grafikler `--chart-*` değerlerini kullanır; bunlar hex olmalıdır.
 
 ### Yeni dil eklemek
 
@@ -158,7 +215,7 @@ Tailwind v4 CSS değişkenlerini `src/assets/main.css` içinde bulacaksınız. `
 1. `src/views/<alan>/MyView.vue` oluşturun.
 2. `src/router/index.ts`'e route ekleyin (`meta: { requiresAuth: true, titleKey: 'nav.myPage' }`).
 3. `src/locales/tr.json` ve `en.json`'a `nav.myPage` anahtarını ekleyin.
-4. `src/components/layout/AppSidebar.vue` içindeki `navItems` dizisine menü girişini ekleyin.
+4. `src/lib/nav.ts` içindeki `navGroups` dizisine menü girişini ekleyin.
 
 ## Komutlar
 
