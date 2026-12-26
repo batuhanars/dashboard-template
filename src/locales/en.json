@@ -61,7 +61,8 @@
     "uiKitWidgets": "Widgets",
     "uiKitCalendar": "Calendar",
     "uiKitMaps": "Maps",
-    "uiKitMessages": "Messages"
+    "uiKitMessages": "Messages",
+    "uiKitInbox": "Inbox"
   },
   "auth": {
     "login": {
@@ -670,6 +671,75 @@
         "reply1": "Got it, noted.",
         "reply2": "Thanks! I’ll get back to you shortly.",
         "reply3": "Works for me, let’s go ahead."
+      }
+    },
+    "tickets": {
+      "description": "Email-style conversations, shown here with support tickets. Click a ticket to open it.",
+      "search": "Search tickets, customers or messages",
+      "unread": "Unread",
+      "count": "({count})",
+      "teamName": "Support Team",
+      "to": "To: {name}",
+      "customer": "Customer",
+      "back": "Back to tickets",
+      "close": "Mark as resolved",
+      "reopen": "Reopen",
+      "closed": "Ticket marked as resolved",
+      "reopened": "Ticket reopened",
+      "reply": "Reply",
+      "placeholder": "Write your reply",
+      "sendAndClose": "Send and resolve",
+      "shortcut": "Press Ctrl + Enter to send",
+      "sent": "Reply sent",
+      "sentAndClosed": "Reply sent, ticket resolved",
+      "foldedCount": "Collapsed messages: {count}",
+      "expandAll": "Expand all",
+      "status": {
+        "waiting": "Awaiting reply",
+        "answered": "Answered",
+        "closed": "Resolved"
+      },
+      "category": {
+        "billing": "Billing",
+        "technical": "Technical",
+        "account": "Account",
+        "suggestion": "Suggestion"
+      },
+      "field": {
+        "company": "Company",
+        "email": "Email",
+        "phone": "Phone",
+        "since": "Customer since"
+      },
+      "sample": {
+        "invoice": {
+          "subject": "Double charge on the November invoice",
+          "m1": "Hello,\n\nOur November invoice shows the same plan charged twice. Could you check it?\n\nBest regards,\nDerya",
+          "m2": "Hello Derya,\n\nThanks for letting us know. We’re looking into the invoice and will get back to you today.",
+          "m3": "Thank you. We settle payments at the end of the month, so it’s important for us to sort this out this week.",
+          "m4": "Hello,\n\nThe second line was added by mistake. We’ve cancelled it and emailed you the corrected invoice.",
+          "m5": "We received the corrected invoice, thank you.\n\nOne more question: will the refund be deducted from the next invoice or returned to our card?"
+        },
+        "export": {
+          "subject": "Excel export stops halfway",
+          "m1": "Hello,\n\nWhen I try to download the order list as an Excel file, it stops halfway. There are about 4,000 records; smaller lists work fine.\n\nCould you help?"
+        },
+        "members": {
+          "subject": "Adding new users to the team",
+          "m1": "Hello, two more people have joined our team. How many users can we add on our current plan?",
+          "m2": "Hello Lara,\n\nYour plan includes up to 10 users and you currently have 6. You can send invitations from the Users page."
+        },
+        "darkReport": {
+          "subject": "Suggestion: dark theme for reports",
+          "m1": "The dark theme in the panel is very comfortable. It would be nice to have the same option for PDF reports.",
+          "m2": "Great suggestion, thank you! We’ve added it to our list and will let you know when we start working on it."
+        },
+        "login": {
+          "subject": "Login code not arriving",
+          "m1": "Hello, the code requested at login isn’t reaching my inbox.",
+          "m2": "Hello Selin,\n\nThe emails may have landed in your spam folder. Could you check and let us know?",
+          "m3": "Yes, it was there. I can log in now, thank you."
+        }
       }
     },
     "maps": {

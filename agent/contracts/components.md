@@ -57,6 +57,10 @@ props: { clearable?: boolean; align?: 'start' | 'end' }
 v-model: { from: string; to: string } | null   // iki uç da dahil
 ```
 
+## TextArea — `components/shared/TextArea.vue`
+
+Çok satırlı metin alanı; `rows`, `placeholder`, `maxlength` gibi öznitelikler doğrudan geçer. `v-model: string`, `focus()` dışa açıktır.
+
 ## ConfirmDialog + useConfirm
 
 shadcn-vue `AlertDialog` temelli, imperatif kullanım için composable.

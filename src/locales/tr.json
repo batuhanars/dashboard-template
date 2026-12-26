@@ -61,7 +61,8 @@
     "uiKitWidgets": "Hazır Kartlar",
     "uiKitCalendar": "Takvim",
     "uiKitMaps": "Harita",
-    "uiKitMessages": "Mesajlar"
+    "uiKitMessages": "Mesajlar",
+    "uiKitInbox": "Gelen Kutusu"
   },
   "auth": {
     "login": {
@@ -670,6 +671,75 @@
         "reply1": "Tamamdır, not aldım.",
         "reply2": "Teşekkürler! Birazdan dönüş yaparım.",
         "reply3": "Bana uyar, devam edelim."
+      }
+    },
+    "tickets": {
+      "description": "E-posta düzeninde yazışma; örnekte destek talepleri var. Açmak için bir talebe tıklayın.",
+      "search": "Talep, müşteri veya ileti ara",
+      "unread": "Okunmadı",
+      "count": "({count})",
+      "teamName": "Destek Ekibi",
+      "to": "Kime: {name}",
+      "customer": "Müşteri",
+      "back": "Taleplere dön",
+      "close": "Çözüldü olarak işaretle",
+      "reopen": "Yeniden aç",
+      "closed": "Talep çözüldü olarak işaretlendi",
+      "reopened": "Talep yeniden açıldı",
+      "reply": "Yanıtla",
+      "placeholder": "Yanıtınızı yazın",
+      "sendAndClose": "Gönder ve çöz",
+      "shortcut": "Ctrl + Enter ile gönderin",
+      "sent": "Yanıt gönderildi",
+      "sentAndClosed": "Yanıt gönderildi, talep çözüldü",
+      "foldedCount": "{count} ileti katlandı",
+      "expandAll": "Tümünü aç",
+      "status": {
+        "waiting": "Yanıt bekliyor",
+        "answered": "Yanıtlandı",
+        "closed": "Çözüldü"
+      },
+      "category": {
+        "billing": "Ödeme",
+        "technical": "Teknik",
+        "account": "Hesap",
+        "suggestion": "Öneri"
+      },
+      "field": {
+        "company": "Şirket",
+        "email": "E-posta",
+        "phone": "Telefon",
+        "since": "Müşteri olduğu tarih"
+      },
+      "sample": {
+        "invoice": {
+          "subject": "Kasım faturasında çift ücret görünüyor",
+          "m1": "Merhaba,\n\nKasım faturamızda aynı paket iki kez ücretlendirilmiş görünüyor. Kontrol edebilir misiniz?\n\nİyi çalışmalar,\nDerya",
+          "m2": "Merhaba Derya Hanım,\n\nHaber verdiğiniz için teşekkürler. Faturayı inceliyoruz, bugün içinde dönüş yapacağız.",
+          "m3": "Teşekkürler. Ödemeyi ay sonunda kapatacağız, o yüzden bu hafta netleşmesi bizim için önemli.",
+          "m4": "Merhaba,\n\nİkinci satır hatalı eklenmiş. İptal ettik, düzeltilmiş faturayı e-posta ile gönderdik.",
+          "m5": "Düzeltilmiş fatura ulaştı, teşekkürler.\n\nBir sorum daha olacak: iade edilen tutar bir sonraki faturadan mı düşülecek, yoksa karta mı yansıyacak?"
+        },
+        "export": {
+          "subject": "Excel dışa aktarma yarıda kalıyor",
+          "m1": "Merhaba,\n\nSipariş listesini Excel olarak indirmek istediğimde işlem yarıda kalıyor. Yaklaşık 4.000 kayıt var, daha küçük listelerde sorun yok.\n\nYardımcı olabilir misiniz?"
+        },
+        "members": {
+          "subject": "Ekibe yeni kullanıcı ekleme",
+          "m1": "Merhaba, ekibimize iki kişi daha katıldı. Mevcut pakette kaç kullanıcı ekleyebiliyoruz?",
+          "m2": "Merhaba Lara Hanım,\n\nPaketinizde 10 kullanıcıya kadar yer var, şu an 6 kullanıcınız bulunuyor. Kullanıcılar sayfasından davet gönderebilirsiniz."
+        },
+        "darkReport": {
+          "subject": "Raporlar için koyu tema önerisi",
+          "m1": "Panelin koyu teması çok rahat. PDF raporlarda da aynı seçenek olsa güzel olurdu.",
+          "m2": "Güzel öneri, teşekkürler! Listemize ekledik. Üzerinde çalışmaya başladığımızda size haber vereceğiz."
+        },
+        "login": {
+          "subject": "Giriş kodu gelmiyor",
+          "m1": "Merhaba, giriş yaparken istenen kod e-postama ulaşmıyor.",
+          "m2": "Merhaba Selin Hanım,\n\nE-postalar istenmeyen klasörüne düşmüş olabilir. Kontrol edip bize yazar mısınız?",
+          "m3": "Evet, oradaymış. Şimdi giriş yapabildim, teşekkür ederim."
+        }
       }
     },
     "maps": {

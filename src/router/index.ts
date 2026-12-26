@@ -88,6 +88,12 @@ const router = createRouter({
               component: () => import('@/views/ui-kit/UiKitMessagesView.vue'),
               meta: { requiresAuth: true, titleKey: 'nav.uiKitMessages' },
             },
+            {
+              path: 'inbox',
+              name: 'ui-kit-inbox',
+              component: () => import('@/views/ui-kit/UiKitInboxView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.uiKitInbox' },
+            },
           ],
         },
       ],
