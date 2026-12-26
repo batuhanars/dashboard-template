@@ -298,6 +298,7 @@ declare global {
   const useToggle: typeof import('@vueuse/core').useToggle
   const useTransition: typeof import('@vueuse/core').useTransition
   const useUiStore: typeof import('./stores/ui').useUiStore
+  const useUnsavedGuard: typeof import('./composables/useUnsavedGuard').useUnsavedGuard
   const useUrlSearchParams: typeof import('@vueuse/core').useUrlSearchParams
   const useUserMedia: typeof import('@vueuse/core').useUserMedia
   const useUsersList: typeof import('./composables/useUsersList').useUsersList
@@ -652,6 +653,7 @@ declare module 'vue' {
     readonly useToggle: UnwrapRef<typeof import('@vueuse/core')['useToggle']>
     readonly useTransition: UnwrapRef<typeof import('@vueuse/core')['useTransition']>
     readonly useUiStore: UnwrapRef<typeof import('./stores/ui')['useUiStore']>
+    readonly useUnsavedGuard: UnwrapRef<typeof import('./composables/useUnsavedGuard')['useUnsavedGuard']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
     readonly useUserMedia: UnwrapRef<typeof import('@vueuse/core')['useUserMedia']>
     readonly useUsersList: UnwrapRef<typeof import('./composables/useUsersList')['useUsersList']>

@@ -13,6 +13,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
+- **12 panel** — açılışta gelen klasik yönetim paneli (gösterge paneli, kullanıcılar, ayarlar) ve 11 örnek iş paneli: içerik yönetimi, e-ticaret, randevu, satış takibi, finans, eğitim, restoran, kargo, emlak, proje yönetimi, analitik
 - **Bileşenler** — `/components` altında en küçük parçalar: buton, şifre ve sayı kutusu, doğrulama kodu, resim yükleme, kaydırmalı aralık, pencere, sağ tık menüsü, akordeon… Her birinin yanında kodda aranacak adı yazar
 - **UI Kit** — `/ui-kit` altında bileşenlerden kurulan hazır bölümler: grafik, süreç ve akış (Gantt, dönüşüm hunisi, doluluk tablosu), tablo, form, içerik editörü, hazır kart, takvim, Türkiye il haritası, mesajlaşma, gelen kutusu ve Kanban panosu
 - **İpucu** — herhangi bir öğeye `data-tip="Metin"` yazmak yeter; yönü `data-tip-side` ile seçilir
@@ -253,7 +254,17 @@ Görmek istediğiniz grubu açın.
 </details>
 
 <details>
-<summary><b>Paneller</b> (10)</summary>
+<summary><b>Paneller</b> (11)</summary>
+
+**İçerik Yönetimi**
+
+| Dark | Light |
+|------|-------|
+| ![İçerik özeti (dark)](docs/panel-content-dark.webp) | ![İçerik özeti (light)](docs/panel-content-light.webp) |
+| ![Yazılar (dark)](docs/panel-content-posts-dark.webp) | ![Yazılar (light)](docs/panel-content-posts-light.webp) |
+| ![Yazı düzenleme (dark)](docs/panel-content-post-dark.webp) | ![Yazı düzenleme (light)](docs/panel-content-post-light.webp) |
+| ![Sayfalar (dark)](docs/panel-content-pages-dark.webp) | ![Sayfalar (light)](docs/panel-content-pages-light.webp) |
+| ![Galeri (dark)](docs/panel-content-gallery-dark.webp) | ![Galeri (light)](docs/panel-content-gallery-light.webp) |
 
 **E-ticaret**
 

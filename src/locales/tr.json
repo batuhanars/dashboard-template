@@ -61,6 +61,12 @@
       "wrongType": "Yalnızca PNG, JPG ya da WebP seçilebilir",
       "tooBig": "Resim {size} MB’tan büyük olamaz",
       "remove": "Resmi kaldır"
+    },
+    "unsaved": {
+      "title": "Değişiklikler kaydedilmedi",
+      "desc": "Sayfadan çıkarsanız yaptığınız değişiklikler kaybolur.",
+      "leave": "Kaydetmeden çık",
+      "stay": "Sayfada kal"
     }
   },
   "picker": {
@@ -831,15 +837,6 @@
     },
     "editor": {
       "description": "Yazı, haber ya da sayfa içeriği hazırlama ekranı; içerik yönetimi panellerinin temeli.",
-      "mode": "Görünüm",
-      "write": "Yaz",
-      "preview": "Önizle",
-      "titleLabel": "Yazı başlığı",
-      "titlePlaceholder": "Başlık yazın",
-      "untitled": "Başlıksız yazı",
-      "body": "Yazı içeriği",
-      "bodyPlaceholder": "Yazmaya başlayın…",
-      "emptyBody": "Yazı içeriği boş olamaz",
       "details": "Ayrıntılar",
       "cover": "Kapak resmi",
       "tags": "Etiketler",
@@ -849,34 +846,6 @@
         "news": "Haber",
         "campaign": "Kampanya",
         "story": "Hikâye"
-      },
-      "status": {
-        "draft": "Taslak",
-        "scheduled": "Zamanlandı",
-        "published": "Yayında"
-      },
-      "saved": {
-        "draft": "Taslak kaydedildi",
-        "scheduled": "Yazı seçtiğiniz gün yayınlanacak",
-        "published": "Yazı yayınlandı"
-      },
-      "publish": {
-        "title": "Yayın",
-        "date": "Yayın tarihi",
-        "now": "Hemen",
-        "clearDate": "Tarihi kaldır, hemen yayınla",
-        "draft": "Taslak kaydet",
-        "publish": "Yayınla",
-        "schedule": "Zamanla",
-        "dirty": "Kaydedilmemiş değişiklikler var",
-        "clean": "Bütün değişiklikler kayıtlı"
-      },
-      "search": {
-        "title": "Arama sonucu",
-        "desc": "Arama motorunda böyle görünür",
-        "noSummary": "Özet yazılmazsa yazının ilk satırları görünür.",
-        "slug": "Adres",
-        "summary": "Özet"
       }
     }
   },
@@ -1488,6 +1457,46 @@
       "addColumnAfter": "Sağa sütun ekle",
       "deleteColumn": "Sütunu sil",
       "deleteTable": "Tabloyu sil"
+    },
+    "mode": "Görünüm",
+    "write": "Yaz",
+    "preview": "Önizle",
+    "titleLabel": "Yazı başlığı",
+    "titlePlaceholder": "Başlık yazın",
+    "untitled": "Başlıksız yazı",
+    "body": "Yazı içeriği",
+    "bodyPlaceholder": "Yazmaya başlayın…",
+    "emptyBody": "Yazı içeriği boş olamaz",
+    "status": {
+      "draft": "Taslak",
+      "scheduled": "Zamanlandı",
+      "published": "Yayında",
+      "review": "İncelemede"
+    },
+    "saved": {
+      "draft": "Taslak kaydedildi",
+      "scheduled": "Yazı seçtiğiniz gün yayınlanacak",
+      "published": "Yazı yayınlandı"
+    },
+    "publish": {
+      "title": "Yayın",
+      "date": "Yayın tarihi",
+      "now": "Hemen",
+      "clearDate": "Tarihi kaldır, hemen yayınla",
+      "draft": "Taslak kaydet",
+      "publish": "Yayınla",
+      "schedule": "Zamanla",
+      "dirty": "Kaydedilmemiş değişiklikler var",
+      "clean": "Bütün değişiklikler kayıtlı",
+      "update": "Güncelle",
+      "unpublish": "Taslağa al"
+    },
+    "search": {
+      "title": "Arama sonucu",
+      "desc": "Arama motorunda böyle görünür",
+      "noSummary": "Özet yazılmazsa yazının ilk satırları görünür.",
+      "slug": "Adres",
+      "summary": "Özet"
     }
   }
 }

@@ -2,6 +2,7 @@ import type { Locale } from '@/stores/ui'
 import { analyticsPanel } from './analytics'
 import { bookingPanel } from './booking'
 import { cargoPanel } from './cargo'
+import { contentPanel } from './content'
 import { crmPanel } from './crm'
 import { ecommercePanel } from './ecommerce'
 import { educationPanel } from './education'
@@ -13,6 +14,7 @@ import type { Panel } from './types'
 
 /** Menüdeki sırayla. Bir paneli kaldırmak için buradaki satırını ve klasörünü silin. */
 export const panels: Panel[] = [
+  contentPanel,
   ecommercePanel,
   bookingPanel,
   crmPanel,

@@ -1,0 +1,145 @@
+{
+  "content": {
+    "title": "Content",
+    "missing": "It may have been deleted, or the address may be wrong.",
+    "nav": {
+      "overview": "Overview",
+      "posts": "Posts",
+      "pages": "Pages",
+      "gallery": "Gallery"
+    },
+    "category": {
+      "guide": "Guide",
+      "decor": "Decor",
+      "news": "News",
+      "campaign": "Campaign"
+    },
+    "overview": {
+      "subtitle": "Blog readership, upcoming posts and pending work.",
+      "kpi": {
+        "reads": "Reads (30 days)",
+        "fresh": "Posts published (30 days)",
+        "drafts": "Drafts",
+        "noAlt": "Images missing a description"
+      },
+      "vsPrevious": "vs previous 30 days",
+      "reads": "Daily reads",
+      "readsDesc": "Total for all published posts",
+      "last30": "Last 30 days",
+      "previous30": "Previous 30 days",
+      "categories": "Reads by category",
+      "categoriesDesc": "Last 30 days",
+      "totalReads": "reads",
+      "seeAll": "See all",
+      "upcoming": "Upcoming posts",
+      "upcomingDesc": "Published automatically on their day",
+      "noUpcoming": "No scheduled posts",
+      "waiting": "Waiting for review",
+      "waitingDesc": "Finished by the author, waiting for your approval",
+      "noWaiting": "Nothing left to review",
+      "top": "Most read",
+      "topDesc": "Last 30 days"
+    },
+    "posts": {
+      "subtitle": "Write, schedule and publish blog posts.",
+      "new": "New post",
+      "edit": "Edit post",
+      "notFound": "Post not found",
+      "column": {
+        "title": "Post",
+        "status": "Status",
+        "category": "Category",
+        "author": "Author",
+        "date": "Date",
+        "reads": "Reads"
+      },
+      "date": {
+        "published": "Published",
+        "scheduled": "Scheduled",
+        "edited": "Last edited"
+      },
+      "allCategories": "All categories",
+      "allAuthors": "All authors",
+      "selected": "{count} post selected | {count} posts selected",
+      "actionsFor": "Actions for {title}",
+      "publishNow": "Publish now",
+      "copy": "Duplicate",
+      "copyOf": "{title} (copy)",
+      "done": {
+        "published": "{count} post published | {count} posts published",
+        "draft": "{count} post moved to drafts | {count} posts moved to drafts",
+        "review": "{count} post sent for review | {count} posts sent for review",
+        "removed": "{count} post deleted | {count} posts deleted",
+        "copied": "Copy added to drafts"
+      },
+      "saved": {
+        "draft": "Draft saved",
+        "review": "Post sent for review",
+        "scheduled": "The post will be published on the day you chose",
+        "published": "Post published",
+        "updated": "Post updated"
+      },
+      "sendToReview": "Send for review",
+      "details": "Details",
+      "cover": "Cover image",
+      "addCover": "Choose a cover image",
+      "changeCover": "Change cover",
+      "tags": "Tags",
+      "addTag": "Type a tag and press Enter"
+    },
+    "pages": {
+      "subtitle": "The site's fixed pages and their place in the menu.",
+      "new": "New page",
+      "edit": "Edit page",
+      "notFound": "Page not found",
+      "tree": "Page structure",
+      "treeDesc": "Use the arrows to reorder and the switch to show pages in the menu",
+      "showInMenu": "Show in menu",
+      "menuFor": "Show {title} in the menu",
+      "moveUp": "Move {title} up",
+      "moveDown": "Move {title} down",
+      "removeNamed": "Delete {title}",
+      "removed": "“{title}” deleted",
+      "preview": "Site menu",
+      "previewDesc": "What visitors see",
+      "emptyMenu": "No pages in the menu",
+      "placement": "Place in the menu",
+      "parent": "Parent page",
+      "topLevel": "None, top level",
+      "cannotMove": "This page stays at the top level.",
+      "saved": {
+        "draft": "Draft saved",
+        "published": "Page published",
+        "updated": "Page updated"
+      }
+    },
+    "media": {
+      "subtitle": "{count} image, {size} in total | {count} images, {size} in total",
+      "upload": "Upload images",
+      "failed": "The image could not be added",
+      "tab": {
+        "all": "All",
+        "unused": "Unused",
+        "noAlt": "No description"
+      },
+      "search": "Search images",
+      "empty": "No images found",
+      "emptyDesc": "Change your search or upload a new image.",
+      "noAlt": "No description",
+      "usedIn": "{count} place | {count} places",
+      "notUsed": "Not used",
+      "detail": "Image details",
+      "name": "File name",
+      "uses": "Used in",
+      "kind": {
+        "post": "Post",
+        "page": "Page"
+      },
+      "inUse": "An image in use cannot be deleted; remove it from the places above first.",
+      "saved": "Image details saved",
+      "removed": "“{name}” deleted",
+      "pick": "Gallery",
+      "pickDesc": "Choose an image or upload a new one."
+    }
+  }
+}

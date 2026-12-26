@@ -1,0 +1,145 @@
+{
+  "content": {
+    "title": "İçerik Yönetimi",
+    "missing": "Silinmiş ya da adresi yanlış olabilir.",
+    "nav": {
+      "overview": "Özet",
+      "posts": "Yazılar",
+      "pages": "Sayfalar",
+      "gallery": "Galeri"
+    },
+    "category": {
+      "guide": "Rehber",
+      "decor": "Dekorasyon",
+      "news": "Haber",
+      "campaign": "Kampanya"
+    },
+    "overview": {
+      "subtitle": "Blogun okunması, sıradaki yayınlar ve bekleyen işler.",
+      "kpi": {
+        "reads": "Okunma (30 gün)",
+        "fresh": "Yayınlanan yazı (30 gün)",
+        "drafts": "Taslak",
+        "noAlt": "Açıklaması eksik resim"
+      },
+      "vsPrevious": "önceki 30 güne göre",
+      "reads": "Günlük okunma",
+      "readsDesc": "Yayındaki bütün yazıların toplamı",
+      "last30": "Son 30 gün",
+      "previous30": "Önceki 30 gün",
+      "categories": "Konulara göre okunma",
+      "categoriesDesc": "Son 30 gün",
+      "totalReads": "okunma",
+      "seeAll": "Tümü",
+      "upcoming": "Sıradaki yayınlar",
+      "upcomingDesc": "Günü gelince kendiliğinden yayınlanır",
+      "noUpcoming": "Zamanlanmış yazı yok",
+      "waiting": "İnceleme bekleyenler",
+      "waitingDesc": "Yazarı bitirdi, onayınızı bekliyor",
+      "noWaiting": "İncelenecek yazı kalmadı",
+      "top": "En çok okunanlar",
+      "topDesc": "Son 30 gün"
+    },
+    "posts": {
+      "subtitle": "Blog yazılarını yazın, zamanlayın ve yayınlayın.",
+      "new": "Yeni yazı",
+      "edit": "Yazıyı düzenle",
+      "notFound": "Yazı bulunamadı",
+      "column": {
+        "title": "Yazı",
+        "status": "Durum",
+        "category": "Kategori",
+        "author": "Yazar",
+        "date": "Tarih",
+        "reads": "Okunma"
+      },
+      "date": {
+        "published": "Yayınlandı",
+        "scheduled": "Yayınlanacak",
+        "edited": "Son değişiklik"
+      },
+      "allCategories": "Bütün kategoriler",
+      "allAuthors": "Bütün yazarlar",
+      "selected": "{count} yazı seçili",
+      "actionsFor": "{title}: işlemler",
+      "publishNow": "Hemen yayınla",
+      "copy": "Kopyasını oluştur",
+      "copyOf": "{title} (kopya)",
+      "done": {
+        "published": "{count} yazı yayınlandı",
+        "draft": "{count} yazı taslağa alındı",
+        "review": "{count} yazı incelemeye gönderildi",
+        "removed": "{count} yazı silindi",
+        "copied": "Kopya taslaklara eklendi"
+      },
+      "saved": {
+        "draft": "Taslak kaydedildi",
+        "review": "Yazı incelemeye gönderildi",
+        "scheduled": "Yazı seçtiğiniz gün yayınlanacak",
+        "published": "Yazı yayınlandı",
+        "updated": "Yazı güncellendi"
+      },
+      "sendToReview": "İncelemeye gönder",
+      "details": "Ayrıntılar",
+      "cover": "Kapak resmi",
+      "addCover": "Kapak resmi seçin",
+      "changeCover": "Kapağı değiştir",
+      "tags": "Etiketler",
+      "addTag": "Etiket yazıp Enter’a basın"
+    },
+    "pages": {
+      "subtitle": "Sitenin sabit sayfaları ve menüdeki yerleri.",
+      "new": "Yeni sayfa",
+      "edit": "Sayfayı düzenle",
+      "notFound": "Sayfa bulunamadı",
+      "tree": "Sayfa düzeni",
+      "treeDesc": "Oklarla sırasını, anahtarla menüde görünmesini değiştirin",
+      "showInMenu": "Menüde göster",
+      "menuFor": "{title} sayfasını menüde göster",
+      "moveUp": "{title}: yukarı al",
+      "moveDown": "{title}: aşağı al",
+      "removeNamed": "{title}: sil",
+      "removed": "“{title}” silindi",
+      "preview": "Site menüsü",
+      "previewDesc": "Ziyaretçinin gördüğü hâli",
+      "emptyMenu": "Menüde sayfa yok",
+      "placement": "Menüdeki yeri",
+      "parent": "Üst sayfa",
+      "topLevel": "Yok, ana sırada",
+      "cannotMove": "Bu sayfa ana sırada kalır.",
+      "saved": {
+        "draft": "Taslak kaydedildi",
+        "published": "Sayfa yayınlandı",
+        "updated": "Sayfa güncellendi"
+      }
+    },
+    "media": {
+      "subtitle": "{count} resim, toplam {size}",
+      "upload": "Resim yükle",
+      "failed": "Resim eklenemedi",
+      "tab": {
+        "all": "Tümü",
+        "unused": "Kullanılmayan",
+        "noAlt": "Açıklaması eksik"
+      },
+      "search": "Resim ara",
+      "empty": "Resim bulunamadı",
+      "emptyDesc": "Aramayı değiştirin ya da yeni resim yükleyin.",
+      "noAlt": "Açıklama yok",
+      "usedIn": "{count} yerde",
+      "notUsed": "Kullanılmıyor",
+      "detail": "Resim ayrıntısı",
+      "name": "Dosya adı",
+      "uses": "Kullanıldığı yerler",
+      "kind": {
+        "post": "Yazı",
+        "page": "Sayfa"
+      },
+      "inUse": "Kullanılan resim silinemez; önce yukarıdaki yerlerden kaldırın.",
+      "saved": "Resim bilgileri kaydedildi",
+      "removed": "“{name}” silindi",
+      "pick": "Galeri",
+      "pickDesc": "Bir resim seçin ya da yenisini yükleyin."
+    }
+  }
+}

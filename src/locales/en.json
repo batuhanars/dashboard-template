@@ -61,6 +61,12 @@
       "wrongType": "Only PNG, JPG or WebP files can be used",
       "tooBig": "The image cannot be larger than {size} MB",
       "remove": "Remove image"
+    },
+    "unsaved": {
+      "title": "You have unsaved changes",
+      "desc": "If you leave this page, your changes will be lost.",
+      "leave": "Leave without saving",
+      "stay": "Stay on page"
     }
   },
   "picker": {
@@ -831,15 +837,6 @@
     },
     "editor": {
       "description": "A screen for writing posts, news or page content; the base of a content management panel.",
-      "mode": "View",
-      "write": "Write",
-      "preview": "Preview",
-      "titleLabel": "Post title",
-      "titlePlaceholder": "Write a title",
-      "untitled": "Untitled post",
-      "body": "Post content",
-      "bodyPlaceholder": "Start writing…",
-      "emptyBody": "The content cannot be empty",
       "details": "Details",
       "cover": "Cover image",
       "tags": "Tags",
@@ -849,34 +846,6 @@
         "news": "News",
         "campaign": "Campaign",
         "story": "Story"
-      },
-      "status": {
-        "draft": "Draft",
-        "scheduled": "Scheduled",
-        "published": "Published"
-      },
-      "saved": {
-        "draft": "Draft saved",
-        "scheduled": "The post will go live on the chosen day",
-        "published": "Post published"
-      },
-      "publish": {
-        "title": "Publishing",
-        "date": "Publish date",
-        "now": "Right away",
-        "clearDate": "Clear the date, publish right away",
-        "draft": "Save draft",
-        "publish": "Publish",
-        "schedule": "Schedule",
-        "dirty": "You have unsaved changes",
-        "clean": "All changes are saved"
-      },
-      "search": {
-        "title": "Search result",
-        "desc": "How it looks in a search engine",
-        "noSummary": "Without a summary, the first lines of the post are shown.",
-        "slug": "Address",
-        "summary": "Summary"
       }
     }
   },
@@ -1488,6 +1457,46 @@
       "addColumnAfter": "Add column to the right",
       "deleteColumn": "Delete column",
       "deleteTable": "Delete table"
+    },
+    "mode": "View",
+    "write": "Write",
+    "preview": "Preview",
+    "titleLabel": "Post title",
+    "titlePlaceholder": "Write a title",
+    "untitled": "Untitled post",
+    "body": "Post content",
+    "bodyPlaceholder": "Start writing…",
+    "emptyBody": "The content cannot be empty",
+    "status": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "review": "In review"
+    },
+    "saved": {
+      "draft": "Draft saved",
+      "scheduled": "The post will go live on the chosen day",
+      "published": "Post published"
+    },
+    "publish": {
+      "title": "Publishing",
+      "date": "Publish date",
+      "now": "Right away",
+      "clearDate": "Clear the date, publish right away",
+      "draft": "Save draft",
+      "publish": "Publish",
+      "schedule": "Schedule",
+      "dirty": "You have unsaved changes",
+      "clean": "All changes are saved",
+      "update": "Update",
+      "unpublish": "Move to draft"
+    },
+    "search": {
+      "title": "Search result",
+      "desc": "How it looks in a search engine",
+      "noSummary": "Without a summary, the first lines of the post are shown.",
+      "slug": "Address",
+      "summary": "Summary"
     }
   }
 }
