@@ -3,7 +3,9 @@
     "title": "Restaurant",
     "nav": {
       "overview": "Overview",
-      "orders": "Orders"
+      "orders": "Orders",
+      "tables": "Tables",
+      "menu": "Menu"
     },
     "minutes": "{count} min",
     "late": "late",
@@ -44,7 +46,15 @@
       "served": "{order} is served",
       "cancelled": "{order}: order cancelled",
       "added": "{order}: order sent to the kitchen",
-      "saved": "{order}: order updated"
+      "saved": "{order}: order updated",
+      "paid": "Table {no} bill closed: {total}",
+      "moved": "Table {from} moved to table {to}",
+      "soldOut": "{name} marked as sold out",
+      "available": "{name} is available again",
+      "itemAdded": "{name} added to the menu",
+      "itemSaved": "{name} saved",
+      "itemRemoved": "{name} removed from the menu",
+      "prices": "{count} prices updated"
     },
     "overview": {
       "title": "Restaurant Overview",
@@ -95,6 +105,75 @@
       "total": "Total",
       "cancel": "Cancel order",
       "send": "Send to kitchen"
+    },
+    "payment": {
+      "card": "Card",
+      "cash": "Cash"
+    },
+    "tableState": {
+      "free": "Free",
+      "waiting": "Waiting for food",
+      "eating": "Seated"
+    },
+    "table": {
+      "subtitle": "Floor plan and open bills. Tap a free table to start an order.",
+      "kpi": {
+        "occupied": "Tables in use",
+        "open": "Open bills",
+        "seats": "Seats at free tables",
+        "closed": "Bills closed today"
+      },
+      "plan": "{count} tables",
+      "open": "Table {no}, {state}",
+      "openFor": "Open for {count} minutes",
+      "bill": "Bill",
+      "orderNo": "Order #{no}",
+      "addOrder": "Add order",
+      "moveTo": "Move table",
+      "movePlaceholder": "Select a free table",
+      "noFree": "No free tables",
+      "split": "People",
+      "fewer": "Fewer people",
+      "morePeople": "More people",
+      "perPerson": "Per person",
+      "pay": "Close bill",
+      "payWith": "Close · {method}",
+      "kitchenOpen": "An order is still in the kitchen; the bill can be closed once it is served.",
+      "closed": "Bills closed today",
+      "closedDesc": "Most recent first",
+      "noClosed": "No bills closed today"
+    },
+    "menuPage": {
+      "subtitle": "Items, prices and availability",
+      "new": "New item",
+      "edit": "Edit item",
+      "formDesc": "Price changes do not affect existing orders.",
+      "name": "Item name",
+      "category": "Category",
+      "price": "Price (₺)",
+      "priceColumn": "Price",
+      "prep": "Prep time",
+      "prepMinutes": "Prep time (minutes)",
+      "sold": "Sold in 7 days",
+      "available": "Available",
+      "toggle": "{name} available",
+      "soldOut": "Sold out",
+      "nameTaken": "An item with this name is already on the menu",
+      "invalidPrice": "Enter a price above zero",
+      "invalidPrep": "Enter a whole number from 1 to 90",
+      "remove": "Remove from menu"
+    },
+    "prices": {
+      "action": "Update prices",
+      "desc": "New prices are rounded to {step} lira.",
+      "scope": "Which items?",
+      "all": "Whole menu",
+      "percent": "Change (%)",
+      "percentHint": "Use a minus sign for a discount, such as -10.",
+      "invalid": "Enter a number from -90 to 200, other than zero",
+      "preview": "Preview",
+      "apply": "Update {count} prices",
+      "nothing": "No price changes at this rate"
     }
   }
 }

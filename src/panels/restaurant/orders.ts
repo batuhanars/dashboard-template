@@ -10,6 +10,9 @@ export const BOARD_STATUSES = ['new', 'preparing', 'ready', 'served'] as const
 export type BoardStatus = (typeof BOARD_STATUSES)[number]
 export type OrderStatus = BoardStatus | 'cancelled'
 
+export const PAYMENTS = ['card', 'cash'] as const
+export type Payment = (typeof PAYMENTS)[number]
+
 export interface OrderLine {
   itemId: string
   name: string
@@ -37,6 +40,9 @@ export interface Order {
   targetMinutes: number
   readyAt: string | null
   servedAt: string | null
+  /** Masa hesabının kapandığı an; gel al ve paket baştan ödenir */
+  paidAt: string | null
+  payment: Payment | null
 }
 
 export type OrderDraft = Pick<Order, 'channel' | 'tableId' | 'customer' | 'lines'>

@@ -41,6 +41,9 @@ const LIVE: { status: BoardStatus; ago: number; readyAgo?: number; servedAgo?: n
   { status: 'new', ago: 1 },
 ]
 
+const MEAL_MINUTES = [15, 40] as const
+const CARD_RATE = 0.75
+
 interface Context {
   menu: readonly MenuItem[]
   tables: readonly Table[]
@@ -87,6 +90,11 @@ function createOrder(context: Context, no: number, createdAt: dayjs.Dayjs): Orde
   const items = pickItems(context, random.int(1, isDineIn ? 4 : 2))
   const targetMinutes = targetOf(items)
   const readyAt = createdAt.add(Math.round(targetMinutes * (0.55 + random.next() * 0.6)), 'minute')
+  const servedAt = readyAt.add(random.int(1, 6), 'minute')
+  // Yemek bittikten sonra hesap kapanır; gel al ve paket baştan ödenir
+  const paidAt = isDineIn
+    ? servedAt.add(random.int(MEAL_MINUTES[0], MEAL_MINUTES[1]), 'minute')
+    : createdAt
   return {
     id: `order-${createdAt.format('YYYYMMDD')}-${no}`,
     no,
@@ -98,7 +106,9 @@ function createOrder(context: Context, no: number, createdAt: dayjs.Dayjs): Orde
     createdAt: createdAt.toISOString(),
     targetMinutes,
     readyAt: readyAt.toISOString(),
-    servedAt: readyAt.add(random.int(1, 6), 'minute').toISOString(),
+    servedAt: servedAt.toISOString(),
+    paidAt: paidAt.toISOString(),
+    payment: random.next() < CARD_RATE ? 'card' : 'cash',
   }
 }
 
@@ -138,6 +148,12 @@ export function createTodayOrders(
   const earlier = timesOf(current.startOf('day'), context.random)
     .filter((time) => time.isBefore(liveStart))
     .map((time, i) => createOrder(context, i + 1, time))
+    .map((order) => {
+      // Hesabı henüz kapanmamış görünmesin: masalar canlı siparişlere kalır
+      const paidAt =
+        order.paidAt && order.paidAt < current.toISOString() ? order.paidAt : order.servedAt
+      return { ...order, paidAt }
+    })
   // Açık siparişler farklı masalarda durur
   const freeTables = [...tables]
   const live = LIVE.map(({ status, ago, readyAgo, servedAgo }, i) => {
@@ -151,6 +167,7 @@ export function createTodayOrders(
       tableId: order.channel === 'dineIn' ? (table?.id ?? null) : null,
       readyAt: at(readyAgo),
       servedAt: at(servedAgo),
+      ...(order.channel === 'dineIn' && { paidAt: null, payment: null }),
     }
   })
   return [...earlier, ...live]

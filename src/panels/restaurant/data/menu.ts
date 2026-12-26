@@ -49,8 +49,8 @@ export const createMenu = (): MenuItem[] =>
     })),
   )
 
-const HALL_SEATS = [2, 2, 4, 4, 4, 4, 6, 6, 2, 8]
-const GARDEN_SEATS = [4, 4, 2, 2, 6, 4]
+const HALL_SEATS = [2, 2, 4, 4, 4, 4, 6, 8, 2, 4]
+const GARDEN_SEATS = [4, 4, 2, 2, 6, 6]
 
 export const createTables = (): Table[] =>
   [...HALL_SEATS, ...GARDEN_SEATS].map((seats, i) => ({

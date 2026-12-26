@@ -19,6 +19,12 @@ export const restaurantPanel: Panel = {
         labelKey: 'restaurant.nav.orders',
         path: '/panels/restaurant/orders',
       },
+      {
+        name: 'restaurant-tables',
+        labelKey: 'restaurant.nav.tables',
+        path: '/panels/restaurant/tables',
+      },
+      { name: 'restaurant-menu', labelKey: 'restaurant.nav.menu', path: '/panels/restaurant/menu' },
     ],
   },
   route: {
@@ -38,6 +44,18 @@ export const restaurantPanel: Panel = {
         name: 'restaurant-orders',
         component: () => import('./OrdersView.vue'),
         meta: { requiresAuth: true, titleKey: 'restaurant.nav.orders' },
+      },
+      {
+        path: 'tables',
+        name: 'restaurant-tables',
+        component: () => import('./TablesView.vue'),
+        meta: { requiresAuth: true, titleKey: 'restaurant.nav.tables' },
+      },
+      {
+        path: 'menu',
+        name: 'restaurant-menu',
+        component: () => import('./MenuView.vue'),
+        meta: { requiresAuth: true, titleKey: 'restaurant.nav.menu' },
       },
     ],
   },

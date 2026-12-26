@@ -107,6 +107,8 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 |------|-------|
 | ![Restoran özeti (dark)](docs/panel-restaurant-dark.webp) | ![Restoran özeti (light)](docs/panel-restaurant-light.webp) |
 | ![Siparişler (dark)](docs/panel-restaurant-orders-dark.webp) | ![Siparişler (light)](docs/panel-restaurant-orders-light.webp) |
+| ![Masalar (dark)](docs/panel-restaurant-tables-dark.webp) | ![Masalar (light)](docs/panel-restaurant-tables-light.webp) |
+| ![Menü (dark)](docs/panel-restaurant-menu-dark.webp) | ![Menü (light)](docs/panel-restaurant-menu-light.webp) |
 
 **UI Kit: Grafik ve İstatistik**
 

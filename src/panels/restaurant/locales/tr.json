@@ -3,7 +3,9 @@
     "title": "Restoran",
     "nav": {
       "overview": "Özet",
-      "orders": "Siparişler"
+      "orders": "Siparişler",
+      "tables": "Masalar",
+      "menu": "Menü"
     },
     "minutes": "{count} dk",
     "late": "gecikti",
@@ -44,7 +46,15 @@
       "served": "{order} teslim edildi",
       "cancelled": "{order} siparişi iptal edildi",
       "added": "{order} siparişi mutfağa gönderildi",
-      "saved": "{order} siparişi güncellendi"
+      "saved": "{order} siparişi güncellendi",
+      "paid": "Masa {no} hesabı kapandı: {total}",
+      "moved": "Masa {from}, Masa {to} yerine taşındı",
+      "soldOut": "{name} tükendi olarak işaretlendi",
+      "available": "{name} yeniden satışta",
+      "itemAdded": "{name} menüye eklendi",
+      "itemSaved": "{name} kaydedildi",
+      "itemRemoved": "{name} menüden silindi",
+      "prices": "{count} ürünün fiyatı güncellendi"
     },
     "overview": {
       "title": "Restoran Özeti",
@@ -95,6 +105,75 @@
       "total": "Toplam",
       "cancel": "Siparişi iptal et",
       "send": "Mutfağa gönder"
+    },
+    "payment": {
+      "card": "Kart",
+      "cash": "Nakit"
+    },
+    "tableState": {
+      "free": "Boş",
+      "waiting": "Yemek bekliyor",
+      "eating": "Oturuyor"
+    },
+    "table": {
+      "subtitle": "Salon planı ve açık hesaplar. Boş masaya dokununca sipariş açılır.",
+      "kpi": {
+        "occupied": "Dolu masa",
+        "open": "Açık hesap",
+        "seats": "Boş masalardaki koltuk",
+        "closed": "Bugün kapanan hesap"
+      },
+      "plan": "{count} masa",
+      "open": "Masa {no}, {state}",
+      "openFor": "{count} dakikadır açık",
+      "bill": "Hesap",
+      "orderNo": "Sipariş #{no}",
+      "addOrder": "Sipariş ekle",
+      "moveTo": "Masayı taşı",
+      "movePlaceholder": "Boş masa seçin",
+      "noFree": "Boş masa yok",
+      "split": "Kişi sayısı",
+      "fewer": "Kişi azalt",
+      "morePeople": "Kişi artır",
+      "perPerson": "Kişi başı",
+      "pay": "Hesabı kapat",
+      "payWith": "{method} ile kapat",
+      "kitchenOpen": "Mutfakta siparişi var; teslim edilince hesap kapatılabilir.",
+      "closed": "Bugün kapanan hesaplar",
+      "closedDesc": "En son kapanan önde",
+      "noClosed": "Bugün kapanan hesap yok"
+    },
+    "menuPage": {
+      "subtitle": "Ürünler, fiyatlar ve satış durumu",
+      "new": "Yeni ürün",
+      "edit": "Ürünü düzenle",
+      "formDesc": "Fiyat değişikliği verilmiş siparişleri etkilemez.",
+      "name": "Ürün adı",
+      "category": "Kategori",
+      "price": "Fiyat (₺)",
+      "priceColumn": "Fiyat",
+      "prep": "Hazırlama",
+      "prepMinutes": "Hazırlama süresi (dakika)",
+      "sold": "7 günde satılan",
+      "available": "Satışta",
+      "toggle": "{name} satışta",
+      "soldOut": "Tükenen",
+      "nameTaken": "Menüde bu adda bir ürün var",
+      "invalidPrice": "Sıfırdan büyük bir fiyat yazın",
+      "invalidPrep": "1 ile 90 arasında bir tam sayı yazın",
+      "remove": "Menüden sil"
+    },
+    "prices": {
+      "action": "Fiyatları güncelle",
+      "desc": "Yeni fiyatlar {step} liraya yuvarlanır.",
+      "scope": "Hangi ürünler?",
+      "all": "Bütün menü",
+      "percent": "Değişim (%)",
+      "percentHint": "İndirim için eksi yazın, örneğin -10.",
+      "invalid": "-90 ile 200 arasında, sıfırdan farklı bir sayı yazın",
+      "preview": "Önizleme",
+      "apply": "{count} fiyatı güncelle",
+      "nothing": "Bu oranla hiçbir fiyat değişmiyor"
     }
   }
 }
