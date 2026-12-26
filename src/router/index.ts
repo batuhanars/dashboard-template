@@ -106,6 +106,12 @@ const router = createRouter({
               meta: { requiresAuth: true, titleKey: 'nav.uiKitForms' },
             },
             {
+              path: 'editor',
+              name: 'ui-kit-editor',
+              component: () => import('@/views/ui-kit/UiKitEditorView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.uiKitEditor' },
+            },
+            {
               path: 'widgets',
               name: 'ui-kit-widgets',
               component: () => import('@/views/ui-kit/UiKitWidgetsView.vue'),

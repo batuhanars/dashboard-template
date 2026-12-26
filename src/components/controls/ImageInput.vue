@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ImagePlus, Trash2 } from 'lucide-vue-next'
-
-const TYPES = ['image/png', 'image/jpeg', 'image/webp']
-const BYTES_PER_MB = 1024 * 1024
+import { IMAGE_TYPES, imageProblem } from '@/lib/image-file'
 
 /** Sürükleyip bırakarak ya da seçerek resim ekler. `current` önceden kayıtlı resmin adresidir. */
 const props = withDefaults(
@@ -21,14 +19,9 @@ const url = computed(() => picked.value ?? props.current)
 
 function choose(next: File | undefined) {
   if (!next) return
-  if (!TYPES.includes(next.type)) {
-    error.value = t('common.image.wrongType')
-  } else if (next.size > props.maxMb * BYTES_PER_MB) {
-    error.value = t('common.image.tooBig', { size: props.maxMb })
-  } else {
-    error.value = ''
-    file.value = next
-  }
+  const problem = imageProblem(next, props.maxMb)
+  error.value = problem ? t(`common.image.${problem}`, { size: props.maxMb }) : ''
+  if (!problem) file.value = next
 }
 function pick(event: Event) {
   const input = event.target as HTMLInputElement
@@ -61,7 +54,7 @@ const { isOverDropZone } = useDropZone(area, { onDrop: (files) => choose(files?.
           ref="field"
           type="file"
           class="sr-only"
-          :accept="TYPES.join(',')"
+          :accept="IMAGE_TYPES.join(',')"
           :aria-label="label"
           @change="pick"
         />

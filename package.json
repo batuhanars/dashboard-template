@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
@@ -14,6 +15,13 @@
     "@tailwindcss/vite": "^4.3.0",
     "@tanstack/vue-query": "^5.101.0",
     "@tanstack/vue-table": "^8.21.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-text-align": "^3.35.3",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@tiptap/vue-3": "^3.35.3",
     "@vee-validate/zod": "^4.15.1",
     "@vueuse/core": "^14.3.0",
     "axios": "^1.17.0",

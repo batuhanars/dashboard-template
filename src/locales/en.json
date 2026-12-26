@@ -96,6 +96,7 @@
     "uiKitCharts": "Charts & Stats",
     "uiKitTables": "Tables",
     "uiKitForms": "Forms",
+    "uiKitEditor": "Content Editor",
     "uiKitWidgets": "Widgets",
     "uiKitCalendar": "Calendar",
     "uiKitMaps": "Maps",
@@ -827,6 +828,56 @@
       "room": "Room",
       "seats": "Seats {count}",
       "hours": "{count}h"
+    },
+    "editor": {
+      "description": "A screen for writing posts, news or page content; the base of a content management panel.",
+      "mode": "View",
+      "write": "Write",
+      "preview": "Preview",
+      "titleLabel": "Post title",
+      "titlePlaceholder": "Write a title",
+      "untitled": "Untitled post",
+      "body": "Post content",
+      "bodyPlaceholder": "Start writing…",
+      "emptyBody": "The content cannot be empty",
+      "details": "Details",
+      "cover": "Cover image",
+      "tags": "Tags",
+      "category": {
+        "label": "Category",
+        "guide": "Guide",
+        "news": "News",
+        "campaign": "Campaign",
+        "story": "Story"
+      },
+      "status": {
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "published": "Published"
+      },
+      "saved": {
+        "draft": "Draft saved",
+        "scheduled": "The post will go live on the chosen day",
+        "published": "Post published"
+      },
+      "publish": {
+        "title": "Publishing",
+        "date": "Publish date",
+        "now": "Right away",
+        "clearDate": "Clear the date, publish right away",
+        "draft": "Save draft",
+        "publish": "Publish",
+        "schedule": "Schedule",
+        "dirty": "You have unsaved changes",
+        "clean": "All changes are saved"
+      },
+      "search": {
+        "title": "Search result",
+        "desc": "How it looks in a search engine",
+        "noSummary": "Without a summary, the first lines of the post are shown.",
+        "slug": "Address",
+        "summary": "Summary"
+      }
     }
   },
   "inbox": {
@@ -1383,6 +1434,60 @@
         "done": "Done"
       },
       "next": "Next"
+    }
+  },
+  "editor": {
+    "toolbar": "Formatting",
+    "undo": "Undo",
+    "redo": "Redo",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "code": "Code",
+    "bulletList": "Bulleted list",
+    "orderedList": "Numbered list",
+    "blockquote": "Quote",
+    "codeBlock": "Code block",
+    "line": "Divider",
+    "clear": "Clear formatting",
+    "words": "{count} word | {count} words",
+    "block": {
+      "label": "Text type",
+      "paragraph": "Text",
+      "h2": "Heading",
+      "h3": "Subheading",
+      "h4": "Small heading"
+    },
+    "align": {
+      "left": "Align left",
+      "center": "Center",
+      "right": "Align right"
+    },
+    "link": {
+      "title": "Link",
+      "url": "Address",
+      "remove": "Remove link",
+      "invalid": "Enter a valid address"
+    },
+    "image": {
+      "title": "Image",
+      "pick": "Pick an image or drop it here",
+      "alt": "Image description",
+      "altPlaceholder": "e.g. Grey sofa by the window",
+      "altHint": "Read aloud to people who cannot see it.",
+      "add": "Add",
+      "failed": "Could not add the image, try again",
+      "uploading": "Uploading image…"
+    },
+    "table": {
+      "insert": "Insert table",
+      "edit": "Edit table",
+      "addRowAfter": "Add row below",
+      "deleteRow": "Delete row",
+      "addColumnAfter": "Add column to the right",
+      "deleteColumn": "Delete column",
+      "deleteTable": "Delete table"
     }
   }
 }

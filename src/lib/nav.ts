@@ -65,6 +65,7 @@ export const navGroups: NavGroup[] = [
           { name: 'ui-kit-process', labelKey: 'nav.uiKitProcess', path: '/ui-kit/process' },
           { name: 'ui-kit-tables', labelKey: 'nav.uiKitTables', path: '/ui-kit/tables' },
           { name: 'ui-kit-forms', labelKey: 'nav.uiKitForms', path: '/ui-kit/forms' },
+          { name: 'ui-kit-editor', labelKey: 'nav.uiKitEditor', path: '/ui-kit/editor' },
           { name: 'ui-kit-widgets', labelKey: 'nav.uiKitWidgets', path: '/ui-kit/widgets' },
           { name: 'ui-kit-calendar', labelKey: 'nav.uiKitCalendar', path: '/ui-kit/calendar' },
           { name: 'ui-kit-maps', labelKey: 'nav.uiKitMaps', path: '/ui-kit/maps' },

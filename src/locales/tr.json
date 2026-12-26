@@ -96,6 +96,7 @@
     "uiKitCharts": "Grafik ve İstatistik",
     "uiKitTables": "Tablolar",
     "uiKitForms": "Formlar",
+    "uiKitEditor": "İçerik Editörü",
     "uiKitWidgets": "Hazır Kartlar",
     "uiKitCalendar": "Takvim",
     "uiKitMaps": "Harita",
@@ -827,6 +828,56 @@
       "room": "Oda",
       "seats": "{count} kişilik",
       "hours": "{count} sa"
+    },
+    "editor": {
+      "description": "Yazı, haber ya da sayfa içeriği hazırlama ekranı; içerik yönetimi panellerinin temeli.",
+      "mode": "Görünüm",
+      "write": "Yaz",
+      "preview": "Önizle",
+      "titleLabel": "Yazı başlığı",
+      "titlePlaceholder": "Başlık yazın",
+      "untitled": "Başlıksız yazı",
+      "body": "Yazı içeriği",
+      "bodyPlaceholder": "Yazmaya başlayın…",
+      "emptyBody": "Yazı içeriği boş olamaz",
+      "details": "Ayrıntılar",
+      "cover": "Kapak resmi",
+      "tags": "Etiketler",
+      "category": {
+        "label": "Kategori",
+        "guide": "Rehber",
+        "news": "Haber",
+        "campaign": "Kampanya",
+        "story": "Hikâye"
+      },
+      "status": {
+        "draft": "Taslak",
+        "scheduled": "Zamanlandı",
+        "published": "Yayında"
+      },
+      "saved": {
+        "draft": "Taslak kaydedildi",
+        "scheduled": "Yazı seçtiğiniz gün yayınlanacak",
+        "published": "Yazı yayınlandı"
+      },
+      "publish": {
+        "title": "Yayın",
+        "date": "Yayın tarihi",
+        "now": "Hemen",
+        "clearDate": "Tarihi kaldır, hemen yayınla",
+        "draft": "Taslak kaydet",
+        "publish": "Yayınla",
+        "schedule": "Zamanla",
+        "dirty": "Kaydedilmemiş değişiklikler var",
+        "clean": "Bütün değişiklikler kayıtlı"
+      },
+      "search": {
+        "title": "Arama sonucu",
+        "desc": "Arama motorunda böyle görünür",
+        "noSummary": "Özet yazılmazsa yazının ilk satırları görünür.",
+        "slug": "Adres",
+        "summary": "Özet"
+      }
     }
   },
   "inbox": {
@@ -1383,6 +1434,60 @@
         "done": "Tamamlandı"
       },
       "next": "İleri"
+    }
+  },
+  "editor": {
+    "toolbar": "Biçimlendirme",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "underline": "Altı çizili",
+    "strike": "Üstü çizili",
+    "code": "Kod",
+    "bulletList": "Madde işaretli liste",
+    "orderedList": "Numaralı liste",
+    "blockquote": "Alıntı",
+    "codeBlock": "Kod bloğu",
+    "line": "Ayırıcı çizgi",
+    "clear": "Biçimi temizle",
+    "words": "{count} kelime",
+    "block": {
+      "label": "Metin türü",
+      "paragraph": "Metin",
+      "h2": "Başlık",
+      "h3": "Alt başlık",
+      "h4": "Küçük başlık"
+    },
+    "align": {
+      "left": "Sola yasla",
+      "center": "Ortala",
+      "right": "Sağa yasla"
+    },
+    "link": {
+      "title": "Bağlantı",
+      "url": "Adres",
+      "remove": "Bağlantıyı kaldır",
+      "invalid": "Geçerli bir adres yazın"
+    },
+    "image": {
+      "title": "Resim",
+      "pick": "Resim seçin ya da buraya bırakın",
+      "alt": "Resim açıklaması",
+      "altPlaceholder": "Örn. Pencere önünde gri koltuk",
+      "altHint": "Resmi göremeyenlere okunur.",
+      "add": "Ekle",
+      "failed": "Resim eklenemedi, yeniden deneyin",
+      "uploading": "Resim yükleniyor…"
+    },
+    "table": {
+      "insert": "Tablo ekle",
+      "edit": "Tabloyu düzenle",
+      "addRowAfter": "Alta satır ekle",
+      "deleteRow": "Satırı sil",
+      "addColumnAfter": "Sağa sütun ekle",
+      "deleteColumn": "Sütunu sil",
+      "deleteTable": "Tabloyu sil"
     }
   }
 }
