@@ -3,7 +3,9 @@
     "title": "Eğitim",
     "nav": {
       "overview": "Özet",
-      "courses": "Kurslar"
+      "courses": "Kurslar",
+      "students": "Öğrenciler",
+      "assignments": "Ödevler"
     },
     "minutes": "{count} dk",
     "hours": "{count} sa",
@@ -76,7 +78,13 @@
       "archived": "{title} arşive kaldırıldı",
       "removed": "{title} silindi",
       "saved": "Kurs kaydedildi",
-      "added": "Kurs taslak olarak kaydedildi"
+      "added": "Kurs taslak olarak kaydedildi",
+      "remindedMany": "{count} öğrenciye hatırlatma gönderildi",
+      "studentAdded": "Öğrenci eklendi",
+      "studentSaved": "Öğrenci kaydedildi",
+      "enrolled": "{title} kursuna kaydedildi",
+      "graded": "{name} için not kaydedildi: {score}",
+      "returned": "Ödev {name} kişisine geri gönderildi"
     },
     "overview": {
       "title": "Eğitim Özeti",
@@ -158,6 +166,102 @@
       "lessonDown": "Dersi aşağı taşı",
       "summary": "Özet",
       "sections": "Bölüm sayısı"
+    },
+    "studentState": {
+      "active": "Devam ediyor",
+      "idle": "Ara verdi",
+      "completed": "Tamamladı",
+      "none": "Kursu yok"
+    },
+    "submissionState": {
+      "pending": "Bekliyor",
+      "returned": "Geri gönderildi",
+      "graded": "Notu verildi"
+    },
+    "student": {
+      "subtitle": "Kursları, ilerlemeleri ve ödevleriyle bütün öğrenciler",
+      "new": "Yeni öğrenci",
+      "edit": "Öğrenciyi düzenle",
+      "detail": "Öğrenci detayı",
+      "formDesc": "Ekledikten sonra bir kursa kaydedebilirsiniz.",
+      "editDesc": "Ad ve iletişim bilgileri",
+      "name": "Ad soyad",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "phoneOptional": "Telefon (isteğe bağlı)",
+      "emailTaken": "Bu e-posta ile kayıtlı bir öğrenci var",
+      "invalidPhone": "Geçerli bir telefon numarası girin",
+      "kpi": {
+        "total": "Toplam öğrenci",
+        "active": "Bu hafta ders açan",
+        "idle": "Ara veren",
+        "average": "Öğrenci başına kurs"
+      },
+      "courseCount": "Kurs",
+      "courseCountValue": "{done} / {total} bitti",
+      "progress": "Ortalama ilerleme",
+      "paid": "Ödediği",
+      "remindSelected": "{count} öğrenciye hatırlat",
+      "back": "Öğrencilere dön",
+      "courses": "Kursları",
+      "coursesDesc": "Kayıt olduğu kurslar ve ilerlemesi",
+      "noCourses": "Henüz bir kursa kayıtlı değil",
+      "completed": "Bitirdiği kurs",
+      "averageScore": "Ödev ortalaması",
+      "assignments": "Ödevleri",
+      "noAssignments": "Teslim ettiği ödev yok",
+      "contact": "İletişim",
+      "reviews": "Yorumları",
+      "notFound": "Öğrenci bulunamadı",
+      "notFoundDesc": "Adres yanlış yazılmış olabilir.",
+      "enrolledOn": "Kayıt: {date}"
+    },
+    "enroll": {
+      "title": "Kursa kaydet",
+      "desc": "Kayıt bugünün tarihiyle açılır.",
+      "course": "Kurs",
+      "coursePlaceholder": "Kurs seçin",
+      "paid": "Alınan ücret (₺)",
+      "paidHint": "Kursun ücreti: {price}",
+      "invalidPaid": "Ücreti rakamla yazın",
+      "submit": "Kaydet",
+      "all": "Yayındaki bütün kurslara kayıtlı"
+    },
+    "assignment": {
+      "subtitle": "Öğrencilerin teslim ettiği ödevler ve notları",
+      "assignment": "Ödev",
+      "submittedAt": "Teslim",
+      "score": "Not",
+      "waiting": "Bekleme",
+      "waitingDays": "{count} gündür",
+      "today": "Bugün geldi",
+      "allCourses": "Bütün kurslar",
+      "review": "Değerlendir",
+      "reviewNamed": "{name}: {title} ödevini aç",
+      "kpi": {
+        "pending": "Değerlendirme bekleyen",
+        "late": "{days} günden uzun bekleyen",
+        "average": "Ortalama not",
+        "passed": "Geçenler"
+      },
+      "instructions": "Yönerge",
+      "answer": "Öğrencinin yanıtı",
+      "scoreLabel": "Not (0–100)",
+      "scoreHint": "Geçme notu {score}",
+      "invalidScore": "0 ile 100 arasında bir tam sayı yazın",
+      "feedback": "Geri bildirim",
+      "feedbackPlaceholder": "Neyi iyi yapmış, neyi geliştirebilir?",
+      "feedbackRequired": "Geri gönderirken neyin düzeltileceğini yazın",
+      "return": "Geri gönder",
+      "saveNext": "Kaydet ve sıradaki",
+      "save": "Notu kaydet",
+      "queue": "Sırada {count} ödev daha var",
+      "lastOne": "Sıradaki son ödev",
+      "suggestions": {
+        "good": "Çok temiz bir çalışma, eline sağlık.",
+        "examples": "Bir iki örnek daha eklersen daha güçlü olur.",
+        "missing": "Yönergedeki bir madde eksik kalmış."
+      }
     }
   }
 }

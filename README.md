@@ -98,6 +98,8 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Eğitim özeti (dark)](docs/panel-education-dark.webp) | ![Eğitim özeti (light)](docs/panel-education-light.webp) |
 | ![Kurslar (dark)](docs/panel-education-courses-dark.webp) | ![Kurslar (light)](docs/panel-education-courses-light.webp) |
 | ![Kurs detayı (dark)](docs/panel-education-course-dark.webp) | ![Kurs detayı (light)](docs/panel-education-course-light.webp) |
+| ![Öğrenciler (dark)](docs/panel-education-students-dark.webp) | ![Öğrenciler (light)](docs/panel-education-students-light.webp) |
+| ![Ödev değerlendirme (dark)](docs/panel-education-assignments-dark.webp) | ![Ödev değerlendirme (light)](docs/panel-education-assignments-light.webp) |
 
 **UI Kit: Grafik ve İstatistik**
 

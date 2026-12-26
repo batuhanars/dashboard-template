@@ -3,7 +3,9 @@
     "title": "Education",
     "nav": {
       "overview": "Overview",
-      "courses": "Courses"
+      "courses": "Courses",
+      "students": "Students",
+      "assignments": "Assignments"
     },
     "minutes": "{count} min",
     "hours": "{count} h",
@@ -76,7 +78,13 @@
       "archived": "{title} archived",
       "removed": "{title} deleted",
       "saved": "Course saved",
-      "added": "Course saved as a draft"
+      "added": "Course saved as a draft",
+      "remindedMany": "Reminder sent to {count} students",
+      "studentAdded": "Student added",
+      "studentSaved": "Student saved",
+      "enrolled": "Enrolled in {title}",
+      "graded": "Grade saved for {name}: {score}",
+      "returned": "Assignment sent back to {name}"
     },
     "overview": {
       "title": "Education Overview",
@@ -158,6 +166,102 @@
       "lessonDown": "Move lesson down",
       "summary": "Summary",
       "sections": "Sections"
+    },
+    "studentState": {
+      "active": "In progress",
+      "idle": "Paused",
+      "completed": "Completed",
+      "none": "No courses"
+    },
+    "submissionState": {
+      "pending": "Waiting",
+      "returned": "Sent back",
+      "graded": "Graded"
+    },
+    "student": {
+      "subtitle": "All students with their courses, progress and assignments",
+      "new": "New student",
+      "edit": "Edit student",
+      "detail": "Student details",
+      "formDesc": "You can enroll them in a course afterwards.",
+      "editDesc": "Name and contact details",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "phoneOptional": "Phone (optional)",
+      "emailTaken": "A student with this email already exists",
+      "invalidPhone": "Enter a valid phone number",
+      "kpi": {
+        "total": "Total students",
+        "active": "Active this week",
+        "idle": "Paused",
+        "average": "Courses per student"
+      },
+      "courseCount": "Courses",
+      "courseCountValue": "{done} / {total} done",
+      "progress": "Average progress",
+      "paid": "Paid",
+      "remindSelected": "Remind {count} students",
+      "back": "Back to students",
+      "courses": "Courses",
+      "coursesDesc": "Enrolled courses and progress",
+      "noCourses": "Not enrolled in a course yet",
+      "completed": "Courses completed",
+      "averageScore": "Average grade",
+      "assignments": "Assignments",
+      "noAssignments": "No submitted assignments",
+      "contact": "Contact",
+      "reviews": "Reviews",
+      "notFound": "Student not found",
+      "notFoundDesc": "The address may be wrong.",
+      "enrolledOn": "Enrolled: {date}"
+    },
+    "enroll": {
+      "title": "Enroll in a course",
+      "desc": "The enrollment starts today.",
+      "course": "Course",
+      "coursePlaceholder": "Select a course",
+      "paid": "Amount paid (₺)",
+      "paidHint": "Course price: {price}",
+      "invalidPaid": "Enter the amount in digits",
+      "submit": "Enroll",
+      "all": "Already enrolled in every published course"
+    },
+    "assignment": {
+      "subtitle": "Submitted assignments and their grades",
+      "assignment": "Assignment",
+      "submittedAt": "Submitted",
+      "score": "Grade",
+      "waiting": "Waiting",
+      "waitingDays": "{count} days",
+      "today": "Arrived today",
+      "allCourses": "All courses",
+      "review": "Review",
+      "reviewNamed": "{name}: open {title}",
+      "kpi": {
+        "pending": "Waiting for review",
+        "late": "Waiting over {days} days",
+        "average": "Average grade",
+        "passed": "Passed"
+      },
+      "instructions": "Instructions",
+      "answer": "Student's answer",
+      "scoreLabel": "Grade (0–100)",
+      "scoreHint": "Passing grade: {score}",
+      "invalidScore": "Enter a whole number from 0 to 100",
+      "feedback": "Feedback",
+      "feedbackPlaceholder": "What went well, what could improve?",
+      "feedbackRequired": "Say what needs fixing when sending it back",
+      "return": "Send back",
+      "saveNext": "Save and next",
+      "save": "Save grade",
+      "queue": "{count} more in the queue",
+      "lastOne": "Last one in the queue",
+      "suggestions": {
+        "good": "Very clean work, well done.",
+        "examples": "One or two more examples would make it stronger.",
+        "missing": "One of the instructions is missing."
+      }
     }
   }
 }

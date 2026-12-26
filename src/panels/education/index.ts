@@ -19,6 +19,16 @@ export const educationPanel: Panel = {
         labelKey: 'education.nav.courses',
         path: '/panels/education/courses',
       },
+      {
+        name: 'education-students',
+        labelKey: 'education.nav.students',
+        path: '/panels/education/students',
+      },
+      {
+        name: 'education-assignments',
+        labelKey: 'education.nav.assignments',
+        path: '/panels/education/assignments',
+      },
     ],
   },
   route: {
@@ -64,6 +74,28 @@ export const educationPanel: Panel = {
           titleKey: 'education.course.edit',
           parent: 'education-courses',
         },
+      },
+      {
+        path: 'students',
+        name: 'education-students',
+        component: () => import('./StudentsView.vue'),
+        meta: { requiresAuth: true, titleKey: 'education.nav.students' },
+      },
+      {
+        path: 'students/:id',
+        name: 'education-student',
+        component: () => import('./StudentView.vue'),
+        meta: {
+          requiresAuth: true,
+          titleKey: 'education.student.detail',
+          parent: 'education-students',
+        },
+      },
+      {
+        path: 'assignments',
+        name: 'education-assignments',
+        component: () => import('./AssignmentsView.vue'),
+        meta: { requiresAuth: true, titleKey: 'education.nav.assignments' },
       },
     ],
   },

@@ -19,7 +19,7 @@ defineProps<{
   <ul class="divide-border/60 divide-y border-t">
     <li v-for="item in items" :key="item.id" class="px-5 py-3 text-sm">
       <div class="flex items-center gap-3">
-        <p class="truncate font-medium">{{ item.student?.name }}</p>
+        <p v-if="item.student" class="truncate font-medium">{{ item.student?.name }}</p>
         <RatingStars :rating="item.rating" />
         <span class="text-muted-foreground ml-auto shrink-0 text-xs">
           {{ formatDayMonth(item.date) }}

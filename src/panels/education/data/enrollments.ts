@@ -99,8 +99,7 @@ function createEnrollment(
 
 export const createStudents = (): Student[] =>
   Array.from({ length: STUDENT_COUNT }, (_, i) => {
-    const { name, email } = personAt(i)
-    return { id: `student-${i}`, name, email }
+    return { id: `student-${i}`, ...personAt(i) }
   })
 
 /** Yaklaşık on dört aylık kayıtlar, yeniden eskiye. Bir öğrenci bir kursa bir kez yazılır. */

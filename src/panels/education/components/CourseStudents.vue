@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { h } from 'vue'
 import type { ColumnDef } from '@tanstack/vue-table'
+import { RouterLink } from 'vue-router'
 import ProgressBar from '@/components/shared/ProgressBar.vue'
 import StatusBadge from '@/components/shared/StatusBadge.vue'
 import { formatDate, formatShare } from '@/lib/format'
@@ -48,7 +49,14 @@ const columns = computed<ColumnDef<Row, unknown>[]>(() => [
     header: () => t('education.field.student'),
     cell: ({ row: { original } }) =>
       h('div', [
-        h('p', { class: 'font-medium' }, original.name),
+        h(
+          RouterLink,
+          {
+            to: { name: 'education-student', params: { id: original.studentId } },
+            class: 'font-medium hover:underline',
+          },
+          () => original.name,
+        ),
         h('p', { class: 'text-muted-foreground text-xs' }, original.email),
       ]),
   },

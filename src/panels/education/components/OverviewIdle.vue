@@ -1,21 +1,12 @@
 <script setup lang="ts">
 import { BellRing, Check, CircleCheck } from 'lucide-vue-next'
-import { toast } from 'vue-sonner'
 import { formatShare } from '@/lib/format'
-import { useEducationStore } from '../store'
+import { useEnrollmentActions } from './useEnrollmentActions'
 import type { EducationOverview } from './useEducationOverview'
 
 const props = defineProps<{ overview: EducationOverview }>()
 const { idle } = props.overview
-const { t } = useI18n()
-const store = useEducationStore()
-
-function remind(id: string, name: string) {
-  store.setReminded(id, store.today)
-  toast.success(t('education.toast.reminded', { name }), {
-    action: { label: t('common.undo'), onClick: () => store.setReminded(id, null) },
-  })
-}
+const { remind } = useEnrollmentActions()
 </script>
 
 <template>
@@ -29,7 +20,12 @@ function remind(id: string, name: string) {
         <PersonAvatar :name="item.student?.name ?? ''" />
         <div class="min-w-0 flex-1">
           <div class="flex items-baseline justify-between gap-3">
-            <p class="truncate font-medium">{{ item.student?.name }}</p>
+            <RouterLink
+              :to="{ name: 'education-student', params: { id: item.studentId } }"
+              class="truncate font-medium hover:underline"
+            >
+              {{ item.student?.name }}
+            </RouterLink>
             <p class="text-muted-foreground shrink-0 text-xs">
               {{ $t('education.daysAgo', { count: item.days }) }}
             </p>
@@ -55,7 +51,7 @@ function remind(id: string, name: string) {
             })
           "
           :title="$t(item.remindedAt ? 'education.overview.reminded' : 'education.overview.remind')"
-          @click="remind(item.id, item.student?.name ?? '')"
+          @click="remind([item.id], item.student?.name ?? '')"
         >
           <component :is="item.remindedAt ? Check : BellRing" />
         </Button>
