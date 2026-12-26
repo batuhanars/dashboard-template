@@ -53,6 +53,8 @@ declare module 'vue' {
     CardTitle: typeof import('./components/ui/card/CardTitle.vue')['default']
     ChartCard: typeof import('./components/shared/ChartCard.vue')['default']
     Checkbox: typeof import('./components/ui/checkbox/Checkbox.vue')['default']
+    ChipToggle: typeof import('./components/shared/ChipToggle.vue')['default']
+    ChoiceSelect: typeof import('./components/shared/ChoiceSelect.vue')['default']
     Collapse: typeof import('./components/shared/Collapse.vue')['default']
     ConfirmDialog: typeof import('./components/shared/ConfirmDialog.vue')['default']
     DataTable: typeof import('./components/shared/DataTable.vue')['default']

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ViewingDraft } from '../viewings'
-import ChoiceSelect from './ChoiceSelect.vue'
 import { useChoices } from './useChoices'
 import { TIMES, useViewingForm } from './useViewingForm'
 

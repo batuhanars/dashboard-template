@@ -130,6 +130,17 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Talepler (dark)](docs/panel-realestate-requests-dark.webp) | ![Talepler (light)](docs/panel-realestate-requests-light.webp) |
 | ![Gösterimler (dark)](docs/panel-realestate-viewings-dark.webp) | ![Gösterimler (light)](docs/panel-realestate-viewings-light.webp) |
 
+**Paneller: Proje Yönetimi**
+
+| Dark | Light |
+|------|-------|
+| ![Proje özeti (dark)](docs/panel-projects-dark.webp) | ![Proje özeti (light)](docs/panel-projects-light.webp) |
+| ![Projeler (dark)](docs/panel-projects-list-dark.webp) | ![Projeler (light)](docs/panel-projects-list-light.webp) |
+| ![Zaman çizelgesi (dark)](docs/panel-projects-timeline-dark.webp) | ![Zaman çizelgesi (light)](docs/panel-projects-timeline-light.webp) |
+| ![Proje ayrıntısı (dark)](docs/panel-projects-project-dark.webp) | ![Proje ayrıntısı (light)](docs/panel-projects-project-light.webp) |
+| ![Görevler (dark)](docs/panel-projects-tasks-dark.webp) | ![Görevler (light)](docs/panel-projects-tasks-light.webp) |
+| ![Ekip (dark)](docs/panel-projects-team-dark.webp) | ![Ekip (light)](docs/panel-projects-team-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |

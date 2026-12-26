@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { isHome, type Listing, type ListingDraft } from '../listings'
-import ChipToggle from './ChipToggle.vue'
-import ChoiceSelect from './ChoiceSelect.vue'
 import { useChoices } from './useChoices'
 import { useListingForm } from './useListingForm'
 

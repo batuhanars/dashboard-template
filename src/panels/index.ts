@@ -5,6 +5,7 @@ import { crmPanel } from './crm'
 import { ecommercePanel } from './ecommerce'
 import { educationPanel } from './education'
 import { financePanel } from './finance'
+import { projectsPanel } from './projects'
 import { realEstatePanel } from './realestate'
 import { restaurantPanel } from './restaurant'
 import type { Panel } from './types'
@@ -19,6 +20,7 @@ export const panels: Panel[] = [
   restaurantPanel,
   cargoPanel,
   realEstatePanel,
+  projectsPanel,
 ]
 
 export function panelMessages(locale: Locale): Record<string, unknown> {

@@ -6,8 +6,6 @@ import { decimalText, parseDecimal } from '@/lib/decimal'
 import { isPhone } from '@/lib/phone'
 import { KINDS, PURPOSES, isHome, type Kind, type Purpose } from '../listings'
 import type { RequestDraft } from '../requests'
-import ChipToggle from './ChipToggle.vue'
-import ChoiceSelect from './ChoiceSelect.vue'
 import { useChoices } from './useChoices'
 
 const MAX_ROOMS = 6

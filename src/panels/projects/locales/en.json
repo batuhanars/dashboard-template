@@ -1,0 +1,190 @@
+{
+  "projects": {
+    "title": "Project Management",
+    "nav": {
+      "overview": "Overview",
+      "list": "Projects",
+      "tasks": "Tasks",
+      "team": "Team"
+    },
+    "project": "Project",
+    "client": "Client",
+    "lead": "Project lead",
+    "progress": "Progress",
+    "hours": "{count}h",
+    "lateCount": "{count} overdue task | {count} overdue tasks",
+    "openCount": "{count} open task | {count} open tasks",
+    "taskCount": "{count} task | {count} tasks",
+    "role": {
+      "manager": "Project manager",
+      "designer": "Designer",
+      "developer": "Developer",
+      "tester": "Tester"
+    },
+    "phase": {
+      "discovery": "Discovery",
+      "design": "Design",
+      "development": "Development",
+      "testing": "Testing",
+      "launch": "Launch"
+    },
+    "status": {
+      "active": "Active",
+      "paused": "On hold",
+      "done": "Finished"
+    },
+    "health": {
+      "onTrack": "On track",
+      "attention": "Attention",
+      "atRisk": "At risk"
+    },
+    "taskStatus": {
+      "todo": "To do",
+      "doing": "In progress",
+      "review": "In review",
+      "done": "Done"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "task": {
+      "overdue": "Overdue",
+      "complete": "Mark {title} as done",
+      "highPriority": "High priority"
+    },
+    "overview": {
+      "title": "Project Overview",
+      "subtitle": "How projects are going and what is due next",
+      "kpi": {
+        "active": "Active projects",
+        "open": "Open tasks",
+        "late": "Overdue tasks",
+        "done": "Completed this week"
+      },
+      "vsLastWeek": "vs last week",
+      "weekly": "Weekly tasks",
+      "weeklyDesc": "Tasks due and tasks completed each week",
+      "planned": "Planned",
+      "completed": "Completed",
+      "statuses": "Task status",
+      "statusesDesc": "All tasks in active projects",
+      "taskLabel": "Tasks",
+      "active": "Active projects",
+      "activeDesc": "Closest deadline first",
+      "upcoming": "Next tasks",
+      "upcomingDesc": "Overdue tasks and the closest deadlines",
+      "milestones": "Upcoming phase ends",
+      "milestonesDesc": "Next dates in active projects",
+      "daysLeft": "{count} day left | {count} days left"
+    },
+    "list": {
+      "subtitle": "Client projects and their schedules",
+      "search": "Search project or client",
+      "view": "View",
+      "cards": "Cards",
+      "timeline": "Timeline",
+      "empty": "No projects found"
+    },
+    "timeline": {
+      "today": "Today",
+      "hint": "Click a phase to change its dates",
+      "end": "End",
+      "later": "The end moves {count} days later, and so do its open tasks.",
+      "earlier": "The end moves {count} days earlier, and so do its open tasks.",
+      "sameEnd": "The end date has not changed.",
+      "withNext": "Move the following phases by the same amount"
+    },
+    "edit": {
+      "new": "New project",
+      "title": "Edit project",
+      "short": "Edit",
+      "desc": "Project name, client and lead",
+      "name": "Project name",
+      "start": "Start",
+      "weeks": "Length (weeks)",
+      "phasesHint": "The time is split across five phases; you can adjust them on the timeline.",
+      "datesHint": "Dates are changed on the timeline.",
+      "invalidWeeks": "Enter a whole number from {min} to {max}"
+    },
+    "action": {
+      "pause": "Put on hold",
+      "resume": "Resume",
+      "finish": "Finish project"
+    },
+    "detail": {
+      "title": "Project details",
+      "end": "Deadline",
+      "hoursLeft": "Work left",
+      "hoursOf": "{left} / {total}h",
+      "teamDesc": "Work left, in hours",
+      "noTeam": "No tasks assigned yet",
+      "notFound": "Project not found",
+      "notFoundDesc": "The link may be wrong, or the sample data was reset when the page reloaded."
+    },
+    "board": {
+      "subtitle": "Due within {ahead} days, or done in the last {done} days",
+      "allProjects": "All projects",
+      "add": "Add task"
+    },
+    "form": {
+      "new": "New task",
+      "edit": "Edit task",
+      "desc": "The task counts toward the assignee's workload in the week it is due.",
+      "title": "Title",
+      "phase": "Phase",
+      "status": "Status",
+      "assignee": "Assignee",
+      "priority": "Priority",
+      "due": "Due date",
+      "hours": "Estimate (hours)",
+      "invalidHours": "Enter a number from 0 to {max}",
+      "checklist": "Subtasks",
+      "newItem": "New subtask",
+      "addItem": "Add subtask",
+      "removeItem": "Remove subtask {text}"
+    },
+    "team": {
+      "subtitle": "Who has how much work, and who has room",
+      "kpi": {
+        "load": "Load this week",
+        "over": "People over capacity",
+        "free": "Free capacity"
+      },
+      "workload": "Weekly workload",
+      "workloadDesc": "Open tasks due that week. Capacity is {count} hours per person.",
+      "member": "Person",
+      "thisWeek": "This week",
+      "cell": "{name}, week of {week}, {hours} hours",
+      "legend": {
+        "free": "Has room",
+        "busy": "Busy",
+        "over": "Over capacity"
+      },
+      "weekTasks": "Week of {week}: {count} tasks, {hours} hours",
+      "allTasks": "{count} open tasks, {hours} hours",
+      "noTasks": "No open tasks",
+      "handOver": "Hand over {title}",
+      "handOverTo": "Hand over to",
+      "freeHours": "{count}h free",
+      "overHours": "{count}h over"
+    },
+    "toast": {
+      "taskAdded": "{title} added",
+      "taskSaved": "{title} saved",
+      "taskRemoved": "{title} deleted",
+      "taskDone": "{title} completed",
+      "taskReopened": "{title} reopened",
+      "handedOver": "{title} handed over to {name}",
+      "phaseSaved": "{phase} dates changed",
+      "projectAdded": "Project {name} opened",
+      "projectSaved": "{name} saved",
+      "status": {
+        "active": "{name} is active again",
+        "paused": "{name} is on hold",
+        "done": "{name} is finished"
+      }
+    }
+  }
+}

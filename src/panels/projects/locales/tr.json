@@ -1,0 +1,190 @@
+{
+  "projects": {
+    "title": "Proje Yönetimi",
+    "nav": {
+      "overview": "Özet",
+      "list": "Projeler",
+      "tasks": "Görevler",
+      "team": "Ekip"
+    },
+    "project": "Proje",
+    "client": "Müşteri",
+    "lead": "Proje sorumlusu",
+    "progress": "İlerleme",
+    "hours": "{count} sa",
+    "lateCount": "{count} geciken görev",
+    "openCount": "{count} açık görev",
+    "taskCount": "{count} görev",
+    "role": {
+      "manager": "Proje yöneticisi",
+      "designer": "Tasarımcı",
+      "developer": "Yazılımcı",
+      "tester": "Test uzmanı"
+    },
+    "phase": {
+      "discovery": "Keşif",
+      "design": "Tasarım",
+      "development": "Geliştirme",
+      "testing": "Test",
+      "launch": "Yayın"
+    },
+    "status": {
+      "active": "Süren",
+      "paused": "Bekletilen",
+      "done": "Biten"
+    },
+    "health": {
+      "onTrack": "Yolunda",
+      "attention": "Dikkat",
+      "atRisk": "Riskli"
+    },
+    "taskStatus": {
+      "todo": "Yapılacak",
+      "doing": "Devam ediyor",
+      "review": "İncelemede",
+      "done": "Tamamlandı"
+    },
+    "priority": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek"
+    },
+    "task": {
+      "overdue": "Gecikti",
+      "complete": "{title} tamamlandı",
+      "highPriority": "Yüksek öncelik"
+    },
+    "overview": {
+      "title": "Proje Özeti",
+      "subtitle": "Projelerin gidişatı ve yaklaşan teslimler",
+      "kpi": {
+        "active": "Süren proje",
+        "open": "Açık görev",
+        "late": "Geciken görev",
+        "done": "Bu hafta tamamlanan"
+      },
+      "vsLastWeek": "geçen haftaya göre",
+      "weekly": "Haftalık görevler",
+      "weeklyDesc": "Teslim tarihi o haftada olan ve o hafta tamamlanan görevler",
+      "planned": "Planlanan",
+      "completed": "Tamamlanan",
+      "statuses": "Görev durumu",
+      "statusesDesc": "Süren projelerdeki bütün görevler",
+      "taskLabel": "Görev",
+      "active": "Süren projeler",
+      "activeDesc": "Teslim tarihi yakın olan üstte",
+      "upcoming": "Sıradaki görevler",
+      "upcomingDesc": "Gecikenler ve teslimi en yakın olanlar",
+      "milestones": "Yaklaşan aşama bitişleri",
+      "milestonesDesc": "Süren projelerde sıradaki tarihler",
+      "daysLeft": "{count} gün kaldı"
+    },
+    "list": {
+      "subtitle": "Müşteri projeleri ve takvimleri",
+      "search": "Proje ya da müşteri ara",
+      "view": "Görünüm",
+      "cards": "Kartlar",
+      "timeline": "Zaman çizelgesi",
+      "empty": "Proje bulunamadı"
+    },
+    "timeline": {
+      "today": "Bugün",
+      "hint": "Tarihini değiştirmek için aşamaya tıklayın",
+      "end": "Bitiş",
+      "later": "Bitiş {count} gün ileri alınıyor, açık görevleri de kayar.",
+      "earlier": "Bitiş {count} gün geri alınıyor, açık görevleri de kayar.",
+      "sameEnd": "Bitiş tarihi değişmedi.",
+      "withNext": "Sonraki aşamaları da aynı kadar kaydır"
+    },
+    "edit": {
+      "new": "Yeni proje",
+      "title": "Projeyi düzenle",
+      "short": "Düzenle",
+      "desc": "Projenin adı, müşterisi ve sorumlusu",
+      "name": "Proje adı",
+      "start": "Başlangıç",
+      "weeks": "Süre (hafta)",
+      "phasesHint": "Süre beş aşamaya paylaştırılır, sonra zaman çizelgesinden değiştirebilirsiniz.",
+      "datesHint": "Tarihler zaman çizelgesinden değişir.",
+      "invalidWeeks": "{min} ile {max} arasında bir tam sayı yazın"
+    },
+    "action": {
+      "pause": "Beklet",
+      "resume": "Sürdür",
+      "finish": "Projeyi bitir"
+    },
+    "detail": {
+      "title": "Proje ayrıntısı",
+      "end": "Teslim",
+      "hoursLeft": "Kalan iş",
+      "hoursOf": "{left} / {total} sa",
+      "teamDesc": "Kalan iş, saat",
+      "noTeam": "Henüz görev atanmadı",
+      "notFound": "Proje bulunamadı",
+      "notFoundDesc": "Bağlantı hatalı olabilir ya da sayfa yenilenince örnek veriler başa dönmüş olabilir."
+    },
+    "board": {
+      "subtitle": "Teslimi {ahead} gün içinde olanlar ve son {done} günde bitenler",
+      "allProjects": "Bütün projeler",
+      "add": "Görev ekle"
+    },
+    "form": {
+      "new": "Yeni görev",
+      "edit": "Görevi düzenle",
+      "desc": "Görev, teslim haftasında atanan kişinin iş yüküne eklenir.",
+      "title": "Başlık",
+      "phase": "Aşama",
+      "status": "Durum",
+      "assignee": "Atanan",
+      "priority": "Öncelik",
+      "due": "Teslim tarihi",
+      "hours": "Tahmini süre (saat)",
+      "invalidHours": "0 ile {max} arasında bir sayı yazın",
+      "checklist": "Alt görevler",
+      "newItem": "Yeni alt görev",
+      "addItem": "Alt görevi ekle",
+      "removeItem": "{text} alt görevini sil"
+    },
+    "team": {
+      "subtitle": "Kimin ne kadar işi var, kimde yer var",
+      "kpi": {
+        "load": "Bu haftaki doluluk",
+        "over": "Kapasitesini aşan kişi",
+        "free": "Boş kapasite"
+      },
+      "workload": "Haftalık iş yükü",
+      "workloadDesc": "Teslimi o haftada olan açık görevler. Kişi başı kapasite {count} saat.",
+      "member": "Kişi",
+      "thisWeek": "Bu hafta",
+      "cell": "{name}, {week} haftası, {hours} saat",
+      "legend": {
+        "free": "Yer var",
+        "busy": "Dolu",
+        "over": "Kapasiteyi aşıyor"
+      },
+      "weekTasks": "{week} haftası: {count} görev, {hours} saat",
+      "allTasks": "{count} açık görev, {hours} saat",
+      "noTasks": "Açık görev yok",
+      "handOver": "{title} görevini devret",
+      "handOverTo": "Şu kişiye devret",
+      "freeHours": "{count} sa boş",
+      "overHours": "{count} sa fazla"
+    },
+    "toast": {
+      "taskAdded": "{title} eklendi",
+      "taskSaved": "{title} kaydedildi",
+      "taskRemoved": "{title} silindi",
+      "taskDone": "{title} tamamlandı",
+      "taskReopened": "{title} yeniden açıldı",
+      "handedOver": "{title}, {name} adlı kişiye devredildi",
+      "phaseSaved": "{phase} aşamasının tarihleri değişti",
+      "projectAdded": "{name} projesi açıldı",
+      "projectSaved": "{name} kaydedildi",
+      "status": {
+        "active": "{name} yeniden sürüyor",
+        "paused": "{name} bekletiliyor",
+        "done": "{name} bitti"
+      }
+    }
+  }
+}
