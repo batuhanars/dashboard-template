@@ -3,7 +3,9 @@
     "title": "Satış Takibi",
     "nav": {
       "overview": "Özet",
-      "deals": "Fırsatlar"
+      "deals": "Fırsatlar",
+      "customers": "Müşteriler",
+      "quotes": "Teklifler"
     },
     "today": "Bugün",
     "overdue": "Gecikti",
@@ -56,7 +58,9 @@
       "expectedClose": "Beklenen kapanış",
       "nextStep": "Sonraki adım",
       "stepDate": "Adımın günü",
-      "note": "Not"
+      "note": "Not",
+      "sector": "Sektör",
+      "status": "Durum"
     },
     "form": {
       "new": "Yeni fırsat",
@@ -70,7 +74,16 @@
       "updated": "Fırsat güncellendi",
       "won": "{company} kazanıldı",
       "lost": "{company} kaybedildi olarak işaretlendi",
-      "stepDone": "{company} için adım tamamlandı"
+      "stepDone": "{company} için adım tamamlandı",
+      "companyAdded": "Şirket eklendi",
+      "companyUpdated": "Şirket güncellendi",
+      "quoteSaved": "{no} kaydedildi",
+      "quoteSent": "{no} gönderildi olarak işaretlendi",
+      "quoteAccepted": "{no} kabul edildi, fırsat kazanıldı",
+      "quoteRejected": "{no} reddedildi",
+      "quoteRemoved": "{no} silindi",
+      "quoteCopied": "Kopya {no} numarasıyla açıldı",
+      "quoteOutdated": "Geçerlilik tarihi geçmiş. Önce taslağı düzenleyin."
     },
     "board": {
       "subtitle": "Kartı sürükleyerek aşamasını değiştirin. Kazanılanlarda son {count} gün görünür.",
@@ -113,6 +126,107 @@
       "losses": "Neden kaybettik",
       "last90": "Son 90 gün",
       "deals": "{count} fırsat"
+    },
+    "segment": {
+      "active": "Müşteri",
+      "prospect": "Aday",
+      "quiet": "Sessiz"
+    },
+    "quoteState": {
+      "draft": "Taslak",
+      "sent": "Yanıt bekliyor",
+      "expired": "Süresi doldu",
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi"
+    },
+    "action": {
+      "edit": "Düzenle",
+      "send": "Gönder",
+      "accept": "Kabul edildi",
+      "reject": "Reddedildi",
+      "remove": "Taslağı sil",
+      "duplicate": "Kopyala",
+      "print": "Yazdır",
+      "prepareQuote": "Teklif hazırla",
+      "openCompany": "Şirket sayfası"
+    },
+    "seller": {
+      "name": "Örnek Yazılım A.Ş.",
+      "address": "Örnek Mah. Deneme Sok. No: 1\nİstanbul"
+    },
+    "notFoundDesc": "Silinmiş ya da adresi yanlış yazılmış olabilir.",
+    "customer": {
+      "subtitle": "Kimden iş alındı, kiminle görüşülüyor, kim sessizleşti",
+      "detail": "Müşteri detayı",
+      "new": "Yeni şirket",
+      "edit": "Şirketi düzenle",
+      "formDesc": "Şirketi ve görüştüğünüz kişiyi yazın.",
+      "name": "Şirket adı",
+      "contactName": "Yetkili kişi",
+      "phoneOptional": "Telefon (isteğe bağlı)",
+      "emailOptional": "E-posta (isteğe bağlı)",
+      "nameTaken": "Bu şirket zaten kayıtlı",
+      "invalidPhone": "Telefonu alan koduyla yazın",
+      "open": "Açık fırsatlar",
+      "won": "Toplam satış",
+      "winRate": "Kazanma oranı",
+      "lastWin": "Son satış",
+      "contact": "İletişim",
+      "person": "Yetkili",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "lastQuotes": "Son teklifler",
+      "noQuotes": "Henüz teklif yok",
+      "noDeals": "Henüz fırsat yok",
+      "back": "Müşterilere dön",
+      "notFound": "Şirket bulunamadı"
+    },
+    "quote": {
+      "subtitle": "Hazırlanan, yanıt bekleyen ve sonuçlanan teklifler",
+      "detail": "Teklif detayı",
+      "new": "Yeni teklif",
+      "edit": "Teklifi düzenle",
+      "editTitle": "{no} düzenleniyor",
+      "formDesc": "Kalemleri yazın; toplam sağda kendiliğinden hesaplanır.",
+      "kpi": {
+        "waiting": "Yanıt bekleyen tutar",
+        "expiring": "3 gün içinde dolacak",
+        "acceptance": "Kabul oranı (90 gün)",
+        "response": "Ortalama yanıt süresi"
+      },
+      "no": "Teklif no",
+      "date": "Teklif tarihi",
+      "validUntil": "Geçerlilik",
+      "net": "Tutar (KDV hariç)",
+      "anyDate": "Bütün tarihler",
+      "document": "Teklif",
+      "to": "Sayın",
+      "item": "Ürün / hizmet",
+      "description": "Açıklama (isteğe bağlı)",
+      "quantity": "Miktar",
+      "unitPrice": "Birim fiyat",
+      "amount": "Tutar",
+      "gross": "Ara toplam",
+      "discountRate": "İndirim ({'%'}{rate})",
+      "vat": "KDV ({'%'}{rate})",
+      "total": "Genel toplam",
+      "deal": "Fırsat",
+      "openDeal": "Düzenle",
+      "dealValue": "Fırsat tutarı",
+      "siblings": "Bu fırsatın diğer teklifleri",
+      "pickDeal": "Açık fırsatlardan seçin",
+      "lines": "Kalemler",
+      "addLine": "Kalem ekle",
+      "removeLine": "Kalemi kaldır",
+      "invalidLines": "Miktarı ve birim fiyatı rakamla yazın",
+      "summary": "Özet",
+      "discount": "İndirim (%)",
+      "invalidDiscount": "0 ile 100 arasında bir oran yazın",
+      "notePlaceholder": "Teslim süresi, ödeme koşulu…",
+      "back": "Tekliflere dön",
+      "notFound": "Teklif bulunamadı",
+      "notEditable": "Bu teklif düzenlenemez",
+      "notEditableDesc": "Yalnızca taslaklar düzenlenir. Gönderilmiş teklifin kopyasını çıkarabilirsiniz."
     }
   }
 }

@@ -1,5 +1,6 @@
 import type { Component } from 'vue'
 import { FileText, Mail, Phone, Users } from 'lucide-vue-next'
+import type { Tone } from '@/lib/tones'
 
 export const OPEN_STAGES = ['lead', 'contact', 'proposal', 'negotiation'] as const
 export type OpenStage = (typeof OPEN_STAGES)[number]
@@ -18,15 +19,17 @@ export const LOSS_REASONS = ['price', 'competitor', 'timing', 'noResponse', 'noF
 export type LossReason = (typeof LOSS_REASONS)[number]
 
 /** Sektörün adı `crm.sector.<sector>` metninden gelir. */
-export type Sector =
-  | 'logistics'
-  | 'tourism'
-  | 'food'
-  | 'textile'
-  | 'construction'
-  | 'health'
-  | 'retail'
-  | 'technology'
+export const SECTORS = [
+  'logistics',
+  'tourism',
+  'food',
+  'textile',
+  'construction',
+  'health',
+  'retail',
+  'technology',
+] as const
+export type Sector = (typeof SECTORS)[number]
 
 export interface Company {
   id: string
@@ -87,6 +90,15 @@ export const stageDotClass: Record<BoardStage, string> = {
   proposal: 'bg-chart-5',
   negotiation: 'bg-chart-warning',
   won: 'bg-chart-success',
+}
+
+export const stageTone: Record<DealStage, Tone> = {
+  lead: 'neutral',
+  contact: 'info',
+  proposal: 'info',
+  negotiation: 'warning',
+  won: 'success',
+  lost: 'danger',
 }
 
 export const stepIcon: Record<StepType, Component> = {

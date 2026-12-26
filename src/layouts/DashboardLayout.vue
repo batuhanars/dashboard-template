@@ -17,12 +17,17 @@ watch(
 </script>
 
 <template>
-  <div class="bg-background flex h-screen overflow-hidden">
-    <AppSidebar class="hidden flex-shrink-0 lg:flex" />
+  <div
+    class="bg-background flex h-screen overflow-hidden print:block print:h-auto print:overflow-visible print:bg-transparent"
+  >
+    <AppSidebar class="hidden flex-shrink-0 lg:flex print:hidden" />
 
-    <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    <div class="flex min-w-0 flex-1 flex-col overflow-hidden print:block print:overflow-visible">
       <AppHeader @open-mobile-menu="mobileOpen = true" />
-      <main ref="main" class="relative flex-1 overflow-y-auto p-4 sm:p-6">
+      <main
+        ref="main"
+        class="relative flex-1 overflow-y-auto p-4 sm:p-6 print:overflow-visible print:p-0"
+      >
         <RouterView />
       </main>
     </div>

@@ -31,8 +31,6 @@ export const segmentTone: Record<ClientSegment, Tone> = {
   inactive: 'warning',
 }
 
-export const phoneDigits = (phone: string) => phone.replace(/\D/g, '').slice(-10)
-
 function summarize(client: Client, list: Appointment[], today: dayjs.Dayjs): ClientSummary {
   const appointments = [...list].sort((a, b) => compareEvents(b, a))
   const done = appointments.filter(({ status }) => status === 'done')

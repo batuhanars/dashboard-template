@@ -2,13 +2,10 @@
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { z } from 'zod'
+import { isPhone, phoneDigits } from '@/lib/phone'
 import type { Client } from '../appointments'
-import { phoneDigits, type ClientDraft } from '../clients'
+import type { ClientDraft } from '../clients'
 import { useBookingStore } from '../store'
-
-/** Alan kodu dahil, ülke kodu isteğe bağlı. */
-const PHONE = /^[+\d][\d\s()-]*$/
-const PHONE_DIGITS = 10
 
 const props = defineProps<{ initial: Client | null }>()
 const emit = defineEmits<{ save: [draft: ClientDraft]; cancel: [] }>()
@@ -24,7 +21,7 @@ const schema = computed(() => {
       phone: required.superRefine((value, context) => {
         if (!value) return
         const digits = phoneDigits(value)
-        if (!PHONE.test(value) || digits.length < PHONE_DIGITS) {
+        if (!isPhone(value)) {
           context.addIssue({ code: 'custom', message: t('booking.client.invalidPhone') })
           return
         }

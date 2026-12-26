@@ -3,7 +3,9 @@
     "title": "Sales Pipeline",
     "nav": {
       "overview": "Overview",
-      "deals": "Deals"
+      "deals": "Deals",
+      "customers": "Customers",
+      "quotes": "Quotes"
     },
     "today": "Today",
     "overdue": "Overdue",
@@ -56,7 +58,9 @@
       "expectedClose": "Expected close",
       "nextStep": "Next step",
       "stepDate": "Step date",
-      "note": "Note"
+      "note": "Note",
+      "sector": "Sector",
+      "status": "Status"
     },
     "form": {
       "new": "New deal",
@@ -70,7 +74,16 @@
       "updated": "Deal updated",
       "won": "{company} won",
       "lost": "{company} marked as lost",
-      "stepDone": "Step completed for {company}"
+      "stepDone": "Step completed for {company}",
+      "companyAdded": "Company added",
+      "companyUpdated": "Company updated",
+      "quoteSaved": "{no} saved",
+      "quoteSent": "{no} marked as sent",
+      "quoteAccepted": "{no} accepted, deal won",
+      "quoteRejected": "{no} rejected",
+      "quoteRemoved": "{no} deleted",
+      "quoteCopied": "Copy opened as {no}",
+      "quoteOutdated": "The validity date has passed. Edit the draft first."
     },
     "board": {
       "subtitle": "Drag a card to change its stage. Won shows the last {count} days.",
@@ -113,6 +126,107 @@
       "losses": "Why we lost",
       "last90": "Last 90 days",
       "deals": "{count} deals"
+    },
+    "segment": {
+      "active": "Customer",
+      "prospect": "Prospect",
+      "quiet": "Quiet"
+    },
+    "quoteState": {
+      "draft": "Draft",
+      "sent": "Awaiting reply",
+      "expired": "Expired",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "action": {
+      "edit": "Edit",
+      "send": "Send",
+      "accept": "Accepted",
+      "reject": "Rejected",
+      "remove": "Delete draft",
+      "duplicate": "Duplicate",
+      "print": "Print",
+      "prepareQuote": "Prepare quote",
+      "openCompany": "Company page"
+    },
+    "seller": {
+      "name": "Sample Software Inc.",
+      "address": "1 Sample Street\nIstanbul"
+    },
+    "notFoundDesc": "It may have been deleted, or the address may be wrong.",
+    "customer": {
+      "subtitle": "Who bought, who you are talking to and who went quiet",
+      "detail": "Customer details",
+      "new": "New company",
+      "edit": "Edit company",
+      "formDesc": "Enter the company and the person you talk to.",
+      "name": "Company name",
+      "contactName": "Contact person",
+      "phoneOptional": "Phone (optional)",
+      "emailOptional": "Email (optional)",
+      "nameTaken": "This company already exists",
+      "invalidPhone": "Enter the phone with its area code",
+      "open": "Open deals",
+      "won": "Total sales",
+      "winRate": "Win rate",
+      "lastWin": "Last sale",
+      "contact": "Contact",
+      "person": "Person",
+      "phone": "Phone",
+      "email": "Email",
+      "lastQuotes": "Recent quotes",
+      "noQuotes": "No quotes yet",
+      "noDeals": "No deals yet",
+      "back": "Back to customers",
+      "notFound": "Company not found"
+    },
+    "quote": {
+      "subtitle": "Quotes in preparation, awaiting reply and decided",
+      "detail": "Quote details",
+      "new": "New quote",
+      "edit": "Edit quote",
+      "editTitle": "Editing {no}",
+      "formDesc": "Enter the items; the total is worked out on the right.",
+      "kpi": {
+        "waiting": "Awaiting reply",
+        "expiring": "Expiring in 3 days",
+        "acceptance": "Acceptance (90 days)",
+        "response": "Average reply time"
+      },
+      "no": "Quote no",
+      "date": "Quote date",
+      "validUntil": "Valid until",
+      "net": "Amount (excl. VAT)",
+      "anyDate": "Any date",
+      "document": "Quote",
+      "to": "To",
+      "item": "Product / service",
+      "description": "Description (optional)",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "amount": "Amount",
+      "gross": "Subtotal",
+      "discountRate": "Discount ({rate}%)",
+      "vat": "VAT ({rate}%)",
+      "total": "Total",
+      "deal": "Deal",
+      "openDeal": "Edit",
+      "dealValue": "Deal value",
+      "siblings": "Other quotes for this deal",
+      "pickDeal": "Select an open deal",
+      "lines": "Items",
+      "addLine": "Add item",
+      "removeLine": "Remove item",
+      "invalidLines": "Enter the quantity and unit price in digits",
+      "summary": "Summary",
+      "discount": "Discount (%)",
+      "invalidDiscount": "Enter a rate between 0 and 100",
+      "notePlaceholder": "Delivery time, payment terms…",
+      "back": "Back to quotes",
+      "notFound": "Quote not found",
+      "notEditable": "This quote cannot be edited",
+      "notEditableDesc": "Only drafts can be edited. You can duplicate a sent quote instead."
     }
   }
 }

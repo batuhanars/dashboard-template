@@ -80,6 +80,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 |------|-------|
 | ![Satış özeti (dark)](docs/panel-crm-dark.webp) | ![Satış özeti (light)](docs/panel-crm-light.webp) |
 | ![Fırsat panosu (dark)](docs/panel-crm-deals-dark.webp) | ![Fırsat panosu (light)](docs/panel-crm-deals-light.webp) |
+| ![Teklif (dark)](docs/panel-crm-quote-dark.webp) | ![Teklif (light)](docs/panel-crm-quote-light.webp) |
 
 **UI Kit: Grafik ve İstatistik**
 

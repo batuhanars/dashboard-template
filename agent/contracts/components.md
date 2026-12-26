@@ -123,6 +123,15 @@ Karttan bağımsız pano parçaları. Kartların sırası dizideki sıradır; `m
 
 Örnek kullanım: `UiKitKanbanView.vue`, `panels/crm/DealsView.vue`.
 
+## Sayı ve telefon girişi
+
+- `lib/decimal.ts`: `parseDecimal(text)` elle yazılan tutarı çevirir (`1.250,50`, `12,5`, `12.5`), anlaşılmazsa null; `decimalText(value)` kutuya geri yazar.
+- `lib/phone.ts`: `isPhone(value)`, karşılaştırma için `phoneDigits(phone)`.
+
+## Yazdırma
+
+Yan menü, üst çubuk ve bildirimler kâğıda çıkmaz; koyu temada da açık renkler basılır. Sayfa kendi düğmelerini ve yan sütununu `print:hidden` ile gizler. Örnek: `panels/crm/QuoteView.vue`.
+
 ## lib/period.ts
 
 Dönem hesapları: `periodOf`, `shiftPeriod`, `bucketsOf`, `sumByBucket`, `sumBy`, `changePct`. Panellerin özet sayfaları kullanır.

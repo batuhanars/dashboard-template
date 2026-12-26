@@ -21,6 +21,9 @@ const DEAL_COUNT = 340
 const WIN_RATE = 0.42
 const PLANNED_STEP_RATE = 0.85
 const PRICE_STEP = 500
+/** Sondaki şirketler yenidir: yalnızca son fırsatlarda görünürler. */
+const NEW_COMPANIES = 8
+const NEWCOMERS_FROM = 0.87
 
 /** Ürünün en düşük ve en yüksek tutarı, TL */
 const PRICES: Record<Product, [number, number]> = {
@@ -56,7 +59,8 @@ function createDeal(index: number, companies: Company[], today: dayjs.Dayjs, ran
   const [min, max] = PRICES[product]
   const value = Math.round((min + random.next() ** 1.4 * (max - min)) / PRICE_STEP) * PRICE_STEP
   const isWon = random.next() < WIN_RATE
-  const company = random.pick(companies)
+  const isRecent = index >= DEAL_COUNT * NEWCOMERS_FROM
+  const company = random.pick(isRecent ? companies : companies.slice(0, -NEW_COMPANIES))
   const ownerId = random.pick(salesReps).id
   const lossReason = random.pick(LOSS_REASONS)
   const hasStep = random.next() < PLANNED_STEP_RATE

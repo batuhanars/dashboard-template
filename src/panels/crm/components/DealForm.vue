@@ -62,7 +62,7 @@ const companies = computed(() =>
           <Input
             id="deal-value"
             v-model="value"
-            inputmode="numeric"
+            inputmode="decimal"
             placeholder="0"
             :aria-invalid="!!errors.value"
           />

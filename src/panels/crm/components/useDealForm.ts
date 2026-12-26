@@ -1,3 +1,4 @@
+import { decimalText, parseDecimal } from '@/lib/decimal'
 import {
   isOpenStage,
   type DealDraft,
@@ -7,8 +8,6 @@ import {
 } from '../deals'
 import { useCrmStore } from '../store'
 
-/** Binlik ayırıcı ve kuruş yok: 45000 */
-const VALUE = /^\d{1,9}$/
 export type StepChoice = StepType | 'none'
 
 export function useDealForm(initial: DealDraft, onSave: (draft: DealDraft) => void) {
@@ -18,7 +17,7 @@ export function useDealForm(initial: DealDraft, onSave: (draft: DealDraft) => vo
   const fields = {
     companyId: ref<string | null>(initial.companyId || null),
     product: ref(initial.product),
-    value: ref(initial.value ? String(initial.value) : ''),
+    value: ref(initial.value ? decimalText(initial.value) : ''),
     stage: ref<DealStage>(initial.stage),
     lossReason: ref<LossReason | undefined>(initial.lossReason ?? undefined),
     ownerId: ref(initial.ownerId),
@@ -30,10 +29,7 @@ export function useDealForm(initial: DealDraft, onSave: (draft: DealDraft) => vo
   const isOpen = computed(() => isOpenStage(fields.stage.value))
 
   const submitted = ref(false)
-  const amount = computed(() => {
-    const text = fields.value.value.replace(/[.\s]/g, '')
-    return VALUE.test(text) ? Number(text) : 0
-  })
+  const amount = computed(() => parseDecimal(fields.value.value) ?? 0)
   const problems = computed(() => ({
     companyId: fields.companyId.value ? '' : t('validation.required'),
     value: amount.value ? '' : t('crm.form.invalidValue'),
