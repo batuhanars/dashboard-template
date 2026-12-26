@@ -348,9 +348,12 @@
       "visits": "{count} visits"
     },
     "tables": {
-      "description": "Interactive data table, simple tables, and loading and empty states.",
+      "description": "Interactive data table, tabbed and simple tables, and loading and empty states.",
       "data": "Data table",
       "dataDesc": "Search, sorting, row selection and pagination",
+      "tabbed": "Tabbed table",
+      "tabbedDesc": "Tabs join the table as one piece and filter rows by status",
+      "all": "All",
       "simple": "Simple tables",
       "states": "States",
       "loading": "Loading",

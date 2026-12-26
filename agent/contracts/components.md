@@ -28,6 +28,17 @@ defineEmits<{
 
 **Sözleşme:** Sorting, pagination, global filter **server-side/manual** modda çalışır (mock `users.list` parametre alır). Yani DataTable state değiştiğinde emit eder, veriyi kendisi filtrelemez; parent vue-query ile yeniden çeker. Row selection bulk action'ları besler.
 
+## FolderTabs — `components/shared/FolderTabs.vue`
+
+Klasör görünümlü sekmeler: sekme şeridi alttaki kart veya tabloyla tek parça durur.
+
+```ts
+props: { items: readonly { value: T; label: string; count?: number }[] }
+v-model: T   // seçili sekme
+```
+
+**Sözleşme:** Slot'un kökü tek bir kart olmalı (`DataTable`, `PanelCard`, `Card`). İçerik sekme değişince yeniden kurulmaz; veriyi parent değiştirir (bkz. `TablesTabbed`).
+
 ## ConfirmDialog + useConfirm
 
 shadcn-vue `AlertDialog` temelli, imperatif kullanım için composable.

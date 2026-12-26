@@ -1,4 +1,5 @@
 import { h } from 'vue'
+import type { Ref } from 'vue'
 import type { ColumnDef, SortingState } from '@tanstack/vue-table'
 import StatusBadge from '@/components/shared/StatusBadge.vue'
 import { seedTransactions } from '@/lib/mocks/data/transactions'
@@ -12,6 +13,10 @@ const statusTone: Record<Transaction['status'], Tone> = {
   failed: 'danger',
 }
 
+export type OrderStatusFilter = Transaction['status'] | 'all'
+
+const STATUS_FILTERS: OrderStatusFilter[] = ['all', 'completed', 'pending', 'failed']
+
 function compare(a: Transaction, b: Transaction, key: keyof Transaction): number {
   const left = a[key]
   const right = b[key]
@@ -20,18 +25,29 @@ function compare(a: Transaction, b: Transaction, key: keyof Transaction): number
     : String(left).localeCompare(String(right), 'tr')
 }
 
-export function useOrdersTable() {
+/** `status` verilirse satırlar o duruma göre süzülür (sekmeli tablo). */
+export function useOrdersTable(status?: Ref<OrderStatusFilter>) {
   const { t } = useI18n()
 
   const search = ref('')
   const sorting = ref<SortingState>([])
   const pagination = ref({ pageIndex: 0, pageSize: 10 })
 
-  const matching = computed(() => {
+  const found = computed(() => {
     const query = search.value.toLocaleLowerCase('tr')
-    const rows = seedTransactions.filter((tx) =>
-      tx.customerName.toLocaleLowerCase('tr').includes(query),
-    )
+    return seedTransactions.filter((tx) => tx.customerName.toLocaleLowerCase('tr').includes(query))
+  })
+
+  const byStatus = (value: OrderStatusFilter) =>
+    found.value.filter((tx) => value === 'all' || tx.status === value)
+
+  // Sayılar aramayı izler: hangi sekmede sonuç olduğu görünür
+  const statusCounts = computed(() =>
+    STATUS_FILTERS.map((value) => ({ value, count: byStatus(value).length })),
+  )
+
+  const matching = computed(() => {
+    const rows = byStatus(status?.value ?? 'all')
     const [sort] = sorting.value
     if (!sort) return rows
     const direction = sort.desc ? -1 : 1
@@ -84,5 +100,5 @@ export function useOrdersTable() {
     },
   ])
 
-  return { search, sorting, pagination, pageCount, rows, columns }
+  return { search, sorting, pagination, pageCount, rows, columns, statusCounts }
 }
