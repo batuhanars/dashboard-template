@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, Settings, Blocks } from 'lucide-vue-next'
+import { Blocks, Component as Cube, LayoutDashboard, Settings, Users } from 'lucide-vue-next'
 import type { Component } from 'vue'
 import { panels } from '@/panels'
 
@@ -37,6 +37,26 @@ export const navGroups: NavGroup[] = [
     labelKey: 'nav.group.resources',
     items: [
       {
+        name: 'gallery',
+        labelKey: 'nav.gallery',
+        icon: Cube,
+        children: [
+          { name: 'gallery-buttons', labelKey: 'nav.galleryButtons', path: '/components/buttons' },
+          { name: 'gallery-inputs', labelKey: 'nav.galleryInputs', path: '/components/inputs' },
+          {
+            name: 'gallery-selection',
+            labelKey: 'nav.gallerySelection',
+            path: '/components/selection',
+          },
+          {
+            name: 'gallery-overlays',
+            labelKey: 'nav.galleryOverlays',
+            path: '/components/overlays',
+          },
+          { name: 'gallery-content', labelKey: 'nav.galleryContent', path: '/components/content' },
+        ],
+      },
+      {
         name: 'ui-kit',
         labelKey: 'nav.uiKit',
         icon: Blocks,
@@ -44,7 +64,6 @@ export const navGroups: NavGroup[] = [
           { name: 'ui-kit-charts', labelKey: 'nav.uiKitCharts', path: '/ui-kit/charts' },
           { name: 'ui-kit-process', labelKey: 'nav.uiKitProcess', path: '/ui-kit/process' },
           { name: 'ui-kit-tables', labelKey: 'nav.uiKitTables', path: '/ui-kit/tables' },
-          { name: 'ui-kit-feedback', labelKey: 'nav.uiKitFeedback', path: '/ui-kit/feedback' },
           { name: 'ui-kit-forms', labelKey: 'nav.uiKitForms', path: '/ui-kit/forms' },
           { name: 'ui-kit-widgets', labelKey: 'nav.uiKitWidgets', path: '/ui-kit/widgets' },
           { name: 'ui-kit-calendar', labelKey: 'nav.uiKitCalendar', path: '/ui-kit/calendar' },

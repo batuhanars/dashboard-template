@@ -42,7 +42,7 @@ const { completeStep } = useDealActions()
           size="icon-sm"
           variant="outline"
           :aria-label="$t('crm.overview.completeStep', { company: deal.company.name })"
-          :title="$t('crm.overview.complete')"
+          :data-tip="$t('crm.overview.complete')"
           @click="completeStep(deal)"
         >
           <Check />

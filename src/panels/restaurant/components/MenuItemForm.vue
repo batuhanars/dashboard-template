@@ -17,14 +17,10 @@ const store = useRestaurantStore()
 const name = ref(props.initial?.name ?? '')
 const category = ref(props.initial?.category ?? MENU_CATEGORIES[0])
 const priceText = ref(props.initial ? decimalText(props.initial.price) : '')
-const prepText = ref(String(props.initial?.prepMinutes ?? DEFAULT_PREP_MINUTES))
+const prepMinutes = ref<number | null>(props.initial?.prepMinutes ?? DEFAULT_PREP_MINUTES)
 const submitted = ref(false)
 
 const price = computed(() => parseDecimal(priceText.value) ?? 0)
-const prepMinutes = computed(() => {
-  const text = prepText.value.trim()
-  return /^\d{1,2}$/.test(text) && Number(text) <= MAX_PREP_MINUTES ? Number(text) : 0
-})
 const isTaken = computed(() =>
   store.menu.some(
     (item) => item.id !== props.initial?.id && foldText(item.name) === foldText(name.value.trim()),
@@ -42,7 +38,7 @@ const errors = computed(() => {
 
 function submit() {
   submitted.value = true
-  if (Object.values(errors.value).some(Boolean)) return
+  if (Object.values(errors.value).some(Boolean) || prepMinutes.value === null) return
   emit('save', {
     name: name.value.trim(),
     category: category.value,
@@ -84,11 +80,12 @@ function submit() {
       </div>
       <div class="space-y-1.5">
         <Label for="item-prep">{{ $t('restaurant.menuPage.prepMinutes') }}</Label>
-        <Input
+        <NumberStepper
           id="item-prep"
-          v-model="prepText"
-          inputmode="numeric"
-          :aria-invalid="!!errors.prep"
+          v-model="prepMinutes"
+          :min="1"
+          :max="MAX_PREP_MINUTES"
+          :invalid="!!errors.prep"
         />
         <p v-if="errors.prep" class="text-destructive text-xs">{{ errors.prep }}</p>
       </div>

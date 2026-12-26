@@ -18,6 +18,7 @@ const store = useCargoStore()
           <h1 class="text-xl font-bold tracking-tight tabular-nums">
             {{ trackingText(shipment.no) }}
           </h1>
+          <CopyButton :text="trackingText(shipment.no)" class="-ml-2" />
           <ShipmentStatusBadge :status="statusOf(shipment)" />
           <StatusBadge v-if="isLate(shipment, store.now)" tone="danger" :dot="false">
             {{ $t('cargo.shipment.late') }}

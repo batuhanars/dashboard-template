@@ -40,7 +40,27 @@
     "rating": {
       "of": "{max} üzerinden {rating}",
       "stars": "{rating} yıldız verenler",
-      "count": "{count} yorum"
+      "count": "{count} yorum",
+      "give": "{count} yıldız"
+    },
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "decrease": "Azalt",
+    "increase": "Artır",
+    "digit": "{total} haneden {index}.",
+    "removeRow": "{index}. satırı sil",
+    "apply": "Uygula",
+    "price": "Fiyat",
+    "pages": "Sayfalar",
+    "previousSlide": "Önceki slayt",
+    "nextSlide": "Sonraki slayt",
+    "image": {
+      "hint": "PNG, JPG ya da WebP, en çok {size} MB",
+      "wrongType": "Yalnızca PNG, JPG ya da WebP seçilebilir",
+      "tooBig": "Resim {size} MB’tan büyük olamaz",
+      "remove": "Resmi kaldır"
     }
   },
   "picker": {
@@ -60,7 +80,8 @@
       "thisMonth": "Bu ay",
       "lastMonth": "Geçen ay",
       "thisYear": "Bu yıl"
-    }
+    },
+    "remove": "{name} etiketini kaldır"
   },
   "nav": {
     "dashboard": "Gösterge Paneli",
@@ -74,15 +95,20 @@
     "uiKit": "UI Kit",
     "uiKitCharts": "Grafik ve İstatistik",
     "uiKitTables": "Tablolar",
-    "uiKitFeedback": "Uyarı ve Bildirim",
-    "uiKitForms": "Buton ve Form",
+    "uiKitForms": "Formlar",
     "uiKitWidgets": "Hazır Kartlar",
     "uiKitCalendar": "Takvim",
     "uiKitMaps": "Harita",
     "uiKitMessages": "Mesajlar",
     "uiKitInbox": "Gelen Kutusu",
     "uiKitKanban": "Kanban",
-    "uiKitProcess": "Süreç ve Akış"
+    "uiKitProcess": "Süreç ve Akış",
+    "gallery": "Bileşenler",
+    "galleryButtons": "Buton ve Rozet",
+    "galleryInputs": "Form Girişleri",
+    "gallerySelection": "Seçim",
+    "galleryOverlays": "Açılır Pencereler",
+    "galleryContent": "Gezinme ve İçerik"
   },
   "auth": {
     "login": {
@@ -448,143 +474,63 @@
         "quantity": "Adet"
       }
     },
-    "feedback": {
-      "description": "Uyarı kutuları, anlık bildirimler, onay pencereleri ve boş durumlar.",
-      "alerts": "Uyarı mesajları",
-      "restore": "Kapatılanları geri getir",
-      "update": "Şimdi güncelle",
-      "later": "Daha sonra",
-      "alert": {
-        "success": {
-          "title": "Ödeme alındı",
-          "desc": "Faturanız e-posta adresinize gönderildi."
-        },
-        "info": {
-          "title": "Planlı bakım",
-          "desc": "Pazar 02:00–04:00 arasında kısa kesintiler olabilir."
-        },
-        "warning": {
-          "title": "Depolama alanı azalıyor",
-          "desc": "Alanın %90’ı dolu. Eski dosyaları silmeyi düşünün."
-        },
-        "danger": {
-          "title": "Bağlantı kurulamadı",
-          "desc": "Sunucuya ulaşılamıyor. Birazdan tekrar deneyin."
-        },
-        "neutral": {
-          "title": "Yeni sürüm hazır",
-          "desc": "Aksiyon butonlu uyarı örneği."
-        }
-      },
-      "toasts": "Anlık bildirimler",
-      "toastsDesc": "Ekranın köşesinde belirip kaybolur",
-      "withAction": "Geri al butonlu",
-      "promise": "İşlem takibi",
-      "undo": "Geri al",
-      "toast": {
-        "success": "Değişiklikler kaydedildi",
-        "info": "Yeni bir yorumunuz var",
-        "warning": "Oturumunuz birazdan sona erecek",
-        "danger": "Dosya yüklenemedi",
-        "archived": "Proje arşivlendi",
-        "restored": "Proje geri alındı",
-        "saving": "Kaydediliyor..."
-      },
-      "dialogs": "Pencereler",
-      "dialogsDesc": "Onay penceresi ve yan panel",
-      "dialog": {
-        "publish": {
-          "title": "Yayınlansın mı?",
-          "desc": "Sayfa tüm ziyaretçilere açılacak.",
-          "action": "Yayınla"
-        },
-        "delete": {
-          "title": "Proje silinsin mi?",
-          "desc": "Bu işlem geri alınamaz.",
-          "action": "Projeyi sil"
-        },
-        "accepted": "Onaylandı",
-        "cancelled": "Vazgeçildi"
-      },
-      "openSheet": "Yan paneli aç",
-      "sheetTitle": "Yan panel",
-      "sheetDesc": "Detay ve filtreler için kullanın.",
-      "states": "Boş ve yükleniyor",
-      "empty": "Boş durum",
-      "emptyTitle": "Henüz proje yok",
-      "emptyDesc": "İlk projenizi oluşturarak başlayın.",
-      "newProject": "Yeni proje",
-      "skeleton": "İskelet",
-      "spinner": "Yükleme göstergesi"
-    },
     "forms": {
-      "description": "Butonlar, rozetler, form alanları, seçiciler ve doğrulama.",
-      "buttons": "Butonlar",
-      "buttonsDesc": "Çeşitler, boyutlar ve durumlar",
-      "variant": {
-        "default": "Birincil",
-        "secondary": "İkincil",
-        "outline": "Çerçeveli",
-        "ghost": "Sade",
-        "destructive": "Tehlikeli",
-        "link": "Bağlantı"
-      },
-      "size": {
-        "sm": "Küçük",
-        "default": "Normal",
-        "lg": "Büyük"
-      },
-      "add": "Ekle",
-      "download": "İndir",
-      "badges": "Rozetler",
-      "badgesDesc": "Durum ve etiket gösterimi",
-      "controls": "Form alanları",
-      "controlsDesc": "Metin, seçim, anahtar ve onay kutusu",
-      "namePlaceholder": "Adınızı yazın",
-      "city": "Şehir",
-      "disabled": "Devre dışı alan",
-      "billing": "Faturalama",
-      "monthly": "Aylık",
-      "yearly": "Yıllık",
-      "notify": "E-posta bildirimleri",
-      "terms": "Kullanım koşullarını kabul ediyorum",
-      "pickers": "Seçiciler",
-      "pickersDesc": "Aramalı liste, tarih, tarih aralığı, tekli ve çoklu seçim",
-      "province": "İl",
-      "provincePlaceholder": "İl adı veya plaka yazın",
-      "deliveryDate": "Teslim tarihi",
-      "reportRange": "Rapor aralığı",
+      "description": "Bileşenlerin bir araya geldiği, doğrulamalı hazır formlar.",
       "validation": "Doğrulamalı form",
       "validationDesc": "Boş göndererek hata durumunu görün",
       "projectName": "Proje adı",
       "projectPlaceholder": "Örn. Yeni web sitesi",
       "reset": "Temizle",
-      "priorityLabel": "Öncelik",
-      "priority": {
-        "low": "Düşük",
-        "medium": "Orta",
-        "high": "Yüksek"
+      "product": {
+        "title": "Ürün formu",
+        "desc": "Bileşenler bir araya gelince: resim, seçenek, stok ve satış yeri",
+        "image": "Ürün resmi",
+        "name": "Ürün adı",
+        "price": "Fiyat (₺)",
+        "invalidPrice": "Sıfırdan büyük bir fiyat yazın",
+        "description": "Açıklama",
+        "options": "Seçenekler ve stok",
+        "option": "Seçenek",
+        "optionPlaceholder": "Örn. Mavi / M",
+        "addOption": "Seçenek ekle",
+        "invalidOptions": "Her seçeneğin adını ve stokunu yazın",
+        "stock": "Stok",
+        "channel": {
+          "label": "Satış yeri",
+          "online": "İnternet",
+          "store": "Mağaza",
+          "both": "İkisi de"
+        },
+        "tags": "Etiketler",
+        "tag": {
+          "new": "Yeni",
+          "sale": "İndirimli",
+          "gift": "Hediyelik",
+          "eco": "Doğa dostu"
+        },
+        "active": "Satışta",
+        "saved": "{name} kaydedildi"
       },
-      "features": "Özellikler (çoklu seçim)",
-      "feature": {
-        "parking": "Otopark",
-        "elevator": "Asansör",
-        "balcony": "Balkon",
-        "garden": "Bahçe",
-        "pool": "Havuz"
+      "security": {
+        "title": "Şifre değiştirme",
+        "desc": "İki adımlı: yeni şifre, sonra doğrulama kodu",
+        "step": {
+          "password": "Yeni şifre",
+          "code": "Doğrulama"
+        },
+        "newPassword": "Yeni şifre",
+        "rule": {
+          "length": "En az {count} karakter",
+          "upper": "Bir büyük harf",
+          "digit": "Bir rakam"
+        },
+        "codeHint": "Telefonunuza gelen kodu yazın. Bu örnekte kod {code}.",
+        "done": "Şifreniz değişti",
+        "restart": "Baştan dene"
       }
     },
     "widgets": {
       "description": "Sayfalarda doğrudan kullanılabilecek kart örnekleri.",
-      "steps": "Adım göstergesi",
-      "stepsDesc": "Çok adımlı formlar için",
-      "step": {
-        "account": "Hesap",
-        "company": "Şirket",
-        "team": "Ekip",
-        "done": "Tamamlandı"
-      },
-      "next": "İleri",
       "timeline": "Zaman çizelgesi",
       "event": {
         "deploy": {
@@ -956,5 +902,487 @@
     "summary": "Özet",
     "discount": "İndirim (%)",
     "invalidDiscount": "0 ile 100 arasında bir oran yazın"
+  },
+  "gallery": {
+    "onThisPage": "Bu sayfada",
+    "page": {
+      "buttons": "Tıklanan ve durum bildiren en küçük parçalar.",
+      "inputs": "Yazılan, seçilen ya da yüklenen bilgiler için kutular.",
+      "selection": "Hazır seçenekler arasından seçim yaptıran parçalar.",
+      "overlays": "Sayfanın üstünde açılan pencere, menü ve bildirimler.",
+      "content": "Sayfayı bölen, yol gösteren ve durum anlatan parçalar."
+    },
+    "item": {
+      "button": {
+        "title": "Buton",
+        "desc": "Sayfadaki asıl iş için birincil, diğerleri için çerçeveli ya da sade."
+      },
+      "toggle": {
+        "title": "Basılı kalan buton",
+        "desc": "Açık ya da kapalı kalan tek ayar."
+      },
+      "buttonGroup": {
+        "title": "Buton grubu",
+        "desc": "Birbiriyle ilgili butonları tek parça gösterir."
+      },
+      "segmented": {
+        "title": "Bölmeli seçim",
+        "desc": "İki dört seçenekten biri; hepsi aynı anda görünür."
+      },
+      "copy": {
+        "title": "Kopyala butonu",
+        "desc": "Bağlantı, IBAN ya da takip numarası için."
+      },
+      "badge": {
+        "title": "Rozet",
+        "desc": "Kaydın durumunu renk ve yazıyla söyler."
+      },
+      "avatar": {
+        "title": "Avatar",
+        "desc": "Resim yoksa kişinin baş harfleri görünür."
+      },
+      "kbd": {
+        "title": "Klavye tuşu",
+        "desc": "Kısayolları anlatırken kullanılır."
+      },
+      "text": {
+        "title": "Metin kutusu",
+        "desc": "Tek satır ya da uzun metin; hata altında yazar."
+      },
+      "password": {
+        "title": "Şifre kutusu",
+        "desc": "Göz ikonu yazılanı gösterir ve gizler."
+      },
+      "number": {
+        "title": "Sayı kutusu",
+        "desc": "Artı ve eksiyle ya da ok tuşlarıyla değişir."
+      },
+      "code": {
+        "title": "Doğrulama kodu",
+        "desc": "Yapıştırılan kod kutulara kendisi dağılır."
+      },
+      "date": {
+        "title": "Tarih seçici",
+        "desc": "Tek gün ya da hazır aralıklarla dönem."
+      },
+      "image": {
+        "title": "Resim yükleme",
+        "desc": "Tıklayın ya da resmi üstüne bırakın."
+      },
+      "repeat": {
+        "title": "Çoğaltılabilir satır",
+        "desc": "Kaç tane gerekeceği belli olmayan bilgiler için."
+      },
+      "select": {
+        "title": "Seçim listesi",
+        "desc": "Uzun listelerde aramalı olanı kullanın."
+      },
+      "multi": {
+        "title": "Çoklu seçim",
+        "desc": "Seçtikçe kutuya etiket eklenir. Backspace sonuncuyu siler."
+      },
+      "tags": {
+        "title": "Etiket yazma",
+        "desc": "Hazır liste yoksa; kişi kendi etiketini yazar."
+      },
+      "checkbox": {
+        "title": "Onay kutusu ve anahtar",
+        "desc": "Kutu form gönderilince, anahtar hemen etki eder."
+      },
+      "choice": {
+        "title": "Tekli seçim",
+        "desc": "Seçeneklerin açıklaması varsa kart görünümü daha rahattır."
+      },
+      "chips": {
+        "title": "Etiket seçimi",
+        "desc": "Birden çok özelliği hızlıca seçmek için."
+      },
+      "slider": {
+        "title": "Kaydırmalı aralık",
+        "desc": "Yaklaşık değerler ve fiyat aralığı için."
+      },
+      "rating": {
+        "title": "Puan verme",
+        "desc": "Yıldıza tıklayın ya da ok tuşlarını kullanın."
+      },
+      "modal": {
+        "title": "Pencere",
+        "desc": "Kısa bir iş için sayfadan ayrılmadan açılır."
+      },
+      "confirm": {
+        "title": "Onay penceresi",
+        "desc": "Geri alınamayan işlerden önce sorar."
+      },
+      "sheet": {
+        "title": "Yan panel",
+        "desc": "Uzun form ve ayrıntılar için kenardan açılır."
+      },
+      "dropdown": {
+        "title": "Açılır menü",
+        "desc": "Bir düğmenin altında toplanan işler."
+      },
+      "context": {
+        "title": "Sağ tık menüsü",
+        "desc": "Hızlandırır; aynı işler görünür bir yerde de olmalı."
+      },
+      "popover": {
+        "title": "Bilgi balonu",
+        "desc": "Uzun açıklama ya da küçük bir ayar taşır."
+      },
+      "tip": {
+        "title": "İpucu",
+        "desc": "Üzerine gelince çıkan tek satırlık açıklama. Öğeye data-tip yazmak yeter."
+      },
+      "toast": {
+        "title": "Anlık bildirim",
+        "desc": "Köşede belirir ve kendisi kaybolur."
+      },
+      "tabs": {
+        "title": "Sekme",
+        "desc": "Klasör sekmesi liste ve kartlara oturur."
+      },
+      "accordion": {
+        "title": "Akordeon",
+        "desc": "Sık sorulanlar gibi uzun içeriği katlar."
+      },
+      "steps": {
+        "title": "Adım göstergesi",
+        "desc": "Çok adımlı formlarda nerede olunduğunu söyler."
+      },
+      "breadcrumb": {
+        "title": "Sayfa yolu",
+        "desc": "Üst sayfalara dönüş yolu."
+      },
+      "pagination": {
+        "title": "Sayfalama",
+        "desc": "Uzun listeyi numaralı sayfalara böler."
+      },
+      "slides": {
+        "title": "Görsel kaydırıcı",
+        "desc": "Parmakla, oklarla ya da noktalarla gezilir."
+      },
+      "sectionNav": {
+        "title": "Bölüm takibi",
+        "desc": "Kaydırdıkça bulunduğunuz başlığı işaretler. Bu sayfanın sağında da var."
+      },
+      "card": {
+        "title": "Kart",
+        "desc": "İlgili bilgileri bir arada tutar."
+      },
+      "alert": {
+        "title": "Uyarı kutusu",
+        "desc": "Sayfada kalan ve okunması gereken mesaj."
+      },
+      "progress": {
+        "title": "İlerleme ve yükleniyor",
+        "desc": "Süre belliyse çubuk, değilse iskelet ya da çark."
+      },
+      "empty": {
+        "title": "Boş durum",
+        "desc": "Liste boşken ne yapılacağını söyler."
+      }
+    },
+    "state": {
+      "default": "Normal",
+      "variants": "Çeşitler",
+      "sizes": "Boyutlar",
+      "withIcon": "İkonlu",
+      "disabled": "Kapalı",
+      "invalid": "Hatalı",
+      "single": "Tek",
+      "group": "Grup",
+      "joined": "Bitişik",
+      "withMenu": "Menülü",
+      "inInput": "Kutuyla",
+      "iconOnly": "Yalnızca ikon",
+      "withDot": "Noktalı",
+      "plain": "Sade",
+      "solid": "Dolu",
+      "parent": "Hepsini seç",
+      "switch": "Anahtar",
+      "cards": "Kart görünümü",
+      "list": "Liste görünümü",
+      "clickable": "Tıklanabilir",
+      "readonly": "Salt okunur",
+      "info": "Açıklama",
+      "withForm": "Küçük form",
+      "sides": "Yönler",
+      "folder": "Klasör sekmesi",
+      "bar": "İlerleme çubuğu",
+      "withPicture": "Resimli",
+      "withInitials": "Baş harfli",
+      "short": "Kısa görünüm"
+    },
+    "demo": {
+      "mute": "Sessize al",
+      "textStyle": "Yazı biçimi",
+      "style": {
+        "bold": "Kalın",
+        "italic": "Eğik",
+        "underline": "Altı çizili"
+      },
+      "sampleText": "Örnek yazı",
+      "period": "Dönem",
+      "saveDraft": "Taslak olarak kaydet",
+      "saveCopy": "Kopyasını kaydet",
+      "view": {
+        "label": "Görünüm",
+        "list": "Liste",
+        "grid": "Kart",
+        "map": "Harita"
+      },
+      "inviteLink": "Davet bağlantısı",
+      "shortcut": {
+        "search": "Arama",
+        "save": "Kaydet",
+        "close": "Pencereyi kapat"
+      },
+      "note": "Not",
+      "notePlaceholder": "Eklemek istedikleriniz",
+      "pieces": "Adet (en çok {max})",
+      "weight": "Ağırlık",
+      "codeHint": "{code} yazmayı ya da yapıştırmayı deneyin",
+      "codeRight": "Kod doğru",
+      "codeWrong": "Kod yanlış, yeniden deneyin",
+      "cover": "Kapak",
+      "photo": "Yuvarlak",
+      "pickImage": "Resim seçin ya da buraya bırakın",
+      "pickPhoto": "Fotoğraf",
+      "addPhone": "Telefon ekle",
+      "phone": "Telefon",
+      "phoneKind": {
+        "label": "Telefon türü",
+        "mobile": "Cep",
+        "home": "Ev",
+        "work": "İş"
+      },
+      "searchable": "Aramalı",
+      "channel": {
+        "email": "E-posta",
+        "sms": "SMS",
+        "push": "Anlık bildirim"
+      },
+      "delivery": {
+        "label": "Teslimat",
+        "standard": "Standart",
+        "standardDesc": "2–4 gün, ücretsiz",
+        "express": "Hızlı",
+        "expressDesc": "Yarın kapınızda",
+        "pickup": "Mağazadan",
+        "pickupDesc": "Bugün hazır"
+      },
+      "payment": {
+        "label": "Ödeme",
+        "card": "Kredi kartı",
+        "transfer": "Havale",
+        "cash": "Kapıda ödeme (bu adreste yok)"
+      },
+      "discount": "İndirim",
+      "price": "Fiyat aralığı",
+      "rate": "Puanınız",
+      "rated": {
+        "1": "Çok kötü",
+        "2": "Kötü",
+        "3": "Fena değil",
+        "4": "İyi",
+        "5": "Çok iyi"
+      },
+      "notRated": "Henüz puan vermediniz",
+      "modalSize": {
+        "sm": "Küçük pencere",
+        "md": "Normal pencere",
+        "lg": "Geniş pencere"
+      },
+      "invite": {
+        "title": "Ekibe davet et",
+        "desc": "Kişiye katılma bağlantısı gönderilir.",
+        "send": "Davet gönder",
+        "sent": "{email} davet edildi"
+      },
+      "side": {
+        "top": "Üst",
+        "right": "Sağ",
+        "bottom": "Alt",
+        "left": "Sol"
+      },
+      "columns": "Sütunlar",
+      "menu": {
+        "edit": "Düzenle",
+        "duplicate": "Çoğalt"
+      },
+      "rightClick": "Buraya sağ tıklayın, telefonda basılı tutun",
+      "vat": "KDV dahil fiyat",
+      "vatDesc": "Müşterinin ödeyeceği son tutardır. Faturada vergi ayrı satırda gösterilir.",
+      "moreInfo": "Açıklamayı göster",
+      "limit": "Günlük sınır",
+      "tip": "Kısa bir açıklama",
+      "tab": {
+        "all": "Tümü",
+        "open": "Açık",
+        "closed": "Kapalı"
+      },
+      "tabContent": "“{name}” sekmesinin içeriği.",
+      "faq": {
+        "shipping": "Siparişim ne zaman gelir?",
+        "shippingAnswer": "Hafta içi 14:00’ten önceki siparişler aynı gün kargoya verilir, 1–3 günde ulaşır.",
+        "returns": "İade edebilir miyim?",
+        "returnsAnswer": "Kullanılmamış ürünü 14 gün içinde ücretsiz iade edebilirsiniz.",
+        "invoice": "Faturam nerede?",
+        "invoiceAnswer": "Fatura, sipariş kargoya verilince e-posta adresinize gönderilir."
+      },
+      "slide": {
+        "reports": "Raporlar tek ekranda",
+        "reportsDesc": "Satış, ziyaret ve gelir yan yana.",
+        "orders": "Sipariş takibi",
+        "ordersDesc": "Hazırlanandan teslim edilene her adım.",
+        "team": "Ekibinizle birlikte",
+        "teamDesc": "Herkes kendi yetkisi kadarını görür."
+      },
+      "contract": {
+        "label": "Sözleşme bölümleri",
+        "scope": "Kapsam",
+        "scopeText": "Bu metin, sunulan hizmetin sınırlarını ve tarafların sorumluluklarını açıklar.",
+        "payment": "Ödeme",
+        "paymentText": "Ödeme, fatura tarihinden sonraki 15 gün içinde yapılır.",
+        "delivery": "Teslim",
+        "deliveryText": "Teslim tarihi iki tarafın onayıyla değiştirilebilir.",
+        "cancel": "İptal",
+        "cancelText": "Taraflar 30 gün önceden yazılı bildirimle sözleşmeyi sonlandırabilir."
+      },
+      "cardTitle": "İletişim",
+      "cardDesc": "Başlık, açıklama ve sağda işlem",
+      "sales": "Bu ayki satış",
+      "progress": {
+        "upload": "Yükleme",
+        "storage": "Depolama",
+        "tasks": "Görevler"
+      }
+    },
+    "feedback": {
+      "restore": "Kapatılanları geri getir",
+      "update": "Şimdi güncelle",
+      "later": "Daha sonra",
+      "alert": {
+        "success": {
+          "title": "Ödeme alındı",
+          "desc": "Faturanız e-posta adresinize gönderildi."
+        },
+        "info": {
+          "title": "Planlı bakım",
+          "desc": "Pazar 02:00–04:00 arasında kısa kesintiler olabilir."
+        },
+        "warning": {
+          "title": "Depolama alanı azalıyor",
+          "desc": "Alanın %90’ı dolu. Eski dosyaları silmeyi düşünün."
+        },
+        "danger": {
+          "title": "Bağlantı kurulamadı",
+          "desc": "Sunucuya ulaşılamıyor. Birazdan tekrar deneyin."
+        },
+        "neutral": {
+          "title": "Yeni sürüm hazır",
+          "desc": "Aksiyon butonlu uyarı örneği."
+        }
+      },
+      "withAction": "Geri al butonlu",
+      "promise": "İşlem takibi",
+      "undo": "Geri al",
+      "toast": {
+        "success": "Değişiklikler kaydedildi",
+        "info": "Yeni bir yorumunuz var",
+        "warning": "Oturumunuz birazdan sona erecek",
+        "danger": "Dosya yüklenemedi",
+        "archived": "Proje arşivlendi",
+        "restored": "Proje geri alındı",
+        "saving": "Kaydediliyor..."
+      },
+      "dialog": {
+        "publish": {
+          "title": "Yayınlansın mı?",
+          "desc": "Sayfa tüm ziyaretçilere açılacak.",
+          "action": "Yayınla"
+        },
+        "delete": {
+          "title": "Proje silinsin mi?",
+          "desc": "Bu işlem geri alınamaz.",
+          "action": "Projeyi sil"
+        },
+        "accepted": "Onaylandı",
+        "cancelled": "Vazgeçildi"
+      },
+      "sheetTitle": "Yan panel",
+      "sheetDesc": "Detay ve filtreler için kullanın.",
+      "emptyTitle": "Henüz proje yok",
+      "emptyDesc": "İlk projenizi oluşturarak başlayın.",
+      "newProject": "Yeni proje",
+      "skeleton": "İskelet",
+      "spinner": "Yükleme göstergesi"
+    },
+    "forms": {
+      "variant": {
+        "default": "Birincil",
+        "secondary": "İkincil",
+        "outline": "Çerçeveli",
+        "ghost": "Sade",
+        "destructive": "Tehlikeli",
+        "link": "Bağlantı"
+      },
+      "size": {
+        "sm": "Küçük",
+        "default": "Normal",
+        "lg": "Büyük"
+      },
+      "add": "Ekle",
+      "download": "İndir",
+      "namePlaceholder": "Adınızı yazın",
+      "disabled": "Devre dışı alan",
+      "billing": "Faturalama",
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "notify": "E-posta bildirimleri",
+      "provincePlaceholder": "İl adı veya plaka yazın",
+      "deliveryDate": "Teslim tarihi",
+      "reportRange": "Rapor aralığı",
+      "priorityLabel": "Öncelik",
+      "priority": {
+        "low": "Düşük",
+        "medium": "Orta",
+        "high": "Yüksek"
+      },
+      "features": "Özellikler (çoklu seçim)",
+      "feature": {
+        "parking": "Otopark",
+        "elevator": "Asansör",
+        "balcony": "Balkon",
+        "garden": "Bahçe",
+        "pool": "Havuz"
+      },
+      "topics": "Uzmanlık alanları",
+      "topicsPlaceholder": "Alan seçin",
+      "topic": {
+        "design": "Tasarım",
+        "software": "Yazılım",
+        "marketing": "Pazarlama",
+        "sales": "Satış",
+        "support": "Destek",
+        "finance": "Finans"
+      },
+      "customerTags": "Müşteri etiketleri",
+      "tagPlaceholder": "Etiket yazın",
+      "tagHint": "Eklemek için Enter’a ya da virgüle basın",
+      "tag": {
+        "vip": "Önemli müşteri",
+        "wholesale": "Toptan"
+      }
+    },
+    "widgets": {
+      "step": {
+        "account": "Hesap",
+        "company": "Şirket",
+        "team": "Ekip",
+        "done": "Tamamlandı"
+      },
+      "next": "İleri"
+    }
   }
 }

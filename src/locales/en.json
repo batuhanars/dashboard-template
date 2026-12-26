@@ -40,7 +40,27 @@
     "rating": {
       "of": "{rating} out of {max}",
       "stars": "Gave {rating} stars",
-      "count": "{count} review | {count} reviews"
+      "count": "{count} review | {count} reviews",
+      "give": "{count} star | {count} stars"
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "digit": "Digit {index} of {total}",
+    "removeRow": "Remove row {index}",
+    "apply": "Apply",
+    "price": "Price",
+    "pages": "Pages",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "image": {
+      "hint": "PNG, JPG or WebP, up to {size} MB",
+      "wrongType": "Only PNG, JPG or WebP files can be used",
+      "tooBig": "The image cannot be larger than {size} MB",
+      "remove": "Remove image"
     }
   },
   "picker": {
@@ -60,7 +80,8 @@
       "thisMonth": "This month",
       "lastMonth": "Last month",
       "thisYear": "This year"
-    }
+    },
+    "remove": "Remove {name}"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -74,15 +95,20 @@
     "uiKit": "UI Kit",
     "uiKitCharts": "Charts & Stats",
     "uiKitTables": "Tables",
-    "uiKitFeedback": "Alerts & Feedback",
-    "uiKitForms": "Buttons & Forms",
+    "uiKitForms": "Forms",
     "uiKitWidgets": "Widgets",
     "uiKitCalendar": "Calendar",
     "uiKitMaps": "Maps",
     "uiKitMessages": "Messages",
     "uiKitInbox": "Inbox",
     "uiKitKanban": "Kanban",
-    "uiKitProcess": "Process & Flow"
+    "uiKitProcess": "Process & Flow",
+    "gallery": "Components",
+    "galleryButtons": "Buttons & Badges",
+    "galleryInputs": "Inputs",
+    "gallerySelection": "Selection",
+    "galleryOverlays": "Overlays",
+    "galleryContent": "Navigation & Content"
   },
   "auth": {
     "login": {
@@ -448,143 +474,63 @@
         "quantity": "Qty"
       }
     },
-    "feedback": {
-      "description": "Alert banners, toasts, confirmation dialogs and empty states.",
-      "alerts": "Alert messages",
-      "restore": "Restore dismissed",
-      "update": "Update now",
-      "later": "Later",
-      "alert": {
-        "success": {
-          "title": "Payment received",
-          "desc": "Your invoice has been emailed to you."
-        },
-        "info": {
-          "title": "Scheduled maintenance",
-          "desc": "Expect brief interruptions on Sunday, 02:00–04:00."
-        },
-        "warning": {
-          "title": "Storage is running low",
-          "desc": "90% of your space is used. Consider deleting old files."
-        },
-        "danger": {
-          "title": "Connection failed",
-          "desc": "The server cannot be reached. Try again shortly."
-        },
-        "neutral": {
-          "title": "A new version is available",
-          "desc": "Example of an alert with action buttons."
-        }
-      },
-      "toasts": "Toasts",
-      "toastsDesc": "Appear in the corner, then fade away",
-      "withAction": "With undo",
-      "promise": "Promise",
-      "undo": "Undo",
-      "toast": {
-        "success": "Changes saved",
-        "info": "You have a new comment",
-        "warning": "Your session is about to expire",
-        "danger": "File upload failed",
-        "archived": "Project archived",
-        "restored": "Project restored",
-        "saving": "Saving..."
-      },
-      "dialogs": "Dialogs",
-      "dialogsDesc": "Confirmation dialog and side panel",
-      "dialog": {
-        "publish": {
-          "title": "Publish this page?",
-          "desc": "The page will be visible to everyone.",
-          "action": "Publish"
-        },
-        "delete": {
-          "title": "Delete this project?",
-          "desc": "This cannot be undone.",
-          "action": "Delete project"
-        },
-        "accepted": "Confirmed",
-        "cancelled": "Cancelled"
-      },
-      "openSheet": "Open side panel",
-      "sheetTitle": "Side panel",
-      "sheetDesc": "Use it for details and filters.",
-      "states": "Empty & loading",
-      "empty": "Empty state",
-      "emptyTitle": "No projects yet",
-      "emptyDesc": "Create your first project to get started.",
-      "newProject": "New project",
-      "skeleton": "Skeleton",
-      "spinner": "Spinner"
-    },
     "forms": {
-      "description": "Buttons, badges, form controls, pickers and validation.",
-      "buttons": "Buttons",
-      "buttonsDesc": "Variants, sizes and states",
-      "variant": {
-        "default": "Primary",
-        "secondary": "Secondary",
-        "outline": "Outline",
-        "ghost": "Ghost",
-        "destructive": "Destructive",
-        "link": "Link"
-      },
-      "size": {
-        "sm": "Small",
-        "default": "Default",
-        "lg": "Large"
-      },
-      "add": "Add",
-      "download": "Download",
-      "badges": "Badges",
-      "badgesDesc": "For statuses and labels",
-      "controls": "Form controls",
-      "controlsDesc": "Text, select, switch and checkbox",
-      "namePlaceholder": "Enter your name",
-      "city": "City",
-      "disabled": "Disabled field",
-      "billing": "Billing",
-      "monthly": "Monthly",
-      "yearly": "Yearly",
-      "notify": "Email notifications",
-      "terms": "I accept the terms of use",
-      "pickers": "Pickers",
-      "pickersDesc": "Searchable list, date, date range, single and multiple choice",
-      "province": "Province",
-      "provincePlaceholder": "Type a province or plate code",
-      "deliveryDate": "Delivery date",
-      "reportRange": "Report range",
+      "description": "Ready forms with validation, built from the components.",
       "validation": "Validated form",
       "validationDesc": "Submit it empty to see the errors",
       "projectName": "Project name",
       "projectPlaceholder": "e.g. New website",
       "reset": "Reset",
-      "priorityLabel": "Priority",
-      "priority": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+      "product": {
+        "title": "Product form",
+        "desc": "Components working together: image, options, stock and channel",
+        "image": "Product image",
+        "name": "Product name",
+        "price": "Price (₺)",
+        "invalidPrice": "Enter a price above zero",
+        "description": "Description",
+        "options": "Options and stock",
+        "option": "Option",
+        "optionPlaceholder": "e.g. Blue / M",
+        "addOption": "Add option",
+        "invalidOptions": "Give every option a name and stock",
+        "stock": "Stock",
+        "channel": {
+          "label": "Sold at",
+          "online": "Online",
+          "store": "Store",
+          "both": "Both"
+        },
+        "tags": "Tags",
+        "tag": {
+          "new": "New",
+          "sale": "On sale",
+          "gift": "Gift",
+          "eco": "Eco-friendly"
+        },
+        "active": "On sale now",
+        "saved": "{name} has been saved"
       },
-      "features": "Features (multiple choice)",
-      "feature": {
-        "parking": "Parking",
-        "elevator": "Elevator",
-        "balcony": "Balcony",
-        "garden": "Garden",
-        "pool": "Pool"
+      "security": {
+        "title": "Change password",
+        "desc": "Two steps: new password, then a verification code",
+        "step": {
+          "password": "New password",
+          "code": "Verification"
+        },
+        "newPassword": "New password",
+        "rule": {
+          "length": "At least {count} characters",
+          "upper": "One capital letter",
+          "digit": "One digit"
+        },
+        "codeHint": "Enter the code sent to your phone. In this example it is {code}.",
+        "done": "Your password has been changed",
+        "restart": "Start over"
       }
     },
     "widgets": {
       "description": "Ready-made cards to drop into your pages.",
-      "steps": "Stepper",
-      "stepsDesc": "For multi-step forms",
-      "step": {
-        "account": "Account",
-        "company": "Company",
-        "team": "Team",
-        "done": "Done"
-      },
-      "next": "Next",
       "timeline": "Timeline",
       "event": {
         "deploy": {
@@ -956,5 +902,487 @@
     "summary": "Summary",
     "discount": "Discount (%)",
     "invalidDiscount": "Enter a rate between 0 and 100"
+  },
+  "gallery": {
+    "onThisPage": "On this page",
+    "page": {
+      "buttons": "The smallest parts that are clicked or show a status.",
+      "inputs": "Fields for typing, picking or uploading.",
+      "selection": "Parts for choosing between given options.",
+      "overlays": "Windows, menus and messages that open above the page.",
+      "content": "Parts that divide a page, guide people and explain a state."
+    },
+    "item": {
+      "button": {
+        "title": "Button",
+        "desc": "Primary for the main action, outline or ghost for the rest."
+      },
+      "toggle": {
+        "title": "Toggle button",
+        "desc": "One setting that stays on or off."
+      },
+      "buttonGroup": {
+        "title": "Button group",
+        "desc": "Shows related buttons as one piece."
+      },
+      "segmented": {
+        "title": "Segmented control",
+        "desc": "One of two to four options, all visible at once."
+      },
+      "copy": {
+        "title": "Copy button",
+        "desc": "For links, account or tracking numbers."
+      },
+      "badge": {
+        "title": "Badge",
+        "desc": "Tells the status of a record with colour and text."
+      },
+      "avatar": {
+        "title": "Avatar",
+        "desc": "Without a picture, the person’s initials are shown."
+      },
+      "kbd": {
+        "title": "Keyboard key",
+        "desc": "Used to explain shortcuts."
+      },
+      "text": {
+        "title": "Text field",
+        "desc": "One line or long text; errors appear underneath."
+      },
+      "password": {
+        "title": "Password field",
+        "desc": "The eye icon shows and hides the text."
+      },
+      "number": {
+        "title": "Number field",
+        "desc": "Changes with plus, minus or the arrow keys."
+      },
+      "code": {
+        "title": "Verification code",
+        "desc": "A pasted code spreads across the boxes."
+      },
+      "date": {
+        "title": "Date picker",
+        "desc": "A single day, or a period with presets."
+      },
+      "image": {
+        "title": "Image upload",
+        "desc": "Click, or drop an image on it."
+      },
+      "repeat": {
+        "title": "Repeatable rows",
+        "desc": "For details when you cannot know how many are needed."
+      },
+      "select": {
+        "title": "Select",
+        "desc": "Use the searchable one for long lists."
+      },
+      "multi": {
+        "title": "Multi-select",
+        "desc": "Each choice becomes a tag. Backspace removes the last one."
+      },
+      "tags": {
+        "title": "Tag input",
+        "desc": "For when there is no ready list; people type their own tags."
+      },
+      "checkbox": {
+        "title": "Checkbox and switch",
+        "desc": "A checkbox applies on submit, a switch right away."
+      },
+      "choice": {
+        "title": "Radio group",
+        "desc": "Cards are easier when options need a description."
+      },
+      "chips": {
+        "title": "Chips",
+        "desc": "For picking several features quickly."
+      },
+      "slider": {
+        "title": "Slider",
+        "desc": "For rough values and price ranges."
+      },
+      "rating": {
+        "title": "Rating",
+        "desc": "Click a star or use the arrow keys."
+      },
+      "modal": {
+        "title": "Modal",
+        "desc": "Opens for a short task without leaving the page."
+      },
+      "confirm": {
+        "title": "Confirmation",
+        "desc": "Asks before something that cannot be undone."
+      },
+      "sheet": {
+        "title": "Side panel",
+        "desc": "Slides in from the side for long forms and details."
+      },
+      "dropdown": {
+        "title": "Dropdown menu",
+        "desc": "Actions gathered under one button."
+      },
+      "context": {
+        "title": "Context menu",
+        "desc": "A shortcut; the same actions must be visible elsewhere too."
+      },
+      "popover": {
+        "title": "Popover",
+        "desc": "Holds a longer explanation or a small setting."
+      },
+      "tip": {
+        "title": "Tooltip",
+        "desc": "A one-line hint on hover. Just add data-tip to an element."
+      },
+      "toast": {
+        "title": "Toast",
+        "desc": "Appears in the corner and goes away on its own."
+      },
+      "tabs": {
+        "title": "Tabs",
+        "desc": "Folder tabs sit on lists and cards."
+      },
+      "accordion": {
+        "title": "Accordion",
+        "desc": "Folds long content such as FAQs."
+      },
+      "steps": {
+        "title": "Steps",
+        "desc": "Shows where you are in a multi-step form."
+      },
+      "breadcrumb": {
+        "title": "Breadcrumb",
+        "desc": "The way back to parent pages."
+      },
+      "pagination": {
+        "title": "Pagination",
+        "desc": "Splits a long list into numbered pages."
+      },
+      "slides": {
+        "title": "Slideshow",
+        "desc": "Swipe, or use the arrows and dots."
+      },
+      "sectionNav": {
+        "title": "Section tracker",
+        "desc": "Marks the heading you are at while scrolling. This page has one on the right, too."
+      },
+      "card": {
+        "title": "Card",
+        "desc": "Keeps related information together."
+      },
+      "alert": {
+        "title": "Alert",
+        "desc": "A message that stays on the page and should be read."
+      },
+      "progress": {
+        "title": "Progress and loading",
+        "desc": "A bar when progress is known, a skeleton or spinner when not."
+      },
+      "empty": {
+        "title": "Empty state",
+        "desc": "Says what to do when a list is empty."
+      }
+    },
+    "state": {
+      "default": "Default",
+      "variants": "Variants",
+      "sizes": "Sizes",
+      "withIcon": "With icon",
+      "disabled": "Disabled",
+      "invalid": "Invalid",
+      "single": "Single",
+      "group": "Group",
+      "joined": "Joined",
+      "withMenu": "With menu",
+      "inInput": "With a field",
+      "iconOnly": "Icon only",
+      "withDot": "With dot",
+      "plain": "Plain",
+      "solid": "Solid",
+      "parent": "Select all",
+      "switch": "Switch",
+      "cards": "Cards",
+      "list": "List",
+      "clickable": "Clickable",
+      "readonly": "Read only",
+      "info": "Explanation",
+      "withForm": "Small form",
+      "sides": "Sides",
+      "folder": "Folder tabs",
+      "bar": "Progress bar",
+      "withPicture": "With picture",
+      "withInitials": "With initials",
+      "short": "Short view"
+    },
+    "demo": {
+      "mute": "Mute",
+      "textStyle": "Text style",
+      "style": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline"
+      },
+      "sampleText": "Sample text",
+      "period": "Period",
+      "saveDraft": "Save as draft",
+      "saveCopy": "Save a copy",
+      "view": {
+        "label": "View",
+        "list": "List",
+        "grid": "Grid",
+        "map": "Map"
+      },
+      "inviteLink": "Invite link",
+      "shortcut": {
+        "search": "Search",
+        "save": "Save",
+        "close": "Close window"
+      },
+      "note": "Note",
+      "notePlaceholder": "Anything you would like to add",
+      "pieces": "Pieces (up to {max})",
+      "weight": "Weight",
+      "codeHint": "Try typing or pasting {code}",
+      "codeRight": "The code is correct",
+      "codeWrong": "Wrong code, try again",
+      "cover": "Cover",
+      "photo": "Round",
+      "pickImage": "Pick an image or drop it here",
+      "pickPhoto": "Photo",
+      "addPhone": "Add phone",
+      "phone": "Phone",
+      "phoneKind": {
+        "label": "Phone type",
+        "mobile": "Mobile",
+        "home": "Home",
+        "work": "Work"
+      },
+      "searchable": "Searchable",
+      "channel": {
+        "email": "Email",
+        "sms": "SMS",
+        "push": "Push"
+      },
+      "delivery": {
+        "label": "Delivery",
+        "standard": "Standard",
+        "standardDesc": "2–4 days, free",
+        "express": "Express",
+        "expressDesc": "At your door tomorrow",
+        "pickup": "Pick up",
+        "pickupDesc": "Ready today"
+      },
+      "payment": {
+        "label": "Payment",
+        "card": "Credit card",
+        "transfer": "Bank transfer",
+        "cash": "Cash on delivery (not at this address)"
+      },
+      "discount": "Discount",
+      "price": "Price range",
+      "rate": "Your rating",
+      "rated": {
+        "1": "Very bad",
+        "2": "Bad",
+        "3": "Not bad",
+        "4": "Good",
+        "5": "Very good"
+      },
+      "notRated": "You have not rated yet",
+      "modalSize": {
+        "sm": "Small modal",
+        "md": "Normal modal",
+        "lg": "Wide modal"
+      },
+      "invite": {
+        "title": "Invite to the team",
+        "desc": "The person gets a link to join.",
+        "send": "Send invite",
+        "sent": "{email} has been invited"
+      },
+      "side": {
+        "top": "Top",
+        "right": "Right",
+        "bottom": "Bottom",
+        "left": "Left"
+      },
+      "columns": "Columns",
+      "menu": {
+        "edit": "Edit",
+        "duplicate": "Duplicate"
+      },
+      "rightClick": "Right-click here, or press and hold on a phone",
+      "vat": "Price including VAT",
+      "vatDesc": "The final amount the customer pays. The invoice shows tax on its own line.",
+      "moreInfo": "Show explanation",
+      "limit": "Daily limit",
+      "tip": "A short explanation",
+      "tab": {
+        "all": "All",
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "tabContent": "Content of the “{name}” tab.",
+      "faq": {
+        "shipping": "When will my order arrive?",
+        "shippingAnswer": "Orders before 2 pm on weekdays ship the same day and arrive in 1–3 days.",
+        "returns": "Can I return it?",
+        "returnsAnswer": "You can return unused items for free within 14 days.",
+        "invoice": "Where is my invoice?",
+        "invoiceAnswer": "The invoice is emailed to you when the order ships."
+      },
+      "slide": {
+        "reports": "Reports on one screen",
+        "reportsDesc": "Sales, visits and revenue side by side.",
+        "orders": "Order tracking",
+        "ordersDesc": "Every step from packing to delivery.",
+        "team": "Together with your team",
+        "teamDesc": "Everyone sees what their role allows."
+      },
+      "contract": {
+        "label": "Contract sections",
+        "scope": "Scope",
+        "scopeText": "This text explains the limits of the service and the duties of each side.",
+        "payment": "Payment",
+        "paymentText": "Payment is due within 15 days of the invoice date.",
+        "delivery": "Delivery",
+        "deliveryText": "The delivery date can be changed if both sides agree.",
+        "cancel": "Cancellation",
+        "cancelText": "Either side can end the contract with 30 days’ written notice."
+      },
+      "cardTitle": "Contact",
+      "cardDesc": "Title, description and an action on the right",
+      "sales": "Sales this month",
+      "progress": {
+        "upload": "Upload",
+        "storage": "Storage",
+        "tasks": "Tasks"
+      }
+    },
+    "feedback": {
+      "restore": "Restore dismissed",
+      "update": "Update now",
+      "later": "Later",
+      "alert": {
+        "success": {
+          "title": "Payment received",
+          "desc": "Your invoice has been emailed to you."
+        },
+        "info": {
+          "title": "Scheduled maintenance",
+          "desc": "Expect brief interruptions on Sunday, 02:00–04:00."
+        },
+        "warning": {
+          "title": "Storage is running low",
+          "desc": "90% of your space is used. Consider deleting old files."
+        },
+        "danger": {
+          "title": "Connection failed",
+          "desc": "The server cannot be reached. Try again shortly."
+        },
+        "neutral": {
+          "title": "A new version is available",
+          "desc": "Example of an alert with action buttons."
+        }
+      },
+      "withAction": "With undo",
+      "promise": "Promise",
+      "undo": "Undo",
+      "toast": {
+        "success": "Changes saved",
+        "info": "You have a new comment",
+        "warning": "Your session is about to expire",
+        "danger": "File upload failed",
+        "archived": "Project archived",
+        "restored": "Project restored",
+        "saving": "Saving..."
+      },
+      "dialog": {
+        "publish": {
+          "title": "Publish this page?",
+          "desc": "The page will be visible to everyone.",
+          "action": "Publish"
+        },
+        "delete": {
+          "title": "Delete this project?",
+          "desc": "This cannot be undone.",
+          "action": "Delete project"
+        },
+        "accepted": "Confirmed",
+        "cancelled": "Cancelled"
+      },
+      "sheetTitle": "Side panel",
+      "sheetDesc": "Use it for details and filters.",
+      "emptyTitle": "No projects yet",
+      "emptyDesc": "Create your first project to get started.",
+      "newProject": "New project",
+      "skeleton": "Skeleton",
+      "spinner": "Spinner"
+    },
+    "forms": {
+      "variant": {
+        "default": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "ghost": "Ghost",
+        "destructive": "Destructive",
+        "link": "Link"
+      },
+      "size": {
+        "sm": "Small",
+        "default": "Default",
+        "lg": "Large"
+      },
+      "add": "Add",
+      "download": "Download",
+      "namePlaceholder": "Enter your name",
+      "disabled": "Disabled field",
+      "billing": "Billing",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "notify": "Email notifications",
+      "provincePlaceholder": "Type a province or plate code",
+      "deliveryDate": "Delivery date",
+      "reportRange": "Report range",
+      "priorityLabel": "Priority",
+      "priority": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "features": "Features (multiple choice)",
+      "feature": {
+        "parking": "Parking",
+        "elevator": "Elevator",
+        "balcony": "Balcony",
+        "garden": "Garden",
+        "pool": "Pool"
+      },
+      "topics": "Areas of expertise",
+      "topicsPlaceholder": "Pick areas",
+      "topic": {
+        "design": "Design",
+        "software": "Software",
+        "marketing": "Marketing",
+        "sales": "Sales",
+        "support": "Support",
+        "finance": "Finance"
+      },
+      "customerTags": "Customer tags",
+      "tagPlaceholder": "Type a tag",
+      "tagHint": "Press Enter or comma to add",
+      "tag": {
+        "vip": "Key customer",
+        "wholesale": "Wholesale"
+      }
+    },
+    "widgets": {
+      "step": {
+        "account": "Account",
+        "company": "Company",
+        "team": "Team",
+        "done": "Done"
+      },
+      "next": "Next"
+    }
   }
 }

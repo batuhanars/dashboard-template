@@ -88,7 +88,7 @@ const barLabel = ({ label, start, end }: GanttBar) =>
                 type="button"
                 class="focus-visible:ring-ring/60 hover:ring-foreground/20 relative flex size-full items-center overflow-hidden rounded-md outline-none hover:ring-2 focus-visible:ring-3"
                 :class="chartColorClass[bar.color].soft"
-                :title="barLabel(bar)"
+                :data-tip="barLabel(bar)"
                 :aria-label="`${row.name}, ${barLabel(bar)}`"
                 @click="$emit('select', row, bar)"
               >

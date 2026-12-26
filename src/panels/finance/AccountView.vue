@@ -90,7 +90,7 @@ function save(draft: ContactDraft) {
             variant="outline"
             size="icon"
             :aria-label="$t('finance.account.print')"
-            :title="$t('finance.account.print')"
+            :data-tip="$t('finance.account.print')"
             @click="print"
           >
             <Printer />

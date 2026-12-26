@@ -88,7 +88,7 @@ export function useExpenseColumns(actions: {
               {
                 size: 'icon-sm',
                 variant: 'outline',
-                title: t('finance.expense.pay'),
+                'data-tip': t('finance.expense.pay'),
                 'aria-label': t('finance.overview.payNamed', { title: original.title }),
                 onClick: () => actions.pay([original]),
               },

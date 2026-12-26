@@ -6,4 +6,5 @@ const { theme } = useTheme()
   <RouterView />
   <Sonner rich-colors :theme="theme" />
   <ConfirmDialog />
+  <TipHost />
 </template>

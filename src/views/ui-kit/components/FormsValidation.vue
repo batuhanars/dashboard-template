@@ -11,9 +11,7 @@ const MIN_TITLE_LENGTH = 3
 const schema = computed(() =>
   toTypedSchema(
     z.object({
-      title: z
-        .string()
-        .min(MIN_TITLE_LENGTH, t('validation.minLength', { n: MIN_TITLE_LENGTH })),
+      title: z.string().min(MIN_TITLE_LENGTH, t('validation.minLength', { n: MIN_TITLE_LENGTH })),
       contact: z.string().min(1, t('validation.required')).email(t('validation.email')),
     }),
   ),
@@ -25,7 +23,7 @@ const { handleSubmit, resetForm } = useForm({
 })
 
 const onSubmit = handleSubmit(() => {
-  toast.success(t('uiKit.feedback.toast.success'))
+  toast.success(t('gallery.feedback.toast.success'))
   resetForm()
 })
 </script>

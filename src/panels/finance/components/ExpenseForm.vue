@@ -123,7 +123,7 @@ function submit() {
         variant="outline"
         size="icon"
         :aria-label="$t('finance.expense.remove')"
-        :title="$t('finance.expense.remove')"
+        :data-tip="$t('finance.expense.remove')"
         @click="emit('remove')"
       >
         <Trash2 />

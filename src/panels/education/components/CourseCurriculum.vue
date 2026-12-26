@@ -75,7 +75,7 @@ function toggle(id: string) {
             <span
               v-if="lesson.passed !== null"
               class="flex shrink-0 items-center gap-2 sm:w-32"
-              :title="$t('education.course.passed', { share: formatShare(lesson.passed) })"
+              :data-tip="$t('education.course.passed', { share: formatShare(lesson.passed) })"
             >
               <ProgressBar
                 class="hidden sm:block"

@@ -7,7 +7,8 @@ import { SORTS, useListingsPage } from './components/useListingsPage'
 
 const { t } = useI18n()
 const page = useListingsPage()
-const { filter, kind, district, sort, search, counts, listings, remaining } = page
+const { filter, kind, district, price, priceBounds, sort, search } = page
+const { counts, listings, remaining } = page
 const { kinds, districts } = useChoices()
 const creating = ref(false)
 
@@ -42,7 +43,7 @@ const selects = computed(() => [
     <FolderTabs v-model="filter" :items="tabs">
       <PanelCard flush>
         <div class="flex flex-wrap items-center gap-2 border-b px-4 py-3">
-          <div class="relative w-full sm:w-60">
+          <div class="relative w-full sm:w-64">
             <Search
               class="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
               aria-hidden="true"
@@ -70,6 +71,12 @@ const selects = computed(() => [
               </SelectItem>
             </SelectContent>
           </Select>
+          <RangeFilter
+            v-model="price"
+            class="w-full sm:w-64"
+            :label="$t('common.price')"
+            :bounds="priceBounds"
+          />
           <Select v-model="sort">
             <SelectTrigger
               class="w-full sm:ml-auto sm:w-44"

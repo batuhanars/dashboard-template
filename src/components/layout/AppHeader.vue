@@ -46,7 +46,7 @@ function nextLocale(): void {
     <!-- Mobile menu trigger -->
     <button
       class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-9 items-center justify-center rounded-lg transition-colors lg:hidden"
-      :title="t('layout.openMenu')"
+      :data-tip="t('layout.openMenu')" :aria-label="t('layout.openMenu')"
       @click="emit('open-mobile-menu')"
     >
       <Menu class="size-5" />
@@ -55,7 +55,7 @@ function nextLocale(): void {
     <!-- Sidebar toggle (masaüstü) -->
     <button
       class="text-muted-foreground hover:bg-accent hover:text-accent-foreground hidden size-9 shrink-0 items-center justify-center rounded-lg transition-colors lg:flex"
-      :title="t('layout.toggleSidebar')"
+      :data-tip="t('layout.toggleSidebar')"
       :aria-label="t('layout.toggleSidebar')"
       :aria-expanded="!sidebarCollapsed"
       @click="ui.toggleSidebar()"
@@ -84,7 +84,7 @@ function nextLocale(): void {
       <!-- Notifications -->
       <button
         class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-9 items-center justify-center rounded-lg transition-colors"
-        :title="t('layout.notifications.title')"
+        :data-tip="t('layout.notifications.title')" :aria-label="t('layout.notifications.title')"
         @click="notificationsOpen = true"
       >
         <Bell class="size-5" />
@@ -93,7 +93,7 @@ function nextLocale(): void {
       <!-- Theme toggle -->
       <button
         class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-9 items-center justify-center rounded-lg transition-colors"
-        :title="t('theme.toggle')"
+        :data-tip="t('theme.toggle')" :aria-label="t('theme.toggle')"
         @click="toggleTheme"
       >
         <Sun v-if="isDark" class="size-5" />
@@ -103,7 +103,7 @@ function nextLocale(): void {
       <!-- Locale toggle -->
       <button
         class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-semibold transition-colors"
-        :title="t('locale.toggle')"
+        :data-tip="t('locale.toggle')" :aria-label="t('locale.toggle')"
         @click="nextLocale"
       >
         {{ locale.toUpperCase() }}

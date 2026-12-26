@@ -37,7 +37,7 @@ const label = computed(() =>
         : 'items-center gap-1.5 px-1.5 py-1',
       dragging?.id === item.id && 'opacity-40',
     ]"
-    :title="label"
+    :data-tip="label"
     :aria-label="label"
     @click.stop="emit('select')"
     @dragstart="startDrag($event, item.id)"

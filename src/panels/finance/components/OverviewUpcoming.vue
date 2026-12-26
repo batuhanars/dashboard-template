@@ -42,7 +42,7 @@ const { pay } = useExpenseActions()
           size="icon-sm"
           variant="outline"
           :aria-label="$t('finance.overview.payNamed', { title: item.title })"
-          :title="$t('finance.overview.pay')"
+          :data-tip="$t('finance.overview.pay')"
           @click="pay([item])"
         >
           <Check />

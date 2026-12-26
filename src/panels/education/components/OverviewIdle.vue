@@ -50,7 +50,9 @@ const { remind } = useEnrollmentActions()
               name: item.student?.name,
             })
           "
-          :title="$t(item.remindedAt ? 'education.overview.reminded' : 'education.overview.remind')"
+          :data-tip="
+            $t(item.remindedAt ? 'education.overview.reminded' : 'education.overview.remind')
+          "
           @click="remind([item.id], item.student?.name ?? '')"
         >
           <component :is="item.remindedAt ? Check : BellRing" />

@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+import { inNumberRange, numberRangeText, parseNumberRange, sliderBounds } from '@/lib/number-range'
 import { foldText } from '@/lib/search'
 import { sumBy } from '@/lib/period'
 import { PRODUCT_CATEGORIES, needsRestock, type Product, type ProductCategory } from '../products'
@@ -21,16 +22,23 @@ const FILTERS = Object.keys(filters) as ProductFilter[]
 export function useProductsPage() {
   const { orders, products } = storeToRefs(useEcommerceStore())
   const { nameOf } = useProductNames()
-  const { param, patch, search, pageIndex } = useListQuery()
+  const { param, patch, filter, search, pageIndex } = useListQuery()
 
   const view = computed<ProductFilter>({
-    get: () => FILTERS.find((filter) => filter === param('view')) ?? 'all',
+    get: () => FILTERS.find((value) => value === param('view')) ?? 'all',
     set: (value) => patch({ view: value === 'all' ? undefined : value, page: undefined }),
   })
   const category = computed<ProductCategory | null>({
     get: () => PRODUCT_CATEGORIES.find((item) => item === param('category')) ?? null,
     set: (value) => patch({ category: value ?? undefined, page: undefined }),
   })
+
+  const priceQuery = filter('price')
+  const price = computed({
+    get: () => parseNumberRange(priceQuery.value),
+    set: (value) => (priceQuery.value = numberRangeText(value)),
+  })
+  const priceBounds = computed(() => sliderBounds(products.value.map((item) => item.price)))
 
   const sold = computed(() => {
     const now = dayjs()
@@ -43,6 +51,7 @@ export function useProductsPage() {
     const query = foldText(search.value.trim())
     return products.value
       .filter((product) => !category.value || product.category === category.value)
+      .filter((product) => inNumberRange(product.price, price.value))
       .map((product) => ({
         ...product,
         label: nameOf(product),
@@ -64,5 +73,5 @@ export function useProductsPage() {
     pageIndex,
   )
 
-  return { view, category, search, pageIndex, counts, ...list }
+  return { view, category, price, priceBounds, search, pageIndex, counts, ...list }
 }

@@ -76,7 +76,7 @@ const onSubmit = handleSubmit(async (values) => {
       <div class="absolute top-4 right-4">
         <button
           class="border-border text-muted-foreground hover:bg-accent flex size-9 items-center justify-center rounded-lg border transition-colors"
-          :title="t('theme.toggle')"
+          :data-tip="t('theme.toggle')" :aria-label="t('theme.toggle')"
           @click="toggleTheme"
         >
           <Sun v-if="isDark" class="size-4" />
@@ -101,12 +101,14 @@ const onSubmit = handleSubmit(async (values) => {
           <FormField
             name="email"
             type="email"
+            autocomplete="username"
             :label="$t('auth.login.email')"
             placeholder="ornek@eposta.com"
           />
           <FormField
             name="password"
             type="password"
+            autocomplete="current-password"
             :label="$t('auth.login.password')"
             placeholder="••••••••"
           />
@@ -114,10 +116,9 @@ const onSubmit = handleSubmit(async (values) => {
           <!-- Beni hatırla + Şifremi unuttum -->
           <div class="flex items-center justify-between">
             <label class="text-foreground flex items-center gap-2 text-sm">
-              <input
-                v-model="rememberMe"
-                type="checkbox"
-                class="border-input accent-primary size-4 rounded"
+              <Checkbox
+                :model-value="rememberMe"
+                @update:model-value="rememberMe = $event === true"
               />
               {{ $t('auth.login.rememberMe') }}
             </label>

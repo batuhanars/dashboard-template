@@ -48,18 +48,16 @@ const stats = [
     </dl>
 
     <div class="mt-5 flex items-center justify-between gap-3">
-      <TooltipProvider :delay-duration="150">
-        <div class="flex -space-x-1">
-          <Tooltip v-for="member in TEAM" :key="member">
-            <TooltipTrigger as-child>
-              <Avatar class="ring-card size-8 ring-2">
-                <AvatarFallback class="text-[10px] font-semibold">{{ initials(member) }}</AvatarFallback>
-              </Avatar>
-            </TooltipTrigger>
-            <TooltipContent>{{ member }}</TooltipContent>
-          </Tooltip>
-        </div>
-      </TooltipProvider>
+      <div class="flex -space-x-1">
+        <Avatar
+          v-for="member in TEAM"
+          :key="member"
+          :data-tip="member"
+          class="ring-card size-8 ring-2"
+        >
+          <AvatarFallback class="text-[10px] font-semibold">{{ initials(member) }}</AvatarFallback>
+        </Avatar>
+      </div>
       <Button size="sm" variant="outline"><Mail />{{ $t('uiKit.widgets.message') }}</Button>
     </div>
   </PanelCard>

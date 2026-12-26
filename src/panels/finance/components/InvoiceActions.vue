@@ -33,7 +33,7 @@ const icons = computed(() => {
       variant="outline"
       size="icon"
       :aria-label="item.label"
-      :title="item.label"
+      :data-tip="item.label"
       @click="item.run"
     >
       <component :is="item.icon" />

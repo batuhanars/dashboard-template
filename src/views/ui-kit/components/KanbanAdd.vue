@@ -56,7 +56,7 @@ function onEnter(event: KeyboardEvent) {
     />
     <div class="flex gap-2">
       <Button type="submit" size="sm" :disabled="!title.trim()">
-        {{ $t('uiKit.forms.add') }}
+        {{ $t('gallery.forms.add') }}
       </Button>
       <Button type="button" variant="ghost" size="sm" @click="close">
         {{ $t('common.cancel') }}

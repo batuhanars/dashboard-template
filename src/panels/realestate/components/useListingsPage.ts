@@ -1,3 +1,4 @@
+import { inNumberRange, numberRangeText, parseNumberRange, sliderBounds } from '@/lib/number-range'
 import { foldText } from '@/lib/search'
 import { KINDS, type Kind, type Listing } from '../listings'
 import { useRealEstateStore } from '../store'
@@ -21,7 +22,7 @@ export function useListingsPage() {
 
   const filter = computed<ListingFilter>({
     get: () => FILTERS.find((value) => value === param('tab')) ?? 'sale',
-    set: (value) => patch({ tab: value === 'sale' ? undefined : value }),
+    set: (value) => patch({ tab: value === 'sale' ? undefined : value, price: undefined }),
   })
   const kind = computed<Kind | 'all'>({
     get: () => KINDS.find((value) => value === param('kind')) ?? 'all',
@@ -37,6 +38,12 @@ export function useListingsPage() {
     set: (value) => patch({ sort: value === 'newest' ? undefined : value }),
   })
 
+  const priceQuery = queryFilter('price')
+  const price = computed({
+    get: () => parseNumberRange(priceQuery.value),
+    set: (value) => (priceQuery.value = numberRangeText(value)),
+  })
+
   const found = computed(() => {
     const query = foldText(search.value.trim().replace(/^#/, ''))
     return store.listings.filter(
@@ -46,27 +53,39 @@ export function useListingsPage() {
         foldText(`${listing.title} ${listing.district} ${listing.no}`).includes(query),
     )
   })
-  function byFilter(value: ListingFilter) {
-    if (value === 'reserved' || value === 'closed') {
-      return found.value.filter(({ status }) => status === value)
-    }
-    return found.value.filter(({ status, purpose }) => status === 'active' && purpose === value)
+  function isIn(value: ListingFilter, { status, purpose }: Listing) {
+    if (value === 'reserved' || value === 'closed') return status === value
+    return status === 'active' && purpose === value
   }
+  // Satılık ve kiralık fiyatları kıyaslanamaz: aralık yalnızca açık sekmeye uygulanır
+  function byFilter(value: ListingFilter) {
+    const range = value === filter.value ? price.value : null
+    return found.value.filter(
+      (listing) => isIn(value, listing) && inNumberRange(listing.price, range),
+    )
+  }
+  const priceBounds = computed(() =>
+    sliderBounds(
+      store.listings.filter((listing) => isIn(filter.value, listing)).map((item) => item.price),
+    ),
+  )
   const sorted = computed(() => [...byFilter(filter.value)].sort(comparators[sort.value]))
 
   const limit = ref(PAGE_SIZE)
-  watch([filter, kind, district, sort, search], () => (limit.value = PAGE_SIZE))
+  watch([filter, kind, district, price, sort, search], () => (limit.value = PAGE_SIZE))
 
   return {
     filter,
     kind,
     district,
+    price,
+    priceBounds,
     sort,
     search,
     counts: computed(() => FILTERS.map((value) => ({ value, count: byFilter(value).length }))),
     listings: computed(() => sorted.value.slice(0, limit.value)),
     remaining: computed(() => Math.max(0, sorted.value.length - limit.value)),
     showMore: () => (limit.value += PAGE_SIZE),
-    clear: () => patch({ q: undefined, kind: undefined, district: undefined }),
+    clear: () => patch({ q: undefined, kind: undefined, district: undefined, price: undefined }),
   }
 }

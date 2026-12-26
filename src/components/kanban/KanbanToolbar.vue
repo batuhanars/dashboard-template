@@ -29,7 +29,7 @@ const assignee = defineModel<string | null>('assignee', { required: true })
         type="button"
         class="bg-primary/10 text-primary focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground flex size-8 items-center justify-center rounded-full text-xs font-semibold transition-colors outline-none focus-visible:ring-3"
         :aria-label="person.name"
-        :title="person.name"
+        :data-tip="person.name"
         :aria-pressed="assignee === person.id"
         @click="assignee = assignee === person.id ? null : person.id"
       >

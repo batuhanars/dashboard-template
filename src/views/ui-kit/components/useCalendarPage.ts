@@ -58,7 +58,7 @@ export function useCalendarPage() {
   function toastWithUndo(message: string, previous: CalendarEvent) {
     toast(message, {
       description: store.titleOf(previous),
-      action: { label: t('uiKit.feedback.undo'), onClick: () => store.restoreEvent(previous) },
+      action: { label: t('gallery.feedback.undo'), onClick: () => store.restoreEvent(previous) },
     })
   }
 

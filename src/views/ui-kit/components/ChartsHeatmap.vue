@@ -62,7 +62,7 @@ function cellLabel(day: number, hour: number): string {
         <tbody>
           <tr v-for="(row, d) in VISITS" :key="d">
             <th class="text-muted-foreground text-left font-normal">{{ days[d] }}</th>
-            <td v-for="(value, h) in row" :key="h" class="p-0" :title="cellLabel(d, h)">
+            <td v-for="(value, h) in row" :key="h" class="p-0" :data-tip="cellLabel(d, h)">
               <div
                 class="cell bg-chart-1 h-7 rounded-md"
                 :style="{ opacity: opacity(value), animationDelay: `${(d + h) * 35}ms` }"

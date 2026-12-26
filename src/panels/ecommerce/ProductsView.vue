@@ -9,7 +9,8 @@ import { useEcommerceStore } from './store'
 
 const { t } = useI18n()
 const store = useEcommerceStore()
-const { view, category, search, sorting, pageIndex, counts, pageCount, rows } = useProductsPage()
+const { view, category, price, priceBounds, search, sorting, pageIndex, counts, pageCount, rows } =
+  useProductsPage()
 
 const open = ref(false)
 const editing = ref<ProductRow | null>(null)
@@ -71,6 +72,12 @@ function save(draft: ProductDraft) {
             clearable
             class="w-full sm:ml-auto sm:w-56"
             :placeholder="$t('ecommerce.products.allCategories')"
+          />
+          <RangeFilter
+            v-model="price"
+            class="w-full sm:w-52"
+            :label="$t('common.price')"
+            :bounds="priceBounds"
           />
         </template>
       </DataTable>

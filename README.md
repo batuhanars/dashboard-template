@@ -11,7 +11,9 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
-- **UI Kit** — `/ui-kit` altında grafik, süreç ve akış (Gantt, dönüşüm hunisi, doluluk tablosu), tablo, bildirim, form, hazır kart, takvim, Türkiye il haritası, mesajlaşma, gelen kutusu ve Kanban panosu örnekleri
+- **Bileşenler** — `/components` altında en küçük parçalar: buton, şifre ve sayı kutusu, doğrulama kodu, resim yükleme, kaydırmalı aralık, pencere, sağ tık menüsü, akordeon… Her birinin yanında kodda aranacak adı yazar
+- **UI Kit** — `/ui-kit` altında bileşenlerden kurulan hazır bölümler: grafik, süreç ve akış (Gantt, dönüşüm hunisi, doluluk tablosu), tablo, form, hazır kart, takvim, Türkiye il haritası, mesajlaşma, gelen kutusu ve Kanban panosu
+- **İpucu** — herhangi bir öğeye `data-tip="Metin"` yazmak yeter; yönü `data-tip-side` ile seçilir
 - **Animasyonlu veriler** — sayılar ve grafikler açılışta ve filtre değişiminde baştan oynar (`prefers-reduced-motion` desteklenir)
 - **Type-safe** — TypeScript strict, Zod şemaları, VeeValidate form validasyonu
 
@@ -151,6 +153,36 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Sayfa ayrıntısı (dark)](docs/panel-analytics-page-dark.webp) | ![Sayfa ayrıntısı (light)](docs/panel-analytics-page-light.webp) |
 | ![Dönüşümler (dark)](docs/panel-analytics-conversions-dark.webp) | ![Dönüşümler (light)](docs/panel-analytics-conversions-light.webp) |
 
+**Bileşenler: Buton ve Rozet**
+
+| Dark | Light |
+|------|-------|
+| ![Bileşenler: Buton ve Rozet (dark)](docs/gallery-buttons-dark.webp) | ![Bileşenler: Buton ve Rozet (light)](docs/gallery-buttons-light.webp) |
+
+**Bileşenler: Form Girişleri**
+
+| Dark | Light |
+|------|-------|
+| ![Bileşenler: Form Girişleri (dark)](docs/gallery-inputs-dark.webp) | ![Bileşenler: Form Girişleri (light)](docs/gallery-inputs-light.webp) |
+
+**Bileşenler: Seçim**
+
+| Dark | Light |
+|------|-------|
+| ![Bileşenler: Seçim (dark)](docs/gallery-selection-dark.webp) | ![Bileşenler: Seçim (light)](docs/gallery-selection-light.webp) |
+
+**Bileşenler: Açılır Pencereler**
+
+| Dark | Light |
+|------|-------|
+| ![Bileşenler: Açılır Pencereler (dark)](docs/gallery-overlays-dark.webp) | ![Bileşenler: Açılır Pencereler (light)](docs/gallery-overlays-light.webp) |
+
+**Bileşenler: Gezinme ve İçerik**
+
+| Dark | Light |
+|------|-------|
+| ![Bileşenler: Gezinme ve İçerik (dark)](docs/gallery-content-dark.webp) | ![Bileşenler: Gezinme ve İçerik (light)](docs/gallery-content-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |
@@ -169,17 +201,11 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 |------|-------|
 | ![UI Kit: Tablolar (dark)](docs/ui-kit-tables-dark.webp) | ![UI Kit: Tablolar (light)](docs/ui-kit-tables-light.webp) |
 
-**UI Kit: Uyarı ve Bildirim**
+**UI Kit: Formlar**
 
 | Dark | Light |
 |------|-------|
-| ![UI Kit: Uyarı ve Bildirim (dark)](docs/ui-kit-feedback-dark.webp) | ![UI Kit: Uyarı ve Bildirim (light)](docs/ui-kit-feedback-light.webp) |
-
-**UI Kit: Buton ve Form**
-
-| Dark | Light |
-|------|-------|
-| ![UI Kit: Buton ve Form (dark)](docs/ui-kit-forms-dark.webp) | ![UI Kit: Buton ve Form (light)](docs/ui-kit-forms-light.webp) |
+| ![UI Kit: Formlar (dark)](docs/ui-kit-forms-dark.webp) | ![UI Kit: Formlar (light)](docs/ui-kit-forms-light.webp) |
 
 **UI Kit: Hazır Kartlar**
 
@@ -300,7 +326,8 @@ src/
 ├── assets/                    # Yalnızca gerçekten kullanılan statik dosyalar
 ├── components/
 │   ├── ui/                    # shadcn-vue primitifleri (otomatik çözümlenir)
-│   ├── layout/                # AppSidebar · AppHeader · AppBreadcrumb
+│   ├── layout/                # AppSidebar · AppHeader · AppBreadcrumb · TipHost
+│   ├── controls/              # PasswordInput · NumberStepper · CodeInput · RangeSlider · MultiSelect …
 │   └── shared/                # DataTable · StatCard · ChartCard · DonutCard · AlertBanner · EmptyState …
 ├── composables/               # useConfirm · useTheme · useLocale · useCountUp · useChartTheme …
 ├── layouts/                   # AuthLayout · DashboardLayout
@@ -320,7 +347,8 @@ src/
     ├── dashboard/             # DashboardView
     ├── users/                 # UsersListView · UserDetailView
     ├── settings/              # SettingsView
-    └── ui-kit/                # Bileşen vitrini (7 sayfa)
+    ├── gallery/               # Bileşenler (5 sayfa)
+    └── ui-kit/                # Bileşenlerden kurulan bölümler
 ```
 
 ## Özelleştirme

@@ -14,7 +14,7 @@ const print = () => window.print()
       variant="outline"
       size="icon"
       :aria-label="$t('crm.action.print')"
-      :title="$t('crm.action.print')"
+      :data-tip="$t('crm.action.print')"
       @click="print"
     >
       <Printer />
@@ -23,7 +23,7 @@ const print = () => window.print()
       variant="outline"
       size="icon"
       :aria-label="$t('crm.action.duplicate')"
-      :title="$t('crm.action.duplicate')"
+      :data-tip="$t('crm.action.duplicate')"
       @click="duplicate(quote)"
     >
       <Copy />
@@ -33,7 +33,7 @@ const print = () => window.print()
         variant="outline"
         size="icon"
         :aria-label="$t('crm.action.remove')"
-        :title="$t('crm.action.remove')"
+        :data-tip="$t('crm.action.remove')"
         @click="remove(quote)"
       >
         <Trash2 />

@@ -52,7 +52,11 @@ function cellStyle({ count }: BusyCell) {
         <tr v-for="row in rows" :key="row.weekday">
           <th scope="row" class="text-muted-foreground text-left font-normal">{{ row.name }}</th>
           <td v-for="cell in row.cells" :key="cell.hour" class="p-0">
-            <div class="h-8 rounded-md" :style="cellStyle(cell)" :title="label(row.fullName, cell)">
+            <div
+              class="h-8 rounded-md"
+              :style="cellStyle(cell)"
+              :data-tip="label(row.fullName, cell)"
+            >
               <span class="sr-only">{{ cell.count }}</span>
             </div>
           </td>

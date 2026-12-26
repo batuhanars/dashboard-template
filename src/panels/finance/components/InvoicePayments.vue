@@ -40,7 +40,7 @@ const { removePayment } = useInvoiceActions()
           size="icon-sm"
           variant="ghost"
           :aria-label="$t('finance.payment.remove')"
-          :title="$t('finance.payment.remove')"
+          :data-tip="$t('finance.payment.remove')"
           @click="removePayment(invoice, payment.id)"
         >
           <X />

@@ -37,6 +37,44 @@ const router = createRouter({
         },
         ...panels.map((panel) => panel.route),
         {
+          path: 'components',
+          name: 'gallery',
+          redirect: { name: 'gallery-buttons' },
+          meta: { requiresAuth: true, titleKey: 'nav.gallery' },
+          children: [
+            {
+              path: 'buttons',
+              name: 'gallery-buttons',
+              component: () => import('@/views/gallery/GalleryButtonsView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.galleryButtons' },
+            },
+            {
+              path: 'inputs',
+              name: 'gallery-inputs',
+              component: () => import('@/views/gallery/GalleryInputsView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.galleryInputs' },
+            },
+            {
+              path: 'selection',
+              name: 'gallery-selection',
+              component: () => import('@/views/gallery/GallerySelectionView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.gallerySelection' },
+            },
+            {
+              path: 'overlays',
+              name: 'gallery-overlays',
+              component: () => import('@/views/gallery/GalleryOverlaysView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.galleryOverlays' },
+            },
+            {
+              path: 'content',
+              name: 'gallery-content',
+              component: () => import('@/views/gallery/GalleryContentView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.galleryContent' },
+            },
+          ],
+        },
+        {
           path: 'ui-kit',
           name: 'ui-kit',
           redirect: { name: 'ui-kit-charts' },
@@ -60,12 +98,7 @@ const router = createRouter({
               component: () => import('@/views/ui-kit/UiKitTablesView.vue'),
               meta: { requiresAuth: true, titleKey: 'nav.uiKitTables' },
             },
-            {
-              path: 'feedback',
-              name: 'ui-kit-feedback',
-              component: () => import('@/views/ui-kit/UiKitFeedbackView.vue'),
-              meta: { requiresAuth: true, titleKey: 'nav.uiKitFeedback' },
-            },
+            { path: 'feedback', redirect: { name: 'gallery-overlays' } },
             {
               path: 'forms',
               name: 'ui-kit-forms',

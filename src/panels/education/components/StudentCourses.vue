@@ -66,7 +66,7 @@ const items = computed(() =>
           variant="outline"
           :disabled="!!item.remindedAt"
           :aria-label="$t(`education.overview.${item.remindedAt ? 'reminded' : 'remind'}`)"
-          :title="$t(`education.overview.${item.remindedAt ? 'reminded' : 'remind'}`)"
+          :data-tip="$t(`education.overview.${item.remindedAt ? 'reminded' : 'remind'}`)"
           @click="remind([item.id], student.name)"
         >
           <component :is="item.remindedAt ? Check : BellRing" />

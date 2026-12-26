@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import UiKitPage from './components/UiKitPage.vue'
-import FormsButtons from './components/FormsButtons.vue'
-import FormsBadges from './components/FormsBadges.vue'
-import FormsControls from './components/FormsControls.vue'
-import FormsPickers from './components/FormsPickers.vue'
+import FormsProduct from './components/FormsProduct.vue'
+import FormsSecurity from './components/FormsSecurity.vue'
 import FormsValidation from './components/FormsValidation.vue'
 </script>
 
 <template>
   <UiKitPage :title="$t('nav.uiKitForms')" :description="$t('uiKit.forms.description')">
-    <div class="grid gap-5 xl:grid-cols-2">
-      <FormsButtons />
-      <FormsBadges />
-      <FormsControls />
-      <FormsValidation />
-      <FormsPickers class="xl:col-span-2" />
+    <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-[3fr_2fr]">
+      <FormsProduct />
+      <div class="space-y-5">
+        <FormsSecurity />
+        <FormsValidation />
+      </div>
     </div>
   </UiKitPage>
 </template>

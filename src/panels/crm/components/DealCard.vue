@@ -86,7 +86,7 @@ const targets = computed(() =>
       <span
         v-if="isOpen && waitingDays > STALE_DAYS"
         class="text-warning inline-flex items-center gap-1 text-xs font-medium tabular-nums"
-        :title="$t('crm.board.waiting', { count: waitingDays })"
+        :data-tip="$t('crm.board.waiting', { count: waitingDays })"
       >
         <Hourglass class="size-3" aria-hidden="true" />
         {{ $t('crm.board.days', { count: waitingDays }) }}
@@ -94,7 +94,7 @@ const targets = computed(() =>
       </span>
       <span
         class="bg-primary/10 text-primary ml-auto flex size-6 items-center justify-center rounded-full text-[0.625rem] font-semibold"
-        :title="owner"
+        :data-tip="owner"
       >
         <span aria-hidden="true">{{ initials(owner) }}</span>
         <span class="sr-only">{{ owner }}</span>

@@ -93,13 +93,15 @@ function addCourse(course: CourseSummary, paid: number) {
           <Button variant="outline" @click="editing = true">
             <Pencil />{{ $t('education.action.edit') }}
           </Button>
-          <Button
-            :disabled="!openCourses.length"
-            :title="openCourses.length ? undefined : $t('education.enroll.all')"
-            @click="enrolling = true"
+          <!-- Kapalı düğme fareyi görmez; ipucu dıştaki öğede durur -->
+          <span
+            class="inline-flex"
+            :data-tip="openCourses.length ? undefined : $t('education.enroll.all')"
           >
-            <Plus />{{ $t('education.enroll.title') }}
-          </Button>
+            <Button :disabled="!openCourses.length" @click="enrolling = true">
+              <Plus />{{ $t('education.enroll.title') }}
+            </Button>
+          </span>
         </div>
       </div>
     </header>

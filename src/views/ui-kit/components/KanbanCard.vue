@@ -85,7 +85,7 @@ const isOverdue = computed(
       <span
         v-if="card.assignee"
         class="bg-primary/10 text-primary ml-auto flex size-6 items-center justify-center rounded-full text-[0.625rem] font-semibold"
-        :title="card.assignee"
+        :data-tip="card.assignee"
       >
         <span aria-hidden="true">{{ initials(card.assignee) }}</span>
         <span class="sr-only">{{ card.assignee }}</span>

@@ -15,7 +15,7 @@ const emit = defineEmits<{ select: [] }>()
     <span
       class="flex size-8 shrink-0 items-center justify-center rounded-lg"
       :class="toneClass[item.tone]"
-      :title="item.kind"
+      :data-tip="item.kind"
     >
       <component :is="item.icon" class="size-4" />
     </span>

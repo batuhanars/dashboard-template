@@ -8,7 +8,7 @@ defineProps<{ name: string }>()
 <template>
   <span
     class="bg-primary/10 text-primary flex size-6 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold"
-    :title="name"
+    :data-tip="name"
   >
     <span aria-hidden="true">{{ initials(name) }}</span>
     <span class="sr-only">{{ name }}</span>

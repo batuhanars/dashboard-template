@@ -43,7 +43,7 @@ const doneItems = computed(() => props.task.checklist.filter(({ done }) => done)
           <span
             class="size-2 shrink-0 rounded-full"
             :class="chartColorClass[phaseColor[task.phase]].dot"
-            :title="$t(`projects.phase.${task.phase}`)"
+            :data-tip="$t(`projects.phase.${task.phase}`)"
           />
           <span class="truncate">{{ store.findProject(task.projectId)?.name }}</span>
         </span>
@@ -78,7 +78,7 @@ const doneItems = computed(() => props.task.checklist.filter(({ done }) => done)
         <span
           v-if="task.priority === 'high'"
           class="text-destructive"
-          :title="$t('projects.task.highPriority')"
+          :data-tip="$t('projects.task.highPriority')"
         >
           <Flag class="size-3.5" aria-hidden="true" />
           <span class="sr-only">{{ $t('projects.task.highPriority') }}</span>

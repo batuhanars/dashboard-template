@@ -42,7 +42,7 @@ const max = computed(() => Math.max(1, ...props.minutes))
         class="flex-1 rounded-t-sm transition-[height] duration-300"
         :class="i === minutes.length - 1 ? 'bg-chart-1' : 'bg-chart-1/40'"
         :style="{ height: `${Math.max(2, (value / max) * 100)}%` }"
-        :title="
+        :data-tip="
           $t('analytics.live.minute', {
             minutes: minutes.length - 1 - i,
             count: formatNumber(value),
