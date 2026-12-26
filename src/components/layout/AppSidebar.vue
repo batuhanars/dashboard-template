@@ -33,7 +33,8 @@ function isExpanded(name: string): boolean {
 }
 
 function isActive(name: string): boolean {
-  return route.name === name
+  // Detay sayfası menüde yer almaz, bağlı olduğu liste seçili görünür
+  return route.name === name || route.meta.parent === name
 }
 
 function isGroupActive(item: NavItem): boolean {

@@ -8,7 +8,8 @@ export function formatCurrency(amount: number, currency = 'TRY'): string {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
-    minimumFractionDigits: 0,
+    // Kuruş varsa iki hane: 161,50 (161,5 değil)
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(amount)
 }

@@ -1,0 +1,120 @@
+{
+  "ecommerce": {
+    "title": "E-commerce",
+    "nav": {
+      "overview": "Overview",
+      "orders": "Orders"
+    },
+    "pieces": "{count} pcs",
+    "overview": {
+      "title": "E-commerce Overview",
+      "subtitle": "Sales, pending work and best-selling products",
+      "kpi": {
+        "sales": "Sales",
+        "orders": "Orders",
+        "basket": "Average basket",
+        "customers": "Buying customers"
+      },
+      "sales": "Sales",
+      "salesDesc": "Selected period alongside the previous one. Cancellations excluded.",
+      "pending": "Pending work",
+      "pendingDesc": "All open orders",
+      "pendingStep": {
+        "new": "To prepare",
+        "preparing": "To ship",
+        "shipped": "On the way"
+      },
+      "pendingHint": {
+        "new": "Newly received orders",
+        "preparing": "Being packed",
+        "shipped": "Waiting to be delivered"
+      },
+      "map": "Sales by province",
+      "mapDesc": "Click a province for details",
+      "provinceSales": "{name}: {sales} · ranked {rank}",
+      "noSales": "No sales from this province in the selected period",
+      "topProvinces": "Top provinces",
+      "topProvincesDesc": "Click to show on the map",
+      "topProducts": "Best-selling products",
+      "soldItems": "{count} items sold in this period",
+      "recent": "Recent orders",
+      "allOrders": "View all"
+    },
+    "status": {
+      "new": "New",
+      "preparing": "Preparing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "step": {
+      "new": "Order received",
+      "preparing": "Preparing",
+      "shipped": "Shipped",
+      "delivered": "Delivered"
+    },
+    "payment": {
+      "card": "Credit card",
+      "transfer": "Bank transfer",
+      "cashOnDelivery": "Cash on delivery"
+    },
+    "customer": {
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Delivery address"
+    },
+    "order": {
+      "subtitle": "Filter orders by status and date, click a number for details",
+      "detail": "Order details",
+      "title": "Order #{no}",
+      "no": "Order",
+      "customer": "Customer",
+      "date": "Date",
+      "items": "Quantity",
+      "payment": "Payment",
+      "status": "Status",
+      "total": "Total",
+      "anyDate": "Any date",
+      "back": "Back to orders",
+      "products": "Order contents",
+      "product": "Product",
+      "unitPrice": "Unit price",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "freeShipping": "Free",
+      "vatIncluded": "VAT included ({amount})",
+      "others": "Other orders",
+      "othersCount": "This customer has {count} more orders",
+      "notFound": "Order not found",
+      "notFoundDesc": "Check the order number in the address.",
+      "cancelled": "This order was cancelled",
+      "cancel": "Cancel order",
+      "keep": "Keep order",
+      "cancelTitle": "Cancel #{no}?",
+      "cancelDesc": "A cancelled order cannot be reopened.",
+      "advance": {
+        "preparing": "Start preparing",
+        "shipped": "Mark as shipped",
+        "delivered": "Mark as delivered"
+      },
+      "moved": {
+        "preparing": "#{no} is being prepared",
+        "shipped": "#{no} was shipped",
+        "delivered": "#{no} was delivered",
+        "cancelled": "#{no} was cancelled"
+      }
+    },
+    "product": {
+      "headphones": "Wireless Headphones",
+      "keyboard": "Mechanical Keyboard",
+      "mouse": "Wireless Mouse",
+      "monitor": "27-inch Monitor",
+      "webcam": "HD Webcam",
+      "speaker": "Bluetooth Speaker",
+      "charger": "Fast Charger",
+      "hub": "USB-C Hub",
+      "backpack": "Laptop Backpack",
+      "lamp": "LED Desk Lamp"
+    }
+  }
+}

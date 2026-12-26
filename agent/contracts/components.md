@@ -14,6 +14,7 @@ defineProps<{
   loading?: boolean
   pageCount?: number                     // server/mock-side pagination için
   pageIndex?: number                     // verilirse sayfa parent'tan izlenir
+  initialFilter?: string                 // arama kutusunun açılıştaki metni
   enableRowSelection?: boolean
 }>()
 
@@ -55,6 +56,21 @@ v-model: string | null                    // YYYY-MM-DD
 // DateRangePicker: hazır aralıklar + takvim (lib/date-range.ts)
 props: { clearable?: boolean; align?: 'start' | 'end' }
 v-model: { from: string; to: string } | null   // iki uç da dahil
+```
+
+## StepProgress · RankedList · DetailList — `components/shared/`
+
+```ts
+// StepProgress: adım göstergesi; `current` sıradaki adım, hepsi bittiyse steps.length
+props: { steps: { key: string; label: string; hint?: string }[]; current: number }
+
+// RankedList: büyükten küçüğe sıralı, çubuklu liste kartı
+props: { title: string; subtitle?: string; items: { id: T; name: string; value: number; rank?: number }[];
+         format: (value: number) => string; selectable?: boolean }
+v-model:selected: T | null
+
+// DetailList: ikonlu bilgi satırları (iletişim, kayıt ayrıntıları)
+props: { items: { key: string; icon: Component; label: string; text: string; href?: string }[] }
 ```
 
 ## TextArea — `components/shared/TextArea.vue`

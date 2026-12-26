@@ -1,5 +1,6 @@
 import { LayoutDashboard, Users, Settings, Blocks } from 'lucide-vue-next'
 import type { Component } from 'vue'
+import { panels } from '@/panels'
 
 export interface SubNavItem {
   name: string
@@ -24,6 +25,7 @@ export const navGroups: NavGroup[] = [
   {
     items: [{ name: 'home', labelKey: 'nav.dashboard', icon: LayoutDashboard, path: '/' }],
   },
+  { labelKey: 'nav.group.panels', items: panels.map((panel) => panel.nav) },
   {
     labelKey: 'nav.group.management',
     items: [

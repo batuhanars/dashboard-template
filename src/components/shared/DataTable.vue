@@ -8,7 +8,7 @@ import type {
 } from '@tanstack/vue-table'
 import { useVueTable, getCoreRowModel, FlexRender } from '@tanstack/vue-table'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Search, ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown, Users } from 'lucide-vue-next'
+import { Search, ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown, SearchX } from 'lucide-vue-next'
 
 const props = withDefaults(
   defineProps<{
@@ -18,12 +18,15 @@ const props = withDefaults(
     pageCount?: number
     /** Verilirse sayfa parent'tan izlenir (filtre değişince başa dönmek gibi). */
     pageIndex?: number
+    /** Arama kutusunun açılıştaki metni (adresten geri yüklemek için). */
+    initialFilter?: string
     enableRowSelection?: boolean
   }>(),
   {
     loading: false,
     pageCount: -1,
     pageIndex: undefined,
+    initialFilter: '',
     enableRowSelection: false,
   },
 )
@@ -38,9 +41,9 @@ const emit = defineEmits<{
 const { t } = useI18n()
 
 const sorting = ref<SortingState>([])
-const pagination = ref<PaginationState>({ pageIndex: 0, pageSize: 10 })
+const pagination = ref<PaginationState>({ pageIndex: props.pageIndex ?? 0, pageSize: 10 })
 const rowSelection = ref<RowSelectionState>({})
-const searchInput = ref('')
+const searchInput = ref(props.initialFilter)
 
 function resetPage() {
   if (pagination.value.pageIndex === 0) return
@@ -249,7 +252,7 @@ function nextPage() {
             <TableRow class="hover:bg-transparent border-0">
               <TableCell :colspan="resolvedColumns.length" class="py-16">
                 <div class="flex flex-col items-center gap-3 text-muted-foreground">
-                  <Users class="size-10 opacity-25" />
+                  <SearchX class="size-10 opacity-25" />
                   <p class="text-sm">{{ t('common.noRecords') }}</p>
                 </div>
               </TableCell>

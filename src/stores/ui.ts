@@ -19,6 +19,15 @@ export const useUiStore = defineStore('ui', () => {
     { immediate: true, flush: 'sync' },
   )
 
+  // Tarayıcı çevirisi ve ekran okuyucular sayfanın dilini buradan öğrenir
+  watch(
+    locale,
+    (val) => {
+      document.documentElement.lang = val
+    },
+    { immediate: true },
+  )
+
   function setTheme(value: Theme): void {
     theme.value = value
   }

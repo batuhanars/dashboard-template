@@ -1,0 +1,120 @@
+{
+  "ecommerce": {
+    "title": "E-ticaret",
+    "nav": {
+      "overview": "Özet",
+      "orders": "Siparişler"
+    },
+    "pieces": "{count} adet",
+    "overview": {
+      "title": "E-ticaret Özeti",
+      "subtitle": "Satışlar, bekleyen işler ve öne çıkan ürünler",
+      "kpi": {
+        "sales": "Satış",
+        "orders": "Sipariş",
+        "basket": "Ortalama sepet",
+        "customers": "Alışveriş yapan müşteri"
+      },
+      "sales": "Satışlar",
+      "salesDesc": "Seçili dönem, önceki dönemle birlikte. İptaller hariç.",
+      "pending": "Bekleyen işler",
+      "pendingDesc": "Bütün açık siparişler",
+      "pendingStep": {
+        "new": "Hazırlanacak",
+        "preparing": "Kargoya verilecek",
+        "shipped": "Yolda"
+      },
+      "pendingHint": {
+        "new": "Yeni gelen siparişler",
+        "preparing": "Paketi hazırlananlar",
+        "shipped": "Teslim edilmesi beklenenler"
+      },
+      "map": "İllere göre satış",
+      "mapDesc": "Ayrıntı için bir ile tıklayın",
+      "provinceSales": "{name}: {sales} · {rank}. sırada",
+      "noSales": "Bu ilden seçili dönemde satış yok",
+      "topProvinces": "En çok satış yapılan iller",
+      "topProvincesDesc": "Tıklayınca haritada görünür",
+      "topProducts": "En çok satan ürünler",
+      "soldItems": "Dönemde toplam {count} ürün satıldı",
+      "recent": "Son siparişler",
+      "allOrders": "Tümünü gör"
+    },
+    "status": {
+      "new": "Yeni",
+      "preparing": "Hazırlanıyor",
+      "shipped": "Kargoda",
+      "delivered": "Teslim edildi",
+      "cancelled": "İptal"
+    },
+    "step": {
+      "new": "Sipariş alındı",
+      "preparing": "Hazırlanıyor",
+      "shipped": "Kargoya verildi",
+      "delivered": "Teslim edildi"
+    },
+    "payment": {
+      "card": "Kredi kartı",
+      "transfer": "Havale / EFT",
+      "cashOnDelivery": "Kapıda ödeme"
+    },
+    "customer": {
+      "email": "E-posta",
+      "phone": "Telefon",
+      "address": "Teslimat adresi"
+    },
+    "order": {
+      "subtitle": "Siparişleri duruma ve tarihe göre süzün, ayrıntı için numarasına tıklayın",
+      "detail": "Sipariş detayı",
+      "title": "Sipariş #{no}",
+      "no": "Sipariş",
+      "customer": "Müşteri",
+      "date": "Tarih",
+      "items": "Adet",
+      "payment": "Ödeme",
+      "status": "Durum",
+      "total": "Toplam",
+      "anyDate": "Tüm tarihler",
+      "back": "Siparişlere dön",
+      "products": "Sipariş içeriği",
+      "product": "Ürün",
+      "unitPrice": "Birim fiyat",
+      "subtotal": "Ara toplam",
+      "shipping": "Kargo",
+      "freeShipping": "Ücretsiz",
+      "vatIncluded": "KDV dahil ({amount})",
+      "others": "Diğer siparişleri",
+      "othersCount": "Bu müşterinin {count} siparişi daha var",
+      "notFound": "Sipariş bulunamadı",
+      "notFoundDesc": "Adresteki sipariş numarasını kontrol edin.",
+      "cancelled": "Bu sipariş iptal edildi",
+      "cancel": "Siparişi iptal et",
+      "keep": "Vazgeç",
+      "cancelTitle": "#{no} iptal edilsin mi?",
+      "cancelDesc": "İptal edilen sipariş yeniden açılamaz.",
+      "advance": {
+        "preparing": "Hazırlamaya başla",
+        "shipped": "Kargoya ver",
+        "delivered": "Teslim edildi olarak işaretle"
+      },
+      "moved": {
+        "preparing": "#{no} hazırlanıyor",
+        "shipped": "#{no} kargoya verildi",
+        "delivered": "#{no} teslim edildi",
+        "cancelled": "#{no} iptal edildi"
+      }
+    },
+    "product": {
+      "headphones": "Kablosuz Kulaklık",
+      "keyboard": "Mekanik Klavye",
+      "mouse": "Kablosuz Fare",
+      "monitor": "27 inç Monitör",
+      "webcam": "HD Web Kamerası",
+      "speaker": "Bluetooth Hoparlör",
+      "charger": "Hızlı Şarj Cihazı",
+      "hub": "USB-C Çoğaltıcı",
+      "backpack": "Laptop Sırt Çantası",
+      "lamp": "LED Masa Lambası"
+    }
+  }
+}

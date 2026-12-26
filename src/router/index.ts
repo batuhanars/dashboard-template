@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
 import AuthLayout from '@/layouts/AuthLayout.vue'
+import { panels } from '@/panels'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -34,6 +35,7 @@ const router = createRouter({
           component: () => import('@/views/settings/SettingsView.vue'),
           meta: { requiresAuth: true, titleKey: 'nav.settings' },
         },
+        ...panels.map((panel) => panel.route),
         {
           path: 'ui-kit',
           name: 'ui-kit',

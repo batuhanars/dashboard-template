@@ -50,6 +50,7 @@
     "users": "Kullanıcılar",
     "settings": "Ayarlar",
     "group": {
+      "panels": "Paneller",
       "management": "Yönetim",
       "resources": "Kaynaklar"
     },

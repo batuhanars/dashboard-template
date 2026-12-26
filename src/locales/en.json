@@ -50,6 +50,7 @@
     "users": "Users",
     "settings": "Settings",
     "group": {
+      "panels": "Panels",
       "management": "Management",
       "resources": "Resources"
     },

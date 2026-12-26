@@ -61,6 +61,12 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 |------|-------|
 | ![Ayarlar (dark)](docs/settings-dark.webp) | ![Ayarlar (light)](docs/settings-light.webp) |
 
+**Paneller: E-ticaret**
+
+| Dark | Light |
+|------|-------|
+| ![E-ticaret paneli (dark)](docs/panel-ecommerce-dark.webp) | ![E-ticaret paneli (light)](docs/panel-ecommerce-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |
@@ -246,6 +252,10 @@ Tailwind v4 CSS değişkenlerini `src/style.css` içinde bulacaksınız. `--prim
 2. `src/router/index.ts`'e route ekleyin (`meta: { requiresAuth: true, titleKey: 'nav.myPage' }`).
 3. `src/locales/tr.json` ve `en.json`'a `nav.myPage` anahtarını ekleyin.
 4. `src/lib/nav.ts` içindeki `navGroups` dizisine menü girişini ekleyin.
+
+### Vitrin panelleri
+
+Menüdeki **Paneller** grubu örnek iş panellerini gösterir. Her biri `src/panels/<ad>/` altında menüsü, adresleri, metinleri ve örnek verisiyle birlikte durur. İstemediğin paneli kaldırmak için `src/panels/index.ts` içindeki satırını ve import'unu, ardından klasörünü sil. Ayrıntı: `agent/contracts/panels.md`.
 
 ## Komutlar
 
