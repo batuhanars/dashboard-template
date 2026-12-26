@@ -94,6 +94,12 @@ const router = createRouter({
               component: () => import('@/views/ui-kit/UiKitInboxView.vue'),
               meta: { requiresAuth: true, titleKey: 'nav.uiKitInbox' },
             },
+            {
+              path: 'kanban',
+              name: 'ui-kit-kanban',
+              component: () => import('@/views/ui-kit/UiKitKanbanView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.uiKitKanban' },
+            },
           ],
         },
       ],

@@ -62,7 +62,8 @@
     "uiKitCalendar": "Calendar",
     "uiKitMaps": "Maps",
     "uiKitMessages": "Messages",
-    "uiKitInbox": "Inbox"
+    "uiKitInbox": "Inbox",
+    "uiKitKanban": "Kanban"
   },
   "auth": {
     "login": {
@@ -740,6 +741,51 @@
           "m2": "Hello Selin,\n\nThe emails may have landed in your spam folder. Could you check and let us know?",
           "m3": "Yes, it was there. I can log in now, thank you."
         }
+      }
+    },
+    "kanban": {
+      "description": "Drag cards between columns. On touch screens and with a keyboard, use the card menu.",
+      "search": "Search cards",
+      "filter": "Filter by person",
+      "clearFilter": "Clear filter",
+      "add": "Add card",
+      "titlePlaceholder": "Card title",
+      "empty": "No cards",
+      "menu": "Actions for {title}",
+      "moveTo": "Move to",
+      "up": "Move up",
+      "down": "Move down",
+      "overdue": "Overdue",
+      "checklist": "subtasks done",
+      "moved": "{title} moved to {column}",
+      "removed": "Card deleted",
+      "undo": "Undo",
+      "column": {
+        "todo": "To do",
+        "doing": "In progress",
+        "review": "In review",
+        "done": "Done"
+      },
+      "priority": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "label": {
+        "design": "Design",
+        "development": "Development",
+        "content": "Content"
+      },
+      "sample": {
+        "landing": "New landing page design",
+        "faq": "Update the FAQ",
+        "export": "Download reports as Excel",
+        "onboarding": "Welcome steps for new members",
+        "payment": "Fix the bug on the payment page",
+        "newsletter": "December newsletter copy",
+        "search": "Speed up product search",
+        "icons": "Complete the icon set",
+        "login": "Two-step login"
       }
     },
     "maps": {

@@ -62,7 +62,8 @@
     "uiKitCalendar": "Takvim",
     "uiKitMaps": "Harita",
     "uiKitMessages": "Mesajlar",
-    "uiKitInbox": "Gelen Kutusu"
+    "uiKitInbox": "Gelen Kutusu",
+    "uiKitKanban": "Kanban"
   },
   "auth": {
     "login": {
@@ -740,6 +741,51 @@
           "m2": "Merhaba Selin Hanım,\n\nE-postalar istenmeyen klasörüne düşmüş olabilir. Kontrol edip bize yazar mısınız?",
           "m3": "Evet, oradaymış. Şimdi giriş yapabildim, teşekkür ederim."
         }
+      }
+    },
+    "kanban": {
+      "description": "Kartları sütunlar arasında sürükleyin. Dokunmatik ekranda ve klavyede kartın menüsünü kullanın.",
+      "search": "Kart ara",
+      "filter": "Kişiye göre süz",
+      "clearFilter": "Süzgeci kaldır",
+      "add": "Kart ekle",
+      "titlePlaceholder": "Kart başlığı",
+      "empty": "Kart yok",
+      "menu": "{title} işlemleri",
+      "moveTo": "Şuraya taşı",
+      "up": "Yukarı taşı",
+      "down": "Aşağı taşı",
+      "overdue": "Gecikti",
+      "checklist": "alt görev tamamlandı",
+      "moved": "{title}, {column} sütununa taşındı",
+      "removed": "Kart silindi",
+      "undo": "Geri al",
+      "column": {
+        "todo": "Yapılacak",
+        "doing": "Devam ediyor",
+        "review": "İncelemede",
+        "done": "Tamamlandı"
+      },
+      "priority": {
+        "low": "Düşük",
+        "medium": "Orta",
+        "high": "Yüksek"
+      },
+      "label": {
+        "design": "Tasarım",
+        "development": "Geliştirme",
+        "content": "İçerik"
+      },
+      "sample": {
+        "landing": "Açılış sayfasının yeni tasarımı",
+        "faq": "Sık sorulan soruları güncelle",
+        "export": "Raporları Excel olarak indirme",
+        "onboarding": "Yeni üye karşılama adımları",
+        "payment": "Ödeme sayfasındaki hatayı gider",
+        "newsletter": "Aralık bülteni metni",
+        "search": "Ürün aramasını hızlandır",
+        "icons": "İkon setini tamamla",
+        "login": "İki adımlı giriş"
       }
     },
     "maps": {

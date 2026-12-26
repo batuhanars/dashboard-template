@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { Search } from 'lucide-vue-next'
+import { initials } from '@/lib/format'
+
+defineProps<{ people: string[] }>()
+const search = defineModel<string>('search', { required: true })
+const assignee = defineModel<string | null>('assignee', { required: true })
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="relative w-full sm:w-64">
+      <Search
+        class="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+        aria-hidden="true"
+      />
+      <Input
+        v-model="search"
+        type="search"
+        class="bg-card pl-9"
+        :placeholder="$t('uiKit.kanban.search')"
+        :aria-label="$t('uiKit.kanban.search')"
+      />
+    </div>
+    <div class="flex items-center gap-1.5" role="group" :aria-label="$t('uiKit.kanban.filter')">
+      <button
+        v-for="person in people"
+        :key="person"
+        type="button"
+        class="bg-primary/10 text-primary focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground flex size-8 items-center justify-center rounded-full text-xs font-semibold transition-colors outline-none focus-visible:ring-3"
+        :aria-label="person"
+        :title="person"
+        :aria-pressed="assignee === person"
+        @click="assignee = assignee === person ? null : person"
+      >
+        {{ initials(person) }}
+      </button>
+      <Button v-if="assignee" variant="ghost" size="sm" @click="assignee = null">
+        {{ $t('uiKit.kanban.clearFilter') }}
+      </Button>
+    </div>
+  </div>
+</template>

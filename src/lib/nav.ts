@@ -22,9 +22,7 @@ export interface NavGroup {
 
 export const navGroups: NavGroup[] = [
   {
-    items: [
-      { name: 'home', labelKey: 'nav.dashboard', icon: LayoutDashboard, path: '/' },
-    ],
+    items: [{ name: 'home', labelKey: 'nav.dashboard', icon: LayoutDashboard, path: '/' }],
   },
   {
     labelKey: 'nav.group.management',
@@ -50,9 +48,9 @@ export const navGroups: NavGroup[] = [
           { name: 'ui-kit-maps', labelKey: 'nav.uiKitMaps', path: '/ui-kit/maps' },
           { name: 'ui-kit-messages', labelKey: 'nav.uiKitMessages', path: '/ui-kit/messages' },
           { name: 'ui-kit-inbox', labelKey: 'nav.uiKitInbox', path: '/ui-kit/inbox' },
+          { name: 'ui-kit-kanban', labelKey: 'nav.uiKitKanban', path: '/ui-kit/kanban' },
         ],
       },
     ],
   },
 ]
-
