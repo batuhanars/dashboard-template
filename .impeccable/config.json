@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-12-26T16:17:34.515Z",
         "reason": "Claude decided: the thicker bottom border draws a keyboard key's edge, it is not a card accent"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-26T16:31:18.302Z",
+        "reason": "user confirmed: the template keeps Plus Jakarta Sans"
       }
     ]
   }
