@@ -91,6 +91,14 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Giderler (dark)](docs/panel-finance-expenses-dark.webp) | ![Giderler (light)](docs/panel-finance-expenses-light.webp) |
 | ![Cari hesap (dark)](docs/panel-finance-account-dark.webp) | ![Cari hesap (light)](docs/panel-finance-account-light.webp) |
 
+**Paneller: Eğitim**
+
+| Dark | Light |
+|------|-------|
+| ![Eğitim özeti (dark)](docs/panel-education-dark.webp) | ![Eğitim özeti (light)](docs/panel-education-light.webp) |
+| ![Kurslar (dark)](docs/panel-education-courses-dark.webp) | ![Kurslar (light)](docs/panel-education-courses-light.webp) |
+| ![Kurs detayı (dark)](docs/panel-education-course-dark.webp) | ![Kurs detayı (light)](docs/panel-education-course-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |

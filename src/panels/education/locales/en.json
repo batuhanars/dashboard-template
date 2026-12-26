@@ -1,0 +1,163 @@
+{
+  "education": {
+    "title": "Education",
+    "nav": {
+      "overview": "Overview",
+      "courses": "Courses"
+    },
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "hoursMinutes": "{hours} h {minutes} min",
+    "lessons": "{count} lessons",
+    "studentCount": "{count} students",
+    "daysAgo": "{count} days ago",
+    "ratingOf": "{rating} out of {max}",
+    "progressOf": "{name}'s progress",
+    "category": {
+      "software": "Software",
+      "design": "Design",
+      "marketing": "Marketing",
+      "business": "Business",
+      "language": "Language"
+    },
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft",
+      "archived": "Archived"
+    },
+    "lessonType": {
+      "video": "Video",
+      "reading": "Reading",
+      "quiz": "Quiz"
+    },
+    "enrollment": {
+      "active": "In progress",
+      "idle": "Paused",
+      "completed": "Completed"
+    },
+    "sort": {
+      "popular": "Most students",
+      "newest": "Newest",
+      "rating": "Highest rated",
+      "title": "By name"
+    },
+    "field": {
+      "title": "Course name",
+      "description": "Description",
+      "category": "Category",
+      "level": "Level",
+      "instructor": "Instructor",
+      "lessons": "Lessons",
+      "duration": "Total length",
+      "price": "Price",
+      "createdAt": "Opened",
+      "student": "Student",
+      "enrolledAt": "Enrolled",
+      "progress": "Progress",
+      "lastActive": "Last lesson",
+      "state": "Status"
+    },
+    "action": {
+      "edit": "Edit",
+      "publish": "Publish",
+      "unpublish": "Back to draft",
+      "archive": "Archive",
+      "remove": "Delete course"
+    },
+    "toast": {
+      "reminded": "Reminder sent to {name}",
+      "published": "{title} published",
+      "draft": "{title} moved to drafts",
+      "archived": "{title} archived",
+      "removed": "{title} deleted",
+      "saved": "Course saved",
+      "added": "Course saved as a draft"
+    },
+    "overview": {
+      "title": "Education Overview",
+      "subtitle": "New enrollments, student progress and reviews",
+      "kpi": {
+        "enrollments": "New enrollments (30 days)",
+        "revenue": "Revenue (30 days)",
+        "active": "Students active this week",
+        "completion": "Course completion"
+      },
+      "vs30": "vs previous 30 days",
+      "trend": "Enrollments and completions",
+      "trendDesc": "Last 12 months",
+      "enrolled": "Enrolled",
+      "finished": "Completed",
+      "popular": "Most popular courses",
+      "popularDesc": "New enrollments in the last 90 days",
+      "idle": "Paused students",
+      "idleDesc": "Made progress, but no lesson in two weeks",
+      "noIdle": "No paused students",
+      "remind": "Remind",
+      "remindNamed": "Remind {name}",
+      "reminded": "Reminded",
+      "reviews": "Latest reviews",
+      "reviewsDesc": "How students rated the courses",
+      "categories": "Categories",
+      "categoriesDesc": "Share of all enrollments"
+    },
+    "course": {
+      "subtitle": "Published courses and works in progress",
+      "new": "New course",
+      "edit": "Edit course",
+      "detail": "Course details",
+      "details": "Course information",
+      "search": "Search course or instructor",
+      "allCategories": "All categories",
+      "sortBy": "Sort by",
+      "noResults": "No courses found",
+      "noResultsDesc": "Change the search or filters and try again.",
+      "clearFilters": "Clear filters",
+      "free": "Free",
+      "finishers": "Completion",
+      "students": "Students",
+      "revenue": "Revenue",
+      "rating": "Rating",
+      "curriculum": "Curriculum",
+      "curriculumDesc": "Percentages show how many students passed each lesson",
+      "passed": "{share} of students passed",
+      "passedNamed": "Students who passed {lesson}",
+      "reviews": "Reviews",
+      "reviewCount": "{count} reviews",
+      "starCount": "Gave {rating} stars",
+      "noReviews": "No reviews yet",
+      "back": "Back to courses",
+      "notFound": "Course not found",
+      "notFoundDesc": "It may have been deleted, or the address may be wrong."
+    },
+    "form": {
+      "newDesc": "The course is saved as a draft; publish it when it is ready.",
+      "descriptionPlaceholder": "What will students learn?",
+      "price": "Price (₺)",
+      "priceHint": "Leave empty to make the course free.",
+      "invalidPrice": "Enter the price in digits",
+      "planDesc": "Students see the lessons in this order",
+      "invalidPlan": "Name every section and lesson, and enter lengths in minutes.",
+      "sectionNo": "Section {no}",
+      "sectionTitle": "Section name",
+      "lessonTitle": "Lesson name",
+      "lessonType": "Lesson type",
+      "lessonMinutes": "Length (minutes)",
+      "minuteUnit": "min",
+      "addSection": "Add section",
+      "addLesson": "Add lesson",
+      "removeSection": "Delete section",
+      "removeLesson": "Delete lesson",
+      "sectionUp": "Move section up",
+      "sectionDown": "Move section down",
+      "lessonUp": "Move lesson up",
+      "lessonDown": "Move lesson down",
+      "summary": "Summary",
+      "sections": "Sections"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "education": {
+    "title": "Eğitim",
+    "nav": {
+      "overview": "Özet",
+      "courses": "Kurslar"
+    },
+    "minutes": "{count} dk",
+    "hours": "{count} sa",
+    "hoursMinutes": "{hours} sa {minutes} dk",
+    "lessons": "{count} ders",
+    "studentCount": "{count} öğrenci",
+    "daysAgo": "{count} gün önce",
+    "ratingOf": "{max} üzerinden {rating}",
+    "progressOf": "{name} ilerlemesi",
+    "category": {
+      "software": "Yazılım",
+      "design": "Tasarım",
+      "marketing": "Pazarlama",
+      "business": "İş ve Yönetim",
+      "language": "Dil"
+    },
+    "level": {
+      "beginner": "Başlangıç",
+      "intermediate": "Orta",
+      "advanced": "İleri"
+    },
+    "status": {
+      "published": "Yayında",
+      "draft": "Taslak",
+      "archived": "Arşiv"
+    },
+    "lessonType": {
+      "video": "Video",
+      "reading": "Okuma",
+      "quiz": "Sınav"
+    },
+    "enrollment": {
+      "active": "Devam ediyor",
+      "idle": "Ara verdi",
+      "completed": "Tamamladı"
+    },
+    "sort": {
+      "popular": "En çok öğrenci",
+      "newest": "En yeni",
+      "rating": "En yüksek puan",
+      "title": "Ada göre"
+    },
+    "field": {
+      "title": "Kurs adı",
+      "description": "Açıklama",
+      "category": "Kategori",
+      "level": "Düzey",
+      "instructor": "Eğitmen",
+      "lessons": "Ders sayısı",
+      "duration": "Toplam süre",
+      "price": "Ücret",
+      "createdAt": "Açılış tarihi",
+      "student": "Öğrenci",
+      "enrolledAt": "Kayıt",
+      "progress": "İlerleme",
+      "lastActive": "Son ders",
+      "state": "Durum"
+    },
+    "action": {
+      "edit": "Düzenle",
+      "publish": "Yayınla",
+      "unpublish": "Taslağa çevir",
+      "archive": "Arşive kaldır",
+      "remove": "Kursu sil"
+    },
+    "toast": {
+      "reminded": "{name} için hatırlatma gönderildi",
+      "published": "{title} yayınlandı",
+      "draft": "{title} taslağa çevrildi",
+      "archived": "{title} arşive kaldırıldı",
+      "removed": "{title} silindi",
+      "saved": "Kurs kaydedildi",
+      "added": "Kurs taslak olarak kaydedildi"
+    },
+    "overview": {
+      "title": "Eğitim Özeti",
+      "subtitle": "Yeni kayıtlar, öğrencilerin ilerlemesi ve yorumlar",
+      "kpi": {
+        "enrollments": "Yeni kayıt (30 gün)",
+        "revenue": "Gelir (30 gün)",
+        "active": "Bu hafta ders açan öğrenci",
+        "completion": "Kursu bitirenler"
+      },
+      "vs30": "önceki 30 güne göre",
+      "trend": "Kayıtlar ve bitirenler",
+      "trendDesc": "Son 12 ay",
+      "enrolled": "Kayıt",
+      "finished": "Bitiren",
+      "popular": "En çok ilgi gören kurslar",
+      "popularDesc": "Son 90 günde yeni kayıt",
+      "idle": "Ara veren öğrenciler",
+      "idleDesc": "Yol almış ama iki haftadır ders açmamış",
+      "noIdle": "Ara veren öğrenci yok",
+      "remind": "Hatırlat",
+      "remindNamed": "{name} kişisine hatırlat",
+      "reminded": "Hatırlatıldı",
+      "reviews": "Son yorumlar",
+      "reviewsDesc": "Öğrencilerin kurslara verdiği puanlar",
+      "categories": "Kategoriler",
+      "categoriesDesc": "Bütün kayıtların dağılımı"
+    },
+    "course": {
+      "subtitle": "Yayındaki ve hazırlanan kurslar",
+      "new": "Yeni kurs",
+      "edit": "Kursu düzenle",
+      "detail": "Kurs detayı",
+      "details": "Kurs bilgileri",
+      "search": "Kurs ya da eğitmen ara",
+      "allCategories": "Bütün kategoriler",
+      "sortBy": "Sıralama",
+      "noResults": "Kurs bulunamadı",
+      "noResultsDesc": "Aramayı ya da süzgeçleri değiştirip yeniden deneyin.",
+      "clearFilters": "Süzgeçleri temizle",
+      "free": "Ücretsiz",
+      "finishers": "Bitirenler",
+      "students": "Öğrenciler",
+      "revenue": "Gelir",
+      "rating": "Puan",
+      "curriculum": "Ders planı",
+      "curriculumDesc": "Yüzdeler o dersi geçen öğrencilerin payıdır",
+      "passed": "Öğrencilerin {share} kadarı geçti",
+      "passedNamed": "{lesson} dersini geçenler",
+      "reviews": "Yorumlar",
+      "reviewCount": "{count} yorum",
+      "starCount": "{rating} yıldız verenler",
+      "noReviews": "Henüz yorum yok",
+      "back": "Kurslara dön",
+      "notFound": "Kurs bulunamadı",
+      "notFoundDesc": "Silinmiş ya da adresi yanlış yazılmış olabilir."
+    },
+    "form": {
+      "newDesc": "Kurs taslak olarak kaydedilir, hazır olunca yayınlarsınız.",
+      "descriptionPlaceholder": "Öğrenci bu kursta ne öğrenecek?",
+      "price": "Ücret (₺)",
+      "priceHint": "Boş bırakırsanız kurs ücretsiz olur.",
+      "invalidPrice": "Ücreti rakamla yazın",
+      "planDesc": "Öğrenciler dersleri bu sırayla görür",
+      "invalidPlan": "Bölüm ve ders adlarını yazın, süreleri dakika olarak girin.",
+      "sectionNo": "{no}. bölüm",
+      "sectionTitle": "Bölüm adı",
+      "lessonTitle": "Ders adı",
+      "lessonType": "Ders türü",
+      "lessonMinutes": "Süre (dakika)",
+      "minuteUnit": "dk",
+      "addSection": "Bölüm ekle",
+      "addLesson": "Ders ekle",
+      "removeSection": "Bölümü sil",
+      "removeLesson": "Dersi sil",
+      "sectionUp": "Bölümü yukarı taşı",
+      "sectionDown": "Bölümü aşağı taşı",
+      "lessonUp": "Dersi yukarı taşı",
+      "lessonDown": "Dersi aşağı taşı",
+      "summary": "Özet",
+      "sections": "Bölüm sayısı"
+    }
+  }
+}
