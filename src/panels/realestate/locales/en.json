@@ -1,0 +1,254 @@
+{
+  "realestate": {
+    "title": "Real Estate",
+    "nav": {
+      "overview": "Overview",
+      "listings": "Listings",
+      "requests": "Requests",
+      "viewings": "Viewings"
+    },
+    "purpose": {
+      "sale": "For sale",
+      "rent": "For rent"
+    },
+    "kind": {
+      "apartment": "Apartment",
+      "villa": "Villa",
+      "office": "Commercial",
+      "land": "Land"
+    },
+    "status": {
+      "active": "Listed",
+      "reserved": "Deposit paid"
+    },
+    "closed": {
+      "sale": "Sold",
+      "rent": "Rented"
+    },
+    "feature": {
+      "balcony": "Balcony",
+      "elevator": "Elevator",
+      "parking": "Parking",
+      "pool": "Pool",
+      "garden": "Garden",
+      "seaView": "Sea view",
+      "furnished": "Furnished",
+      "security": "Security"
+    },
+    "tab": {
+      "sale": "For sale",
+      "rent": "For rent",
+      "reserved": "Deposit paid",
+      "closed": "Closed"
+    },
+    "sort": {
+      "newest": "Newest",
+      "cheapest": "Lowest price",
+      "priciest": "Highest price",
+      "largest": "Largest"
+    },
+    "criterion": {
+      "budget": "Budget",
+      "district": "District",
+      "area": "Area",
+      "rooms": "Rooms"
+    },
+    "outcome": {
+      "offer": "Made an offer",
+      "interested": "Interested",
+      "notInterested": "Not interested",
+      "noShow": "No-show",
+      "cancelled": "Cancelled"
+    },
+    "spec": {
+      "kind": "Type",
+      "rooms": "Rooms",
+      "area": "Area",
+      "buildingAge": "Building age",
+      "unitPrice": "Price per m²",
+      "listedAt": "Listed on"
+    },
+    "perMonth": "{price} / month",
+    "squareMeters": "{count} m²",
+    "years": "{count} year | {count} years",
+    "days": "{count} days",
+    "agent": "Agent",
+    "name": "Name",
+    "phone": "Phone",
+    "overview": {
+      "title": "Real Estate Overview",
+      "subtitle": "Commissions, portfolio and today's viewings",
+      "kpi": {
+        "commission": "Commission this month",
+        "deals": "Deals closed this month",
+        "active": "Listings in portfolio",
+        "requests": "Open requests"
+      },
+      "vsLastMonth": "vs last month",
+      "commission": "Monthly commission",
+      "commissionDesc": "From sales and rentals closed in the last 12 months",
+      "portfolio": "Portfolio",
+      "portfolioDesc": "Listed properties and those with a deposit",
+      "listings": "Listings",
+      "today": "Today's viewings",
+      "todayDesc": "{count} viewing | {count} viewings",
+      "noToday": "No viewings today",
+      "seeAll": "See all",
+      "stale": "Listings needing attention",
+      "staleDesc": "Over 45 days without a viewing",
+      "noStale": "Every listing has had a viewing",
+      "agents": "Agents",
+      "agentsDesc": "Commission earned in the last 90 days"
+    },
+    "listing": {
+      "subtitle": "Current and closed listings",
+      "new": "New listing",
+      "edit": "Edit listing",
+      "editShort": "Edit",
+      "detail": "Listing details",
+      "no": "Listing {no}",
+      "search": "Title, district or listing no",
+      "allKinds": "All types",
+      "allDistricts": "All districts",
+      "sortBy": "Sort by",
+      "more": "Show more ({count})",
+      "noResults": "No listings match your search",
+      "clearFilters": "Clear filters",
+      "reserve": "Deposit received",
+      "reopen": "Relist",
+      "newBuilding": "New building",
+      "closedOn": "Closed on {date}, listed at {price}",
+      "clients": "Matching requests",
+      "clientsDesc": "Fits what {count} client is looking for | Fits what {count} clients are looking for",
+      "noClients": "No open requests match this listing",
+      "prices": "Price history",
+      "owner": "Owner",
+      "agent": "Agent",
+      "notFound": "Listing not found",
+      "notFoundDesc": "The listing number may be wrong, or the sample data was reset when the page reloaded."
+    },
+    "form": {
+      "desc": "When the price changes, the old one is kept in the history.",
+      "title": "Title",
+      "purpose": "Purpose",
+      "kind": "Type",
+      "district": "District",
+      "neighborhood": "Neighborhood",
+      "price": "Price (₺)",
+      "rent": "Monthly rent (₺)",
+      "area": "Area (m²)",
+      "rooms": "Rooms (+1)",
+      "buildingAge": "Building age",
+      "features": "Features",
+      "description": "Description",
+      "ownerName": "Owner",
+      "ownerPhone": "Owner's phone",
+      "publish": "Publish",
+      "invalidAmount": "Enter a number above zero",
+      "invalidWhole": "Enter a whole number from 0 to {max}",
+      "invalidPhone": "Enter a valid phone number"
+    },
+    "deal": {
+      "desc": "The listing is taken down and its pending viewings are cancelled.",
+      "price": {
+        "sale": "Sale price (₺)",
+        "rent": "Monthly rent (₺)"
+      },
+      "commission": "Commission",
+      "rule": {
+        "sale": "4% in total from buyer and seller",
+        "rent": "One month's rent"
+      },
+      "close": {
+        "sale": "Mark as sold",
+        "rent": "Mark as rented"
+      }
+    },
+    "request": {
+      "subtitle": "What clients are looking for and matching listings",
+      "new": "New request",
+      "edit": "Edit request",
+      "formDesc": "Matching listings appear once you save.",
+      "tab": {
+        "sale": "Buying",
+        "rent": "Renting",
+        "closed": "Closed"
+      },
+      "search": "Search name or district",
+      "upTo": "up to {price}",
+      "minArea": "at least {count} m²",
+      "minRooms": "at least {rooms}",
+      "matchCount": "{count} matching listing | {count} matching listings",
+      "matches": "Matching listings",
+      "noMatch": "No matching listings",
+      "noMatchDesc": "Suitable listings will appear here when they are added.",
+      "close": "Close request",
+      "reopen": "Reopen",
+      "closedTitle": "This request is closed",
+      "closedDesc": "Reopen it to see matching listings.",
+      "name": "Client name",
+      "maxPrice": {
+        "sale": "Maximum price (₺)",
+        "rent": "Maximum rent (₺)"
+      },
+      "areaLabel": "Minimum area (m²)",
+      "roomsLabel": "Minimum rooms",
+      "districts": "Districts",
+      "districtsHint": "All districts are considered if none is selected.",
+      "note": "Note"
+    },
+    "viewing": {
+      "subtitle": "Planned viewings and their results",
+      "plan": "Plan viewing",
+      "planShort": "Plan",
+      "planFor": "Plan a viewing for {name}",
+      "planned": "Planned",
+      "awaiting": "Awaiting result",
+      "enterResult": "Enter result",
+      "reschedule": "Reschedule viewing",
+      "move": "Save new time",
+      "cancel": "Cancel viewing",
+      "formDesc": "An agent needs at least an hour between viewings.",
+      "client": "Client",
+      "clientPlaceholder": "Search clients",
+      "listing": "Listing",
+      "listingPlaceholder": "Search listings",
+      "date": "Date",
+      "time": "Time",
+      "inPast": "This time has passed, choose a later one",
+      "clash": "{agent} has another viewing at {time}",
+      "none": "No viewings yet",
+      "allAgents": "All agents",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "tab": {
+        "upcoming": "Upcoming",
+        "awaiting": "Awaiting result",
+        "past": "Past"
+      },
+      "empty": {
+        "upcoming": "No planned viewings",
+        "awaiting": "No viewings awaiting a result",
+        "past": "No past viewings"
+      }
+    },
+    "toast": {
+      "listingAdded": "Listing {no} published",
+      "listingSaved": "Listing {no} saved",
+      "reserved": "Listing {no} marked as deposit paid",
+      "reopened": "Listing {no} is listed again",
+      "closed": {
+        "sale": "Listing {no} sold",
+        "rent": "Listing {no} rented"
+      },
+      "requestAdded": "Request opened for {name}",
+      "requestSaved": "Request for {name} saved",
+      "requestClosed": "Request for {name} closed",
+      "requestReopened": "Request for {name} reopened",
+      "viewingPlanned": "Viewing planned for {name}",
+      "viewingMoved": "Viewing for {name} rescheduled",
+      "viewingCancelled": "Viewing for {name} cancelled",
+      "outcome": "{name}: {outcome}"
+    }
+  }
+}

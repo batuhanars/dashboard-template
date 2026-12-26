@@ -1,0 +1,254 @@
+{
+  "realestate": {
+    "title": "Emlak",
+    "nav": {
+      "overview": "Özet",
+      "listings": "İlanlar",
+      "requests": "Talepler",
+      "viewings": "Gösterimler"
+    },
+    "purpose": {
+      "sale": "Satılık",
+      "rent": "Kiralık"
+    },
+    "kind": {
+      "apartment": "Daire",
+      "villa": "Villa",
+      "office": "İş yeri",
+      "land": "Arsa"
+    },
+    "status": {
+      "active": "Yayında",
+      "reserved": "Kaporalı"
+    },
+    "closed": {
+      "sale": "Satıldı",
+      "rent": "Kiralandı"
+    },
+    "feature": {
+      "balcony": "Balkon",
+      "elevator": "Asansör",
+      "parking": "Otopark",
+      "pool": "Havuz",
+      "garden": "Bahçe",
+      "seaView": "Deniz manzarası",
+      "furnished": "Eşyalı",
+      "security": "Güvenlik"
+    },
+    "tab": {
+      "sale": "Satılık",
+      "rent": "Kiralık",
+      "reserved": "Kaporalı",
+      "closed": "Kapanan"
+    },
+    "sort": {
+      "newest": "En yeni",
+      "cheapest": "En ucuz",
+      "priciest": "En pahalı",
+      "largest": "En büyük"
+    },
+    "criterion": {
+      "budget": "Bütçe",
+      "district": "İlçe",
+      "area": "Alan",
+      "rooms": "Oda"
+    },
+    "outcome": {
+      "offer": "Teklif verdi",
+      "interested": "İlgileniyor",
+      "notInterested": "İlgilenmedi",
+      "noShow": "Gelmedi",
+      "cancelled": "İptal edildi"
+    },
+    "spec": {
+      "kind": "Tür",
+      "rooms": "Oda",
+      "area": "Alan",
+      "buildingAge": "Bina yaşı",
+      "unitPrice": "m² fiyatı",
+      "listedAt": "Yayın tarihi"
+    },
+    "perMonth": "{price} / ay",
+    "squareMeters": "{count} m²",
+    "years": "{count} yıl",
+    "days": "{count} gündür",
+    "agent": "Danışman",
+    "name": "Ad",
+    "phone": "Telefon",
+    "overview": {
+      "title": "Emlak Özeti",
+      "subtitle": "Komisyonlar, portföy ve bugünün gösterimleri",
+      "kpi": {
+        "commission": "Bu ayki komisyon",
+        "deals": "Bu ay kapanan işlem",
+        "active": "Portföydeki ilan",
+        "requests": "Açık talep"
+      },
+      "vsLastMonth": "geçen aya göre",
+      "commission": "Aylık komisyon",
+      "commissionDesc": "Son 12 ayda kapanan satış ve kiralamalardan",
+      "portfolio": "Portföy",
+      "portfolioDesc": "Yayındaki ve kaporalı ilanlar",
+      "listings": "İlan",
+      "today": "Bugünün gösterimleri",
+      "todayDesc": "{count} gösterim",
+      "noToday": "Bugün gösterim yok",
+      "seeAll": "Tümünü gör",
+      "stale": "İlgi bekleyen ilanlar",
+      "staleDesc": "45 günü geçti, hiç gösterimi yok",
+      "noStale": "Bütün ilanlar gösterim aldı",
+      "agents": "Danışmanlar",
+      "agentsDesc": "Son 90 günde kazandırdıkları komisyon"
+    },
+    "listing": {
+      "subtitle": "Portföydeki ve kapanan ilanlar",
+      "new": "Yeni ilan",
+      "edit": "İlanı düzenle",
+      "editShort": "Düzenle",
+      "detail": "İlan ayrıntısı",
+      "no": "İlan no {no}",
+      "search": "Başlık, ilçe ya da ilan no",
+      "allKinds": "Bütün türler",
+      "allDistricts": "Bütün ilçeler",
+      "sortBy": "Sıralama",
+      "more": "Daha fazla göster ({count})",
+      "noResults": "Aramanıza uyan ilan yok",
+      "clearFilters": "Süzgeçleri temizle",
+      "reserve": "Kapora alındı",
+      "reopen": "Yeniden yayınla",
+      "newBuilding": "Sıfır bina",
+      "closedOn": "{date} tarihinde kapandı, ilan fiyatı {price}",
+      "clients": "Uygun talepler",
+      "clientsDesc": "{count} müşterinin aradığına uyuyor",
+      "noClients": "Bu ilana uyan açık talep yok",
+      "prices": "Fiyat geçmişi",
+      "owner": "Mülk sahibi",
+      "agent": "Danışman",
+      "notFound": "İlan bulunamadı",
+      "notFoundDesc": "İlan numarası hatalı olabilir ya da sayfa yenilenince örnek veriler başa dönmüş olabilir."
+    },
+    "form": {
+      "desc": "Fiyat değişince eski fiyat geçmişte kalır.",
+      "title": "Başlık",
+      "purpose": "Amaç",
+      "kind": "Tür",
+      "district": "İlçe",
+      "neighborhood": "Mahalle",
+      "price": "Fiyat (₺)",
+      "rent": "Aylık kira (₺)",
+      "area": "Alan (m²)",
+      "rooms": "Oda sayısı (+1)",
+      "buildingAge": "Bina yaşı",
+      "features": "Özellikler",
+      "description": "Açıklama",
+      "ownerName": "Mülk sahibi",
+      "ownerPhone": "Mülk sahibinin telefonu",
+      "publish": "Yayınla",
+      "invalidAmount": "Sıfırdan büyük bir sayı yazın",
+      "invalidWhole": "0 ile {max} arasında bir tam sayı yazın",
+      "invalidPhone": "Geçerli bir telefon numarası yazın"
+    },
+    "deal": {
+      "desc": "İlan yayından kalkar, bekleyen gösterimleri iptal edilir.",
+      "price": {
+        "sale": "Satış fiyatı (₺)",
+        "rent": "Aylık kira (₺)"
+      },
+      "commission": "Komisyon",
+      "rule": {
+        "sale": "Alıcı ve satıcıdan toplam %4",
+        "rent": "Bir aylık kira"
+      },
+      "close": {
+        "sale": "Satıldı",
+        "rent": "Kiralandı"
+      }
+    },
+    "request": {
+      "subtitle": "Müşterilerin aradıkları ve portföyden uyan ilanlar",
+      "new": "Yeni talep",
+      "edit": "Talebi düzenle",
+      "formDesc": "Uyan ilanlar kaydedince listelenir.",
+      "tab": {
+        "sale": "Satın almak isteyen",
+        "rent": "Kiralamak isteyen",
+        "closed": "Kapanan"
+      },
+      "search": "Ad ya da ilçe ara",
+      "upTo": "en çok {price}",
+      "minArea": "en az {count} m²",
+      "minRooms": "en az {rooms}",
+      "matchCount": "{count} uygun ilan",
+      "matches": "Uygun ilanlar",
+      "noMatch": "Uygun ilan yok",
+      "noMatchDesc": "Portföye uyan bir ilan girince burada görünür.",
+      "close": "Talebi kapat",
+      "reopen": "Yeniden aç",
+      "closedTitle": "Bu talep kapandı",
+      "closedDesc": "Uygun ilanları görmek için yeniden açın.",
+      "name": "Müşteri adı",
+      "maxPrice": {
+        "sale": "En yüksek fiyat (₺)",
+        "rent": "En yüksek kira (₺)"
+      },
+      "areaLabel": "En az alan (m²)",
+      "roomsLabel": "En az oda",
+      "districts": "İlçeler",
+      "districtsHint": "Seçim yapılmazsa bütün ilçelere bakılır.",
+      "note": "Not"
+    },
+    "viewing": {
+      "subtitle": "Planlanan yer gösterimleri ve sonuçları",
+      "plan": "Gösterim planla",
+      "planShort": "Planla",
+      "planFor": "{name} için gösterim planla",
+      "planned": "Planlandı",
+      "awaiting": "Sonuç bekliyor",
+      "enterResult": "Sonucu gir",
+      "reschedule": "Gösterimi ertele",
+      "move": "Yeni saati kaydet",
+      "cancel": "İptal et",
+      "formDesc": "Danışmanın gösterimleri arasında en az bir saat olmalı.",
+      "client": "Müşteri",
+      "clientPlaceholder": "Müşteri arayın",
+      "listing": "İlan",
+      "listingPlaceholder": "İlan arayın",
+      "date": "Tarih",
+      "time": "Saat",
+      "inPast": "Bu saat geçti, ileri bir saat seçin",
+      "clash": "{agent} saat {time} için başka bir gösterimde",
+      "none": "Henüz gösterim yok",
+      "allAgents": "Bütün danışmanlar",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "tab": {
+        "upcoming": "Yaklaşan",
+        "awaiting": "Sonuç bekleyen",
+        "past": "Geçmiş"
+      },
+      "empty": {
+        "upcoming": "Planlanmış gösterim yok",
+        "awaiting": "Sonuç bekleyen gösterim yok",
+        "past": "Geçmiş gösterim yok"
+      }
+    },
+    "toast": {
+      "listingAdded": "{no} numaralı ilan yayınlandı",
+      "listingSaved": "{no} numaralı ilan kaydedildi",
+      "reserved": "{no} numaralı ilan kaporalı olarak işaretlendi",
+      "reopened": "{no} numaralı ilan yeniden yayında",
+      "closed": {
+        "sale": "{no} numaralı ilan satıldı",
+        "rent": "{no} numaralı ilan kiralandı"
+      },
+      "requestAdded": "{name} için talep açıldı",
+      "requestSaved": "{name} talebi kaydedildi",
+      "requestClosed": "{name} talebi kapandı",
+      "requestReopened": "{name} talebi yeniden açıldı",
+      "viewingPlanned": "{name} için gösterim planlandı",
+      "viewingMoved": "{name} gösterimi ertelendi",
+      "viewingCancelled": "{name} gösterimi iptal edildi",
+      "outcome": "{name}: {outcome}"
+    }
+  }
+}

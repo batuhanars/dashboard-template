@@ -120,6 +120,16 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Kuryeler (dark)](docs/panel-cargo-couriers-dark.webp) | ![Kuryeler (light)](docs/panel-cargo-couriers-light.webp) |
 | ![Şubeler (dark)](docs/panel-cargo-branches-dark.webp) | ![Şubeler (light)](docs/panel-cargo-branches-light.webp) |
 
+**Paneller: Emlak**
+
+| Dark | Light |
+|------|-------|
+| ![Emlak özeti (dark)](docs/panel-realestate-dark.webp) | ![Emlak özeti (light)](docs/panel-realestate-light.webp) |
+| ![İlanlar (dark)](docs/panel-realestate-listings-dark.webp) | ![İlanlar (light)](docs/panel-realestate-listings-light.webp) |
+| ![İlan ayrıntısı (dark)](docs/panel-realestate-listing-dark.webp) | ![İlan ayrıntısı (light)](docs/panel-realestate-listing-light.webp) |
+| ![Talepler (dark)](docs/panel-realestate-requests-dark.webp) | ![Talepler (light)](docs/panel-realestate-requests-light.webp) |
+| ![Gösterimler (dark)](docs/panel-realestate-viewings-dark.webp) | ![Gösterimler (light)](docs/panel-realestate-viewings-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |
