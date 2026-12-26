@@ -31,7 +31,7 @@ const legend = computed(() => {
   return LEVELS.flatMap((opacity, i) => {
     const group = all.filter((value) => groupIndex(value, thresholds.value) === i)
     if (!group.length) return []
-    const [min, max] = [Math.min(...group), Math.max(...group)].map(props.format)
+    const [min, max] = [Math.min(...group), Math.max(...group)].map((value) => props.format(value))
     return [{ opacity, label: min === max ? `${min}` : `${min} – ${max}` }]
   })
 })
