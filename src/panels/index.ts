@@ -4,6 +4,7 @@ import { crmPanel } from './crm'
 import { ecommercePanel } from './ecommerce'
 import { educationPanel } from './education'
 import { financePanel } from './finance'
+import { restaurantPanel } from './restaurant'
 import type { Panel } from './types'
 
 /** Menüdeki sırayla. Bir paneli kaldırmak için buradaki satırını ve klasörünü silin. */
@@ -13,6 +14,7 @@ export const panels: Panel[] = [
   crmPanel,
   financePanel,
   educationPanel,
+  restaurantPanel,
 ]
 
 export function panelMessages(locale: Locale): Record<string, unknown> {

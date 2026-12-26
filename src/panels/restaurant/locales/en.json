@@ -1,0 +1,100 @@
+{
+  "restaurant": {
+    "title": "Restaurant",
+    "nav": {
+      "overview": "Overview",
+      "orders": "Orders"
+    },
+    "minutes": "{count} min",
+    "late": "late",
+    "tableNo": "Table {no}",
+    "seats": "{count} seats",
+    "soldOut": "Sold out",
+    "area": {
+      "hall": "Hall",
+      "garden": "Garden"
+    },
+    "channel": {
+      "dineIn": "Dine in",
+      "takeaway": "Takeaway",
+      "delivery": "Delivery"
+    },
+    "status": {
+      "new": "New",
+      "preparing": "Preparing",
+      "ready": "Ready",
+      "served": "Served"
+    },
+    "advance": {
+      "new": "Start preparing",
+      "preparing": "Ready",
+      "ready": "Hand over"
+    },
+    "category": {
+      "starter": "Starters",
+      "main": "Mains",
+      "pizza": "Pizza",
+      "dessert": "Desserts",
+      "drink": "Drinks"
+    },
+    "toast": {
+      "new": "{order} is back in the queue",
+      "preparing": "{order} is being prepared",
+      "ready": "{order} is ready",
+      "served": "{order} is served",
+      "cancelled": "{order}: order cancelled",
+      "added": "{order}: order sent to the kitchen",
+      "saved": "{order}: order updated"
+    },
+    "overview": {
+      "title": "Restaurant Overview",
+      "subtitle": "Today's sales and the state of the kitchen",
+      "kpi": {
+        "revenue": "Revenue today",
+        "orders": "Orders today",
+        "average": "Average bill",
+        "prep": "Average prep time"
+      },
+      "vsLastWeek": "vs last week",
+      "hours": "Orders by hour",
+      "hoursDesc": "Today and the same weekday over four weeks",
+      "today": "Today",
+      "usual": "Usual",
+      "channels": "Order channels",
+      "channelsDesc": "Last 30 days",
+      "orders": "Orders",
+      "bestSellers": "Best sellers",
+      "bestSellersDesc": "Portions sold in the last 7 days",
+      "kitchen": "In the kitchen now",
+      "openCount": "{count} open orders",
+      "lateCount": "{count} late",
+      "openBoard": "Open board",
+      "kitchenEmpty": "No orders waiting"
+    },
+    "board": {
+      "subtitle": "Orders in the kitchen, and those served in the last {count} minutes",
+      "search": "Search table, customer or item",
+      "filter": "Filter by channel"
+    },
+    "order": {
+      "new": "New order",
+      "edit": "Order #{no}",
+      "formDesc": "Tap a menu item to add it.",
+      "channel": "Order type",
+      "table": "Table",
+      "tablePlaceholder": "Select a table",
+      "customer": "Customer name",
+      "menu": "Menu",
+      "ticket": "Ticket",
+      "ticketEmpty": "No items yet",
+      "noLines": "Add at least one item",
+      "note": "Note to the kitchen",
+      "noteFor": "Kitchen note for {name}",
+      "less": "Fewer {name}",
+      "more": "More {name}",
+      "total": "Total",
+      "cancel": "Cancel order",
+      "send": "Send to kitchen"
+    }
+  }
+}

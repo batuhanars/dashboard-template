@@ -101,6 +101,13 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Öğrenciler (dark)](docs/panel-education-students-dark.webp) | ![Öğrenciler (light)](docs/panel-education-students-light.webp) |
 | ![Ödev değerlendirme (dark)](docs/panel-education-assignments-dark.webp) | ![Ödev değerlendirme (light)](docs/panel-education-assignments-light.webp) |
 
+**Paneller: Restoran**
+
+| Dark | Light |
+|------|-------|
+| ![Restoran özeti (dark)](docs/panel-restaurant-dark.webp) | ![Restoran özeti (light)](docs/panel-restaurant-light.webp) |
+| ![Siparişler (dark)](docs/panel-restaurant-orders-dark.webp) | ![Siparişler (light)](docs/panel-restaurant-orders-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |

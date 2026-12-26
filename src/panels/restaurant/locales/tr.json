@@ -1,0 +1,100 @@
+{
+  "restaurant": {
+    "title": "Restoran",
+    "nav": {
+      "overview": "Özet",
+      "orders": "Siparişler"
+    },
+    "minutes": "{count} dk",
+    "late": "gecikti",
+    "tableNo": "Masa {no}",
+    "seats": "{count} kişilik",
+    "soldOut": "Tükendi",
+    "area": {
+      "hall": "Salon",
+      "garden": "Bahçe"
+    },
+    "channel": {
+      "dineIn": "Masa",
+      "takeaway": "Gel al",
+      "delivery": "Paket"
+    },
+    "status": {
+      "new": "Yeni",
+      "preparing": "Hazırlanıyor",
+      "ready": "Hazır",
+      "served": "Teslim edildi"
+    },
+    "advance": {
+      "new": "Hazırlamaya başla",
+      "preparing": "Hazır",
+      "ready": "Teslim et"
+    },
+    "category": {
+      "starter": "Başlangıç",
+      "main": "Ana yemek",
+      "pizza": "Pizza",
+      "dessert": "Tatlı",
+      "drink": "İçecek"
+    },
+    "toast": {
+      "new": "{order} yeniden sıraya alındı",
+      "preparing": "{order} hazırlanıyor",
+      "ready": "{order} hazır",
+      "served": "{order} teslim edildi",
+      "cancelled": "{order} siparişi iptal edildi",
+      "added": "{order} siparişi mutfağa gönderildi",
+      "saved": "{order} siparişi güncellendi"
+    },
+    "overview": {
+      "title": "Restoran Özeti",
+      "subtitle": "Bugünün satışları ve mutfağın durumu",
+      "kpi": {
+        "revenue": "Bugünkü ciro",
+        "orders": "Bugünkü sipariş",
+        "average": "Ortalama hesap",
+        "prep": "Ortalama hazırlama"
+      },
+      "vsLastWeek": "geçen haftaya göre",
+      "hours": "Saatlere göre sipariş",
+      "hoursDesc": "Bugün ve son dört haftanın aynı günü",
+      "today": "Bugün",
+      "usual": "Olağan",
+      "channels": "Sipariş kanalları",
+      "channelsDesc": "Son 30 gün",
+      "orders": "Sipariş",
+      "bestSellers": "En çok satanlar",
+      "bestSellersDesc": "Son 7 günde satılan porsiyon",
+      "kitchen": "Mutfakta şimdi",
+      "openCount": "{count} açık sipariş",
+      "lateCount": "{count} geciken",
+      "openBoard": "Panoyu aç",
+      "kitchenEmpty": "Bekleyen sipariş yok"
+    },
+    "board": {
+      "subtitle": "Mutfaktaki siparişler ve son {count} dakikada teslim edilenler",
+      "search": "Masa, müşteri ya da ürün ara",
+      "filter": "Kanala göre süz"
+    },
+    "order": {
+      "new": "Yeni sipariş",
+      "edit": "Sipariş #{no}",
+      "formDesc": "Eklemek için menüdeki ürüne dokunun.",
+      "channel": "Sipariş türü",
+      "table": "Masa",
+      "tablePlaceholder": "Masa seçin",
+      "customer": "Müşteri adı",
+      "menu": "Menü",
+      "ticket": "Fiş",
+      "ticketEmpty": "Henüz ürün eklenmedi",
+      "noLines": "En az bir ürün ekleyin",
+      "note": "Mutfağa not",
+      "noteFor": "{name} için mutfağa not",
+      "less": "{name} azalt",
+      "more": "{name} artır",
+      "total": "Toplam",
+      "cancel": "Siparişi iptal et",
+      "send": "Mutfağa gönder"
+    }
+  }
+}
