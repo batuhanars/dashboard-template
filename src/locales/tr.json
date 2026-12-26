@@ -826,5 +826,29 @@
     "up": "Yukarı taşı",
     "down": "Aşağı taşı",
     "moved": "{title}, {column} sütununa taşındı"
+  },
+  "document": {
+    "seller": {
+      "name": "Örnek Yazılım A.Ş.",
+      "address": "Örnek Mah. Deneme Sok. No: 1\nİstanbul"
+    },
+    "note": "Not",
+    "to": "Sayın",
+    "item": "Ürün / hizmet",
+    "description": "Açıklama (isteğe bağlı)",
+    "quantity": "Miktar",
+    "unitPrice": "Birim fiyat",
+    "amount": "Tutar",
+    "gross": "Ara toplam",
+    "discountRate": "İndirim ({'%'}{rate})",
+    "vat": "KDV ({'%'}{rate})",
+    "total": "Genel toplam",
+    "lines": "Kalemler",
+    "addLine": "Kalem ekle",
+    "removeLine": "Kalemi kaldır",
+    "invalidLines": "Miktarı ve birim fiyatı rakamla yazın",
+    "summary": "Özet",
+    "discount": "İndirim (%)",
+    "invalidDiscount": "0 ile 100 arasında bir oran yazın"
   }
 }

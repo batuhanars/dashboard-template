@@ -13,23 +13,21 @@ const { t } = useI18n()
 
 const appName = import.meta.env.VITE_APP_NAME || 'Dashboard'
 
-// Expanded accordion items
-const expandedItems = ref<string[]>([])
+/** Aynı anda tek alt menü açık kalır; menü aşağı doğru uzamaz. */
+const expandedItem = ref<string | null>(null)
 
 function toggleExpand(name: string) {
-  expandedItems.value = isExpanded(name)
-    ? expandedItems.value.filter((item) => item !== name)
-    : [...expandedItems.value, name]
+  expandedItem.value = isExpanded(name) ? null : name
 }
 
 // Dar menüde alt linkler görünmediği için önce menü genişletilir
 function openFromCollapsed(name: string) {
   ui.setSidebarCollapsed(false)
-  if (!isExpanded(name)) toggleExpand(name)
+  expandedItem.value = name
 }
 
 function isExpanded(name: string): boolean {
-  return expandedItems.value.includes(name)
+  return expandedItem.value === name
 }
 
 function isActive(name: string): boolean {
@@ -46,7 +44,7 @@ watch(
   () => route.name,
   () => {
     const active = navGroups.flatMap((g) => g.items).find((i) => i.children && isGroupActive(i))
-    if (active && !isExpanded(active.name)) toggleExpand(active.name)
+    if (active) expandedItem.value = active.name
   },
   { immediate: true },
 )

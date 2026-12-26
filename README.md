@@ -82,6 +82,13 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Fırsat panosu (dark)](docs/panel-crm-deals-dark.webp) | ![Fırsat panosu (light)](docs/panel-crm-deals-light.webp) |
 | ![Teklif (dark)](docs/panel-crm-quote-dark.webp) | ![Teklif (light)](docs/panel-crm-quote-light.webp) |
 
+**Paneller: Finans**
+
+| Dark | Light |
+|------|-------|
+| ![Finans özeti (dark)](docs/panel-finance-dark.webp) | ![Finans özeti (light)](docs/panel-finance-light.webp) |
+| ![Fatura (dark)](docs/panel-finance-invoice-dark.webp) | ![Fatura (light)](docs/panel-finance-invoice-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |

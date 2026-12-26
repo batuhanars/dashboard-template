@@ -826,5 +826,29 @@
     "up": "Move up",
     "down": "Move down",
     "moved": "{title} moved to {column}"
+  },
+  "document": {
+    "seller": {
+      "name": "Sample Software Inc.",
+      "address": "1 Sample Street\nIstanbul"
+    },
+    "note": "Note",
+    "to": "To",
+    "item": "Product / service",
+    "description": "Description (optional)",
+    "quantity": "Quantity",
+    "unitPrice": "Unit price",
+    "amount": "Amount",
+    "gross": "Subtotal",
+    "discountRate": "Discount ({rate}%)",
+    "vat": "VAT ({rate}%)",
+    "total": "Total",
+    "lines": "Items",
+    "addLine": "Add item",
+    "removeLine": "Remove item",
+    "invalidLines": "Enter the quantity and unit price in digits",
+    "summary": "Summary",
+    "discount": "Discount (%)",
+    "invalidDiscount": "Enter a rate between 0 and 100"
   }
 }

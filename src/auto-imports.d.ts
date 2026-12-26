@@ -179,6 +179,7 @@ declare global {
   const useDevicePixelRatio: typeof import('@vueuse/core').useDevicePixelRatio
   const useDevicesList: typeof import('@vueuse/core').useDevicesList
   const useDisplayMedia: typeof import('@vueuse/core').useDisplayMedia
+  const useDocumentLines: typeof import('./composables/useDocumentLines').useDocumentLines
   const useDocumentVisibility: typeof import('@vueuse/core').useDocumentVisibility
   const useDraggable: typeof import('@vueuse/core').useDraggable
   const useDropZone: typeof import('@vueuse/core').useDropZone
@@ -342,6 +343,9 @@ declare global {
   // @ts-ignore
   export type { CustomRange } from './composables/useDashboardSummary'
   import('./composables/useDashboardSummary')
+  // @ts-ignore
+  export type { LineFields, DocumentLines } from './composables/useDocumentLines'
+  import('./composables/useDocumentLines')
   // @ts-ignore
   export type { Theme, Locale } from './stores/ui'
   import('./stores/ui')
@@ -525,6 +529,7 @@ declare module 'vue' {
     readonly useDevicePixelRatio: UnwrapRef<typeof import('@vueuse/core')['useDevicePixelRatio']>
     readonly useDevicesList: UnwrapRef<typeof import('@vueuse/core')['useDevicesList']>
     readonly useDisplayMedia: UnwrapRef<typeof import('@vueuse/core')['useDisplayMedia']>
+    readonly useDocumentLines: UnwrapRef<typeof import('./composables/useDocumentLines')['useDocumentLines']>
     readonly useDocumentVisibility: UnwrapRef<typeof import('@vueuse/core')['useDocumentVisibility']>
     readonly useDraggable: UnwrapRef<typeof import('@vueuse/core')['useDraggable']>
     readonly useDropZone: UnwrapRef<typeof import('@vueuse/core')['useDropZone']>

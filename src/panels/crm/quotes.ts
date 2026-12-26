@@ -1,3 +1,4 @@
+import type { DocumentLine } from '@/lib/documents'
 import type { Tone } from '@/lib/tones'
 import type { Product } from './deals'
 
@@ -6,13 +7,7 @@ export type QuoteStatus = 'draft' | 'sent' | 'accepted' | 'rejected'
 export const QUOTE_STATES = ['draft', 'sent', 'expired', 'accepted', 'rejected'] as const
 export type QuoteState = (typeof QUOTE_STATES)[number]
 
-export interface QuoteLine {
-  product: Product
-  description: string
-  quantity: number
-  /** KDV hariç, TL */
-  unitPrice: number
-}
+export type QuoteLine = DocumentLine<Product>
 
 /** Bütün tarihler `YYYY-MM-DD`. Şirket ve sorumlu, bağlı fırsattan gelir. */
 export interface Quote {
@@ -32,7 +27,6 @@ export interface Quote {
 
 export type QuoteDraft = Pick<Quote, 'dealId' | 'validUntil' | 'lines' | 'discount' | 'note'>
 
-export const VAT_RATE = 20
 export const VALID_DAYS = 15
 
 export const quoteTone: Record<QuoteState, Tone> = {
@@ -46,16 +40,5 @@ export const quoteTone: Record<QuoteState, Tone> = {
 export const quoteState = ({ status, validUntil }: Quote, today: string): QuoteState =>
   status === 'sent' && validUntil < today ? 'expired' : status
 
-const toCents = (value: number) => Math.round(value * 100) / 100
-
-export const lineTotal = ({ quantity, unitPrice }: Pick<QuoteLine, 'quantity' | 'unitPrice'>) =>
-  toCents(quantity * unitPrice)
-
-/** `net` indirimli ve KDV hariç tutardır; fırsatın tutarıyla aynı şeyi anlatır. */
-export function quoteTotals({ lines, discount: rate }: Pick<Quote, 'lines' | 'discount'>) {
-  const gross = toCents(lines.reduce((sum, line) => sum + lineTotal(line), 0))
-  const discount = toCents((gross * rate) / 100)
-  const net = toCents(gross - discount)
-  const vat = toCents((net * VAT_RATE) / 100)
-  return { gross, discount, net, vat, total: toCents(net + vat) }
-}
+/** `net` fırsatın tutarıyla aynı şeyi anlatır: indirimli ve KDV hariç. */
+export { documentTotals as quoteTotals } from '@/lib/documents'

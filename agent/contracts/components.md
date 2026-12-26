@@ -102,7 +102,7 @@ useInbox(tickets: Ref<T[]>, { draftsKey: string, detailOf: (ticket: T) => string
 
 ## Collapse — `components/shared/Collapse.vue`
 
-İçeriği yükseklik animasyonuyla açıp kapatır: `open: boolean`, içerik slot'ta. Kapalıyken içerik DOM'da kalır ama `inert` olur. Yan menünün alt menüleri kullanır.
+İçeriği yükseklik animasyonuyla açıp kapatır: `open: boolean`, içerik slot'ta. Kapalıyken içerik DOM'da kalır ama `inert` olur. Yan menünün alt menüleri kullanır; menüde aynı anda tek alt menü açık kalır.
 
 ## Takvim — `components/calendar/`
 
@@ -122,6 +122,17 @@ Karttan bağımsız pano parçaları. Kartların sırası dizideki sıradır; `m
 - `KanbanToolbar`: arama ve kişi süzgeci; `people { id, name }[]`.
 
 Örnek kullanım: `UiKitKanbanView.vue`, `panels/crm/DealsView.vue`.
+
+## Belge — `components/document/` + `composables/useDocumentLines.ts`
+
+Kalemli belgelerin (teklif, fatura) ortak parçaları. Kalem tipi `DocumentLine<P>` ve toplam hesabı `documentTotals({ lines, discount })` `lib/documents.ts` içindedir; oranlar yüzde, KDV `VAT_RATE`.
+
+- `DocumentPaper`: yazdırılabilir kağıt. `title`, `no`, `to { name, details[] }`, `dates { label, value }[]`, `lines` (`title` çevrilmiş kalem adı), `discount`, `note?`; toplamların altına ek satır `#totals` slot'undan.
+- `DocumentTotals`: ara toplam, indirim, KDV ve genel toplam; `amounts { lines, discount }`.
+- `useDocumentLines(initial, defaultProduct)`: formdaki kalemler ve indirim. Kaydetmeden önce `validate()`, sonra `values`.
+- `LineItemsEditor` (`form`, `options { value, label }[]`) ve `DocumentSummary` (`form`; `cancel` yayar, Kaydet düğmesi formu gönderir) bu composable'ı alır, aynı `<form>` içinde durur.
+
+Örnek kullanım: `panels/crm/components/QuoteForm.vue`, `panels/finance/components/InvoiceForm.vue`.
 
 ## Sayı ve telefon girişi
 

@@ -1,0 +1,147 @@
+{
+  "finance": {
+    "title": "Finans",
+    "nav": {
+      "overview": "Özet",
+      "invoices": "Faturalar"
+    },
+    "today": "Bugün",
+    "days": "{count} gün",
+    "daysLate": "{count} gün gecikti",
+    "state": {
+      "draft": "Taslak",
+      "open": "Bekliyor",
+      "overdue": "Gecikti",
+      "paid": "Ödendi",
+      "cancelled": "İptal"
+    },
+    "service": {
+      "development": "Yazılım geliştirme",
+      "design": "Tasarım",
+      "maintenance": "Bakım",
+      "hosting": "Barındırma",
+      "training": "Eğitim",
+      "consulting": "Danışmanlık"
+    },
+    "category": {
+      "salary": "Maaş",
+      "rent": "Kira",
+      "tax": "Vergi ve SGK",
+      "software": "Yazılım",
+      "marketing": "Pazarlama",
+      "travel": "Seyahat",
+      "utilities": "Faturalar",
+      "office": "Ofis"
+    },
+    "method": {
+      "transfer": "Havale / EFT",
+      "card": "Kredi kartı",
+      "cheque": "Çek",
+      "cash": "Nakit"
+    },
+    "aging": {
+      "notDue": "Vadesi gelmedi",
+      "days30": "1–30 gün gecikti",
+      "days60": "31–60 gün gecikti",
+      "older": "60 günden fazla"
+    },
+    "action": {
+      "edit": "Düzenle",
+      "issue": "Faturayı kes",
+      "collect": "Tahsilat ekle",
+      "print": "Yazdır",
+      "duplicate": "Kopyala",
+      "remove": "Taslağı sil",
+      "cancel": "Faturayı iptal et"
+    },
+    "contact": {
+      "title": "Müşteri",
+      "person": "Yetkili",
+      "phone": "Telefon",
+      "email": "E-posta"
+    },
+    "payment": {
+      "title": "Tahsilat",
+      "paid": "Tahsil edilen",
+      "remaining": "Kalan",
+      "amount": "Tutar (₺)",
+      "date": "Ödeme günü",
+      "method": "Ödeme yöntemi",
+      "remove": "Tahsilatı sil",
+      "hint": "Kalan tutar {amount}. Parça ödeme için azını yazın.",
+      "invalidAmount": "Tutarı rakamla yazın",
+      "tooMuch": "Kalan tutardan fazla olamaz: {amount}"
+    },
+    "toast": {
+      "expensePaid": "{payee} ödendi olarak işaretlendi",
+      "saved": "{no} kaydedildi",
+      "issued": "{no} kesildi",
+      "cancelled": "{no} iptal edildi",
+      "removed": "{no} silindi",
+      "collected": "{amount} tahsilat eklendi",
+      "paymentRemoved": "Tahsilat silindi",
+      "copied": "Kopya {no} numarasıyla açıldı"
+    },
+    "overview": {
+      "title": "Finans Özeti",
+      "subtitle": "Kasadaki para, alacaklar ve sıradaki ödemeler",
+      "kpi": {
+        "balance": "Kasa ve banka",
+        "collected": "Tahsilat (30 gün)",
+        "receivable": "Tahsil edilecek",
+        "payable": "Ödenecek"
+      },
+      "vsMonthAgo": "30 gün öncesine göre",
+      "vs30": "önceki 30 güne göre",
+      "cashFlow": "Nakit akışı",
+      "cashFlowDesc": "Son 12 ayda giren ve çıkan para",
+      "incoming": "Giren",
+      "outgoing": "Çıkan",
+      "aging": "Alacakların yaşı",
+      "agingDesc": "Ödenmemiş faturaların gecikme süresi",
+      "overdue": "Geciken faturalar",
+      "overdueDesc": "{count} faturanın vadesi geçti",
+      "noOverdue": "Geciken fatura yok",
+      "all": "Tümünü gör",
+      "upcoming": "Yaklaşan ödemeler",
+      "upcomingDesc": "Günü geçenler ve önümüzdeki 14 gün",
+      "noUpcoming": "Yaklaşan ödeme yok",
+      "pay": "Ödendi",
+      "payNamed": "{payee} ödendi",
+      "categories": "Giderler",
+      "last90": "Son 90 gün",
+      "customers": "En çok ödeyen müşteriler",
+      "customersDesc": "Son 90 günde tahsil edilen"
+    },
+    "invoice": {
+      "subtitle": "Kesilen faturalar, vadeleri ve tahsilatları",
+      "detail": "Fatura detayı",
+      "new": "Yeni fatura",
+      "edit": "Faturayı düzenle",
+      "editTitle": "{no} düzenleniyor",
+      "formDesc": "Kalemleri yazın; toplam sağda kendiliğinden hesaplanır.",
+      "kpi": {
+        "issued": "Bu ay kesilen",
+        "receivable": "Tahsil edilecek",
+        "overdue": "Geciken",
+        "collectDays": "Ortalama tahsil süresi"
+      },
+      "no": "Fatura no",
+      "customer": "Müşteri",
+      "issueDate": "Düzenleme",
+      "dueDate": "Vade",
+      "state": "Durum",
+      "total": "Toplam",
+      "remainingOf": "Kalan {amount}",
+      "anyDate": "Bütün tarihler",
+      "document": "Fatura",
+      "pickCustomer": "Müşteri seçin",
+      "notePlaceholder": "Banka bilgisi, ödeme koşulu…",
+      "back": "Faturalara dön",
+      "notFound": "Fatura bulunamadı",
+      "notFoundDesc": "Silinmiş ya da adresi yanlış yazılmış olabilir.",
+      "notEditable": "Bu fatura düzenlenemez",
+      "notEditableDesc": "Yalnızca taslaklar düzenlenir. Kesilmiş faturanın kopyasını çıkarabilirsiniz."
+    }
+  }
+}

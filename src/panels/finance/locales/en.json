@@ -1,0 +1,147 @@
+{
+  "finance": {
+    "title": "Finance",
+    "nav": {
+      "overview": "Overview",
+      "invoices": "Invoices"
+    },
+    "today": "Today",
+    "days": "{count} days",
+    "daysLate": "{count} days late",
+    "state": {
+      "draft": "Draft",
+      "open": "Open",
+      "overdue": "Overdue",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "service": {
+      "development": "Software development",
+      "design": "Design",
+      "maintenance": "Maintenance",
+      "hosting": "Hosting",
+      "training": "Training",
+      "consulting": "Consulting"
+    },
+    "category": {
+      "salary": "Salaries",
+      "rent": "Rent",
+      "tax": "Taxes",
+      "software": "Software",
+      "marketing": "Marketing",
+      "travel": "Travel",
+      "utilities": "Utilities",
+      "office": "Office"
+    },
+    "method": {
+      "transfer": "Bank transfer",
+      "card": "Credit card",
+      "cheque": "Cheque",
+      "cash": "Cash"
+    },
+    "aging": {
+      "notDue": "Not due yet",
+      "days30": "1–30 days late",
+      "days60": "31–60 days late",
+      "older": "Over 60 days"
+    },
+    "action": {
+      "edit": "Edit",
+      "issue": "Issue invoice",
+      "collect": "Add payment",
+      "print": "Print",
+      "duplicate": "Duplicate",
+      "remove": "Delete draft",
+      "cancel": "Cancel invoice"
+    },
+    "contact": {
+      "title": "Customer",
+      "person": "Person",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "payment": {
+      "title": "Payments",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "amount": "Amount (₺)",
+      "date": "Payment date",
+      "method": "Payment method",
+      "remove": "Delete payment",
+      "hint": "{amount} remaining. Enter less for a part payment.",
+      "invalidAmount": "Enter the amount in digits",
+      "tooMuch": "Cannot exceed the remaining {amount}"
+    },
+    "toast": {
+      "expensePaid": "{payee} marked as paid",
+      "saved": "{no} saved",
+      "issued": "{no} issued",
+      "cancelled": "{no} cancelled",
+      "removed": "{no} deleted",
+      "collected": "{amount} payment added",
+      "paymentRemoved": "Payment deleted",
+      "copied": "Copy opened as {no}"
+    },
+    "overview": {
+      "title": "Finance Overview",
+      "subtitle": "Cash, receivables and what is due next",
+      "kpi": {
+        "balance": "Cash and bank",
+        "collected": "Collected (30 days)",
+        "receivable": "Receivable",
+        "payable": "Payable"
+      },
+      "vsMonthAgo": "vs 30 days ago",
+      "vs30": "vs previous 30 days",
+      "cashFlow": "Cash flow",
+      "cashFlowDesc": "Money in and out over the last 12 months",
+      "incoming": "In",
+      "outgoing": "Out",
+      "aging": "Receivables by age",
+      "agingDesc": "How late unpaid invoices are",
+      "overdue": "Overdue invoices",
+      "overdueDesc": "{count} invoices are past due",
+      "noOverdue": "No overdue invoices",
+      "all": "View all",
+      "upcoming": "Upcoming payments",
+      "upcomingDesc": "Past due and the next 14 days",
+      "noUpcoming": "No upcoming payments",
+      "pay": "Paid",
+      "payNamed": "Mark {payee} as paid",
+      "categories": "Expenses",
+      "last90": "Last 90 days",
+      "customers": "Top paying customers",
+      "customersDesc": "Collected in the last 90 days"
+    },
+    "invoice": {
+      "subtitle": "Issued invoices, due dates and payments",
+      "detail": "Invoice details",
+      "new": "New invoice",
+      "edit": "Edit invoice",
+      "editTitle": "Editing {no}",
+      "formDesc": "Enter the items; the total is worked out on the right.",
+      "kpi": {
+        "issued": "Issued this month",
+        "receivable": "Receivable",
+        "overdue": "Overdue",
+        "collectDays": "Average time to pay"
+      },
+      "no": "Invoice no",
+      "customer": "Customer",
+      "issueDate": "Issued",
+      "dueDate": "Due",
+      "state": "Status",
+      "total": "Total",
+      "remainingOf": "{amount} left",
+      "anyDate": "Any date",
+      "document": "Invoice",
+      "pickCustomer": "Select a customer",
+      "notePlaceholder": "Bank details, payment terms…",
+      "back": "Back to invoices",
+      "notFound": "Invoice not found",
+      "notFoundDesc": "It may have been deleted, or the address may be wrong.",
+      "notEditable": "This invoice cannot be edited",
+      "notEditableDesc": "Only drafts can be edited. You can duplicate an issued invoice instead."
+    }
+  }
+}
