@@ -25,6 +25,25 @@
     "close": "Kapat",
     "noData": "Veri yok"
   },
+  "picker": {
+    "clear": "Temizle",
+    "openList": "Listeyi aç",
+    "pickDate": "Tarih seçin",
+    "pickRange": "Tarih aralığı seçin",
+    "pickStart": "Başlangıç gününü seçin",
+    "pickEnd": "Bitiş gününü seçin",
+    "presets": "Hazır aralıklar",
+    "previousMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "preset": {
+      "today": "Bugün",
+      "last7": "Son 7 gün",
+      "last30": "Son 30 gün",
+      "thisMonth": "Bu ay",
+      "lastMonth": "Geçen ay",
+      "thisYear": "Bu yıl"
+    }
+  },
   "nav": {
     "dashboard": "Gösterge Paneli",
     "users": "Kullanıcılar",
@@ -446,7 +465,7 @@
       "spinner": "Yükleme göstergesi"
     },
     "forms": {
-      "description": "Butonlar, rozetler, form alanları ve doğrulama.",
+      "description": "Butonlar, rozetler, form alanları, seçiciler ve doğrulama.",
       "buttons": "Butonlar",
       "buttonsDesc": "Çeşitler, boyutlar ve durumlar",
       "variant": {
@@ -476,6 +495,12 @@
       "yearly": "Yıllık",
       "notify": "E-posta bildirimleri",
       "terms": "Kullanım koşullarını kabul ediyorum",
+      "pickers": "Arama ve tarih seçiciler",
+      "pickersDesc": "Uzun listede arama, tek gün ve tarih aralığı",
+      "province": "İl",
+      "provincePlaceholder": "İl adı veya plaka yazın",
+      "deliveryDate": "Teslim tarihi",
+      "reportRange": "Rapor aralığı",
       "validation": "Doğrulamalı form",
       "validationDesc": "Boş göndererek hata durumunu görün",
       "projectName": "Proje adı",

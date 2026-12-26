@@ -3,6 +3,7 @@ import UiKitPage from './components/UiKitPage.vue'
 import FormsButtons from './components/FormsButtons.vue'
 import FormsBadges from './components/FormsBadges.vue'
 import FormsControls from './components/FormsControls.vue'
+import FormsPickers from './components/FormsPickers.vue'
 import FormsValidation from './components/FormsValidation.vue'
 </script>
 
@@ -13,6 +14,7 @@ import FormsValidation from './components/FormsValidation.vue'
       <FormsBadges />
       <FormsControls />
       <FormsValidation />
+      <FormsPickers class="xl:col-span-2" />
     </div>
   </UiKitPage>
 </template>

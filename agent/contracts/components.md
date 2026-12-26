@@ -39,6 +39,24 @@ v-model: T   // seçili sekme
 
 **Sözleşme:** Slot'un kökü tek bir kart olmalı (`DataTable`, `PanelCard`, `Card`). İçerik sekme değişince yeniden kurulmaz; veriyi parent değiştirir (bkz. `TablesTabbed`).
 
+## SearchSelect · DatePicker · DateRangePicker — `components/shared/`
+
+Aramalı seçim kutusu ve tarih seçiciler. Üçü de `id`, `placeholder`, `disabled`, `invalid` alır; doğrulamalı formda `useField` değerini `v-model`'e bağla.
+
+```ts
+// SearchSelect: uzun listeler. Türkçe harf yazmadan da bulur (lib/search.ts → foldText)
+props: { items: readonly { value: T; label: string; hint?: string }[]; clearable?: boolean }
+v-model: T | null
+
+// DatePicker: tek gün
+props: { min?: string; max?: string }     // YYYY-MM-DD
+v-model: string | null                    // YYYY-MM-DD
+
+// DateRangePicker: hazır aralıklar + takvim (lib/date-range.ts)
+props: { clearable?: boolean; align?: 'start' | 'end' }
+v-model: { from: string; to: string } | null   // iki uç da dahil
+```
+
 ## ConfirmDialog + useConfirm
 
 shadcn-vue `AlertDialog` temelli, imperatif kullanım için composable.

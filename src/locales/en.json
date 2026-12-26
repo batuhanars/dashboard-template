@@ -25,6 +25,25 @@
     "close": "Close",
     "noData": "No data"
   },
+  "picker": {
+    "clear": "Clear",
+    "openList": "Open list",
+    "pickDate": "Pick a date",
+    "pickRange": "Pick a date range",
+    "pickStart": "Pick the start day",
+    "pickEnd": "Pick the end day",
+    "presets": "Preset ranges",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "preset": {
+      "today": "Today",
+      "last7": "Last 7 days",
+      "last30": "Last 30 days",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "thisYear": "This year"
+    }
+  },
   "nav": {
     "dashboard": "Dashboard",
     "users": "Users",
@@ -446,7 +465,7 @@
       "spinner": "Spinner"
     },
     "forms": {
-      "description": "Buttons, badges, form controls and validation.",
+      "description": "Buttons, badges, form controls, pickers and validation.",
       "buttons": "Buttons",
       "buttonsDesc": "Variants, sizes and states",
       "variant": {
@@ -476,6 +495,12 @@
       "yearly": "Yearly",
       "notify": "Email notifications",
       "terms": "I accept the terms of use",
+      "pickers": "Search and date pickers",
+      "pickersDesc": "Search in long lists, single day and date range",
+      "province": "Province",
+      "provincePlaceholder": "Type a province or plate code",
+      "deliveryDate": "Delivery date",
+      "reportRange": "Report range",
       "validation": "Validated form",
       "validationDesc": "Submit it empty to see the errors",
       "projectName": "Project name",
