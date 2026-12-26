@@ -1,0 +1,118 @@
+{
+  "crm": {
+    "title": "Sales Pipeline",
+    "nav": {
+      "overview": "Overview",
+      "deals": "Deals"
+    },
+    "today": "Today",
+    "overdue": "Overdue",
+    "stage": {
+      "lead": "New",
+      "contact": "In contact",
+      "proposal": "Proposal sent",
+      "negotiation": "Negotiation",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "product": {
+      "license": "Software licence",
+      "setup": "Setup and training",
+      "integration": "Integration",
+      "support": "Annual support",
+      "consulting": "Consulting"
+    },
+    "step": {
+      "none": "None",
+      "call": "Call",
+      "meeting": "Meeting",
+      "email": "Email",
+      "document": "Document"
+    },
+    "loss": {
+      "price": "Price too high",
+      "competitor": "Chose a competitor",
+      "timing": "Bad timing",
+      "noResponse": "No response",
+      "noFit": "Not a fit"
+    },
+    "sector": {
+      "logistics": "Logistics",
+      "tourism": "Tourism",
+      "food": "Food",
+      "textile": "Textile",
+      "construction": "Construction",
+      "health": "Health",
+      "retail": "Retail",
+      "technology": "Technology"
+    },
+    "field": {
+      "company": "Company",
+      "product": "Product",
+      "value": "Value (₺)",
+      "stage": "Stage",
+      "owner": "Owner",
+      "lossReason": "Reason lost",
+      "expectedClose": "Expected close",
+      "nextStep": "Next step",
+      "stepDate": "Step date",
+      "note": "Note"
+    },
+    "form": {
+      "new": "New deal",
+      "newDesc": "Describe the possible sale and the first step to take.",
+      "pickCompany": "Select a company",
+      "pickReason": "Select a reason",
+      "invalidValue": "Enter the value in digits"
+    },
+    "toast": {
+      "added": "Deal added",
+      "updated": "Deal updated",
+      "won": "{company} won",
+      "lost": "{company} marked as lost",
+      "stepDone": "Step completed for {company}"
+    },
+    "board": {
+      "subtitle": "Drag a card to change its stage. Won shows the last {count} days.",
+      "add": "Add deal",
+      "days": "{count} days",
+      "waiting": "In this stage for {count} days",
+      "closedOn": "Won on {date}",
+      "noStep": "No next step planned"
+    },
+    "overview": {
+      "title": "Sales Overview",
+      "subtitle": "Pipeline, this month’s goal and what comes next",
+      "kpi": {
+        "open": "Open deals",
+        "won": "Won (30 days)",
+        "winRate": "Win rate (90 days)",
+        "average": "Average sale (90 days)"
+      },
+      "vsMonthAgo": "vs 30 days ago",
+      "vs30": "vs previous 30 days",
+      "vs90": "vs previous 90 days",
+      "forecast": "Monthly sales and forecast",
+      "forecastDesc": "Expected: open deals weighted by the chance of winning at their stage",
+      "wonSeries": "Won",
+      "expectedSeries": "Expected",
+      "goal": "This month’s goal",
+      "goalDesc": "Team goal {target}",
+      "reached": "reached",
+      "remaining": "Left to goal",
+      "expectedMonth": "Expected by month end",
+      "steps": "Next steps",
+      "stepsDesc": "{count} steps are due",
+      "noSteps": "No steps planned",
+      "complete": "Done",
+      "completeStep": "Complete the step for {company}",
+      "pipeline": "Pipeline",
+      "pipelineDesc": "Open deals by stage",
+      "openBoard": "Open board",
+      "reps": "Sales by rep",
+      "losses": "Why we lost",
+      "last90": "Last 90 days",
+      "deals": "{count} deals"
+    }
+  }
+}

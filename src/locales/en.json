@@ -715,21 +715,11 @@
     },
     "kanban": {
       "description": "Drag cards between columns. On touch screens and with a keyboard, use the card menu.",
-      "search": "Search cards",
-      "filter": "Filter by person",
-      "clearFilter": "Clear filter",
       "add": "Add card",
       "titlePlaceholder": "Card title",
-      "empty": "No cards",
-      "menu": "Actions for {title}",
-      "moveTo": "Move to",
-      "up": "Move up",
-      "down": "Move down",
       "overdue": "Overdue",
       "checklist": "subtasks done",
-      "moved": "{title} moved to {column}",
       "removed": "Card deleted",
-      "undo": "Undo",
       "column": {
         "todo": "To do",
         "doing": "In progress",
@@ -825,5 +815,16 @@
     "next": "Next period",
     "more": "+{n} more",
     "empty": "No events"
+  },
+  "kanban": {
+    "search": "Search cards",
+    "filter": "Filter by person",
+    "clearFilter": "Clear filter",
+    "empty": "No cards",
+    "menu": "Actions for {title}",
+    "moveTo": "Move to",
+    "up": "Move up",
+    "down": "Move down",
+    "moved": "{title} moved to {column}"
   }
 }

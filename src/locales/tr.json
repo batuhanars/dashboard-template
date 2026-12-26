@@ -715,21 +715,11 @@
     },
     "kanban": {
       "description": "Kartları sütunlar arasında sürükleyin. Dokunmatik ekranda ve klavyede kartın menüsünü kullanın.",
-      "search": "Kart ara",
-      "filter": "Kişiye göre süz",
-      "clearFilter": "Süzgeci kaldır",
       "add": "Kart ekle",
       "titlePlaceholder": "Kart başlığı",
-      "empty": "Kart yok",
-      "menu": "{title} işlemleri",
-      "moveTo": "Şuraya taşı",
-      "up": "Yukarı taşı",
-      "down": "Aşağı taşı",
       "overdue": "Gecikti",
       "checklist": "alt görev tamamlandı",
-      "moved": "{title}, {column} sütununa taşındı",
       "removed": "Kart silindi",
-      "undo": "Geri al",
       "column": {
         "todo": "Yapılacak",
         "doing": "Devam ediyor",
@@ -825,5 +815,16 @@
     "next": "Sonraki dönem",
     "more": "+{n} daha",
     "empty": "Etkinlik yok"
+  },
+  "kanban": {
+    "search": "Kart ara",
+    "filter": "Kişiye göre süz",
+    "clearFilter": "Süzgeci kaldır",
+    "empty": "Kart yok",
+    "menu": "{title} işlemleri",
+    "moveTo": "Şuraya taşı",
+    "up": "Yukarı taşı",
+    "down": "Aşağı taşı",
+    "moved": "{title}, {column} sütununa taşındı"
   }
 }

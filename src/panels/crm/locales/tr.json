@@ -1,0 +1,118 @@
+{
+  "crm": {
+    "title": "Satış Takibi",
+    "nav": {
+      "overview": "Özet",
+      "deals": "Fırsatlar"
+    },
+    "today": "Bugün",
+    "overdue": "Gecikti",
+    "stage": {
+      "lead": "Yeni",
+      "contact": "Görüşülüyor",
+      "proposal": "Teklif verildi",
+      "negotiation": "Pazarlık",
+      "won": "Kazanıldı",
+      "lost": "Kaybedildi"
+    },
+    "product": {
+      "license": "Yazılım lisansı",
+      "setup": "Kurulum ve eğitim",
+      "integration": "Entegrasyon",
+      "support": "Yıllık bakım",
+      "consulting": "Danışmanlık"
+    },
+    "step": {
+      "none": "Yok",
+      "call": "Arama",
+      "meeting": "Toplantı",
+      "email": "E-posta",
+      "document": "Belge"
+    },
+    "loss": {
+      "price": "Fiyat yüksek geldi",
+      "competitor": "Rakibi seçti",
+      "timing": "Zamanı uygun değil",
+      "noResponse": "Yanıt vermedi",
+      "noFit": "İhtiyacına uymadı"
+    },
+    "sector": {
+      "logistics": "Lojistik",
+      "tourism": "Turizm",
+      "food": "Gıda",
+      "textile": "Tekstil",
+      "construction": "İnşaat",
+      "health": "Sağlık",
+      "retail": "Perakende",
+      "technology": "Teknoloji"
+    },
+    "field": {
+      "company": "Şirket",
+      "product": "Ürün",
+      "value": "Tutar (₺)",
+      "stage": "Aşama",
+      "owner": "Sorumlu",
+      "lossReason": "Kaybedilme nedeni",
+      "expectedClose": "Beklenen kapanış",
+      "nextStep": "Sonraki adım",
+      "stepDate": "Adımın günü",
+      "note": "Not"
+    },
+    "form": {
+      "new": "Yeni fırsat",
+      "newDesc": "Olası satışı ve atılacak ilk adımı yazın.",
+      "pickCompany": "Şirket seçin",
+      "pickReason": "Neden seçin",
+      "invalidValue": "Tutarı rakamla yazın"
+    },
+    "toast": {
+      "added": "Fırsat eklendi",
+      "updated": "Fırsat güncellendi",
+      "won": "{company} kazanıldı",
+      "lost": "{company} kaybedildi olarak işaretlendi",
+      "stepDone": "{company} için adım tamamlandı"
+    },
+    "board": {
+      "subtitle": "Kartı sürükleyerek aşamasını değiştirin. Kazanılanlarda son {count} gün görünür.",
+      "add": "Fırsat ekle",
+      "days": "{count} gün",
+      "waiting": "{count} gündür bu aşamada",
+      "closedOn": "{date} günü kazanıldı",
+      "noStep": "Sonraki adım planlanmadı"
+    },
+    "overview": {
+      "title": "Satış Özeti",
+      "subtitle": "Satış hattı, ayın hedefi ve sıradaki işler",
+      "kpi": {
+        "open": "Açık fırsatlar",
+        "won": "Kazanılan (30 gün)",
+        "winRate": "Kazanma oranı (90 gün)",
+        "average": "Ortalama satış (90 gün)"
+      },
+      "vsMonthAgo": "30 gün öncesine göre",
+      "vs30": "önceki 30 güne göre",
+      "vs90": "önceki 90 güne göre",
+      "forecast": "Aylık satışlar ve beklenti",
+      "forecastDesc": "Beklenen: açık fırsatların aşamasına göre kazanılma olasılığıyla hesaplanır",
+      "wonSeries": "Kazanılan",
+      "expectedSeries": "Beklenen",
+      "goal": "Bu ayın hedefi",
+      "goalDesc": "Ekip hedefi {target}",
+      "reached": "tamamlandı",
+      "remaining": "Hedefe kalan",
+      "expectedMonth": "Ay sonuna dek beklenen",
+      "steps": "Sıradaki adımlar",
+      "stepsDesc": "{count} adımın günü geldi",
+      "noSteps": "Planlanmış adım yok",
+      "complete": "Tamamlandı",
+      "completeStep": "{company} adımını tamamla",
+      "pipeline": "Satış hattı",
+      "pipelineDesc": "Açık fırsatların aşamalara dağılımı",
+      "openBoard": "Panoyu aç",
+      "reps": "Temsilci satışları",
+      "losses": "Neden kaybettik",
+      "last90": "Son 90 gün",
+      "deals": "{count} fırsat"
+    }
+  }
+}

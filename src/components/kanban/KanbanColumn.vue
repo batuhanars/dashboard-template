@@ -1,17 +1,20 @@
-<script setup lang="ts">
-import type { KANBAN_COLUMNS, KanbanCard as Card, KanbanColumnId } from '@/lib/kanban'
-import KanbanAdd from './KanbanAdd.vue'
-import KanbanCard from './KanbanCard.vue'
-
+<script setup lang="ts" generic="T extends { id: string }, C extends string">
+/** Kartların bırakılabildiği sütun. Kartın çizimi `card`, alt kısım `footer` slot'undan gelir. */
 const props = defineProps<{
-  column: (typeof KANBAN_COLUMNS)[number]
-  cards: Card[]
-  titleOf: (card: Card) => string
+  column: { id: C; label: string; dotClass: string }
+  cards: readonly T[]
+  /** Başlığın sağındaki kısa bilgi; toplam tutar gibi. */
+  hint?: string
 }>()
-const emit = defineEmits<{
-  add: [title: string]
-  move: [id: string, column: KanbanColumnId, beforeId: string | null]
-  remove: [id: string]
+const emit = defineEmits<{ move: [id: string, column: C, beforeId: string | null] }>()
+defineSlots<{
+  card(props: {
+    card: T
+    isFirst: boolean
+    isLast: boolean
+    shift: (direction: 'up' | 'down') => void
+  }): unknown
+  footer?(): unknown
 }>()
 const draggingId = defineModel<string | null>('draggingId', { required: true })
 
@@ -68,15 +71,18 @@ function shift(index: number, direction: 'up' | 'down') {
   <section
     class="bg-muted/60 min-w-0 snap-start rounded-xl border p-2 transition-colors"
     :class="dropBefore !== undefined && 'border-primary/40 bg-primary/5'"
-    :aria-label="$t(`uiKit.kanban.column.${column.id}`)"
+    :aria-label="column.label"
     @dragover="onDragOver"
     @dragleave="onDragLeave"
     @drop.prevent="onDrop"
   >
     <header class="flex items-center gap-2 px-2 py-1.5">
       <span class="size-2 rounded-full" :class="column.dotClass" />
-      <h2 class="text-sm font-semibold">{{ $t(`uiKit.kanban.column.${column.id}`) }}</h2>
+      <h2 class="text-sm font-semibold">{{ column.label }}</h2>
       <span class="text-muted-foreground text-xs font-medium tabular-nums">{{ cards.length }}</span>
+      <span v-if="hint" class="text-muted-foreground ml-auto text-xs font-medium tabular-nums">
+        {{ hint }}
+      </span>
     </header>
 
     <ul ref="list" class="mt-1 min-h-14">
@@ -95,14 +101,12 @@ function shift(index: number, direction: 'up' | 'down') {
             v-if="dropBefore === card.id"
             class="bg-primary absolute inset-x-0 -top-[5px] h-0.5 rounded-full"
           />
-          <KanbanCard
+          <slot
+            name="card"
             :card="card"
-            :title="titleOf(card)"
             :is-first="index === 0"
             :is-last="index === cards.length - 1"
-            @shift="shift(index, $event)"
-            @send="emit('move', card.id, $event, null)"
-            @remove="emit('remove', card.id)"
+            :shift="(direction: 'up' | 'down') => shift(index, direction)"
           />
         </li>
       </TransitionGroup>
@@ -111,10 +115,10 @@ function shift(index: number, direction: 'up' | 'down') {
         v-else-if="!cards.length"
         class="text-muted-foreground flex h-14 items-center justify-center text-xs"
       >
-        {{ $t('uiKit.kanban.empty') }}
+        {{ $t('kanban.empty') }}
       </li>
     </ul>
 
-    <KanbanAdd @add="emit('add', $event)" />
+    <slot name="footer" />
   </section>
 </template>

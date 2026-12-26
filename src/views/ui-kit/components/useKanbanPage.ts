@@ -15,7 +15,10 @@ export function useKanbanPage() {
   /** Ekran okuyucuya taşıma sonucunu bildirir. */
   const announcement = ref('')
 
-  const people = [...new Set(cards.value.flatMap((card) => card.assignee ?? []))]
+  const people = [...new Set(cards.value.flatMap((card) => card.assignee ?? []))].map((name) => ({
+    id: name,
+    name,
+  }))
   const titleOf = (card: KanbanCard) => (card.titleKey ? t(card.titleKey) : card.title)
 
   const visible = computed(() => {
@@ -31,8 +34,8 @@ export function useKanbanPage() {
   function move(id: string, column: KanbanColumnId, beforeId: string | null) {
     const card = cards.value.find((item) => item.id === id)
     if (!card) return
-    cards.value = moveCard(cards.value, id, column, beforeId)
-    announcement.value = t('uiKit.kanban.moved', {
+    cards.value = moveCard(cards.value, id, { column }, beforeId)
+    announcement.value = t('kanban.moved', {
       title: titleOf(card),
       column: t(`uiKit.kanban.column.${column}`),
     })
@@ -52,7 +55,7 @@ export function useKanbanPage() {
     cards.value = cards.value.filter((item) => item.id !== id)
     toast(t('uiKit.kanban.removed'), {
       action: {
-        label: t('uiKit.kanban.undo'),
+        label: t('common.undo'),
         onClick: () => {
           cards.value = [...cards.value.slice(0, index), card, ...cards.value.slice(index)]
         },

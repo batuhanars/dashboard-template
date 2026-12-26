@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import { ArrowDown, ArrowUp, CalendarDays, Ellipsis, ListChecks, Trash2 } from 'lucide-vue-next'
+import { CalendarDays, ListChecks, Trash2 } from 'lucide-vue-next'
 import { KANBAN_COLUMNS, labelDotClass, priorityTone } from '@/lib/kanban'
 import type { KanbanCard, KanbanColumnId } from '@/lib/kanban'
 import { formatDayMonth, initials } from '@/lib/format'
@@ -17,7 +17,13 @@ const emit = defineEmits<{
   remove: []
 }>()
 
-const otherColumns = computed(() => KANBAN_COLUMNS.filter(({ id }) => id !== props.card.column))
+const { t } = useI18n()
+const targets = computed(() =>
+  KANBAN_COLUMNS.filter(({ id }) => id !== props.card.column).map((column) => ({
+    ...column,
+    label: t(`uiKit.kanban.column.${column.id}`),
+  })),
+)
 const isOverdue = computed(
   () =>
     props.card.column !== 'done' &&
@@ -30,43 +36,19 @@ const isOverdue = computed(
   <article class="bg-card rounded-lg border p-3 shadow-xs">
     <div class="flex items-start gap-2">
       <h3 class="min-w-0 flex-1 text-sm font-medium wrap-anywhere">{{ title }}</h3>
-      <DropdownMenu>
-        <DropdownMenuTrigger as-child>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            class="text-muted-foreground -mt-1.5 -mr-1.5"
-            :aria-label="$t('uiKit.kanban.menu', { title })"
-          >
-            <Ellipsis />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>{{ $t('uiKit.kanban.moveTo') }}</DropdownMenuLabel>
-          <DropdownMenuItem
-            v-for="column in otherColumns"
-            :key="column.id"
-            @select="emit('send', column.id)"
-          >
-            <span class="mx-1 size-2 rounded-full" :class="column.dotClass" />
-            {{ $t(`uiKit.kanban.column.${column.id}`) }}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem :disabled="isFirst" @select="emit('shift', 'up')">
-            <ArrowUp />
-            {{ $t('uiKit.kanban.up') }}
-          </DropdownMenuItem>
-          <DropdownMenuItem :disabled="isLast" @select="emit('shift', 'down')">
-            <ArrowDown />
-            {{ $t('uiKit.kanban.down') }}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" @select="emit('remove')">
-            <Trash2 />
-            {{ $t('common.delete') }}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <KanbanCardMenu
+        :title="title"
+        :targets="targets"
+        :is-first="isFirst"
+        :is-last="isLast"
+        @shift="emit('shift', $event)"
+        @send="emit('send', $event)"
+      >
+        <DropdownMenuItem variant="destructive" @select="emit('remove')">
+          <Trash2 />
+          {{ $t('common.delete') }}
+        </DropdownMenuItem>
+      </KanbanCardMenu>
     </div>
 
     <div v-if="card.label || card.priority" class="mt-2 flex flex-wrap items-center gap-2">

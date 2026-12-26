@@ -112,6 +112,17 @@ Veriden bağımsız çizim parçaları: `CalendarToolbar`, `CalendarMonth`, `Cal
 - `CalendarTimeGrid`: `lanes` verilirse tek gün kişi ya da oda sütunlarına bölünür (`item.lane` eşleşir). `fromHour`, `toHour`, `hourHeight` ızgarayı, `isClosed(date, lane?)` kapalı sütunları belirler.
 - `item.locked` kayıt sürüklenemez. Örnek kullanım: `UiKitCalendarView.vue`, `panels/booking/CalendarView.vue`.
 
+## Kanban — `components/kanban/`
+
+Karttan bağımsız pano parçaları. Kartların sırası dizideki sıradır; `moveCard(cards, id, changes, beforeId)` (lib/kanban.ts) taşır.
+
+- `KanbanBoard`: sütunları dizer. `announcement` taşımayı ekran okuyucuya bildirir, `dense` beş ve üzeri sütunu geniş ekrana sığdırır.
+- `KanbanColumn`: `column { id, label, dotClass }`, `cards` (`id` taşıyan herhangi bir tip), `hint` (toplam tutar gibi), `v-model:dragging-id` (bütün sütunlarda aynı ref); `move(id, column, beforeId)` yayar. Kart `#card="{ card, isFirst, isLast, shift }"`, alt kısım `#footer` slot'undan gelir.
+- `KanbanCardMenu`: sürüklemenin klavye ve dokunmatik karşılığı; her kartta bulunmalı. Ek seçenekler slot'tan.
+- `KanbanToolbar`: arama ve kişi süzgeci; `people { id, name }[]`.
+
+Örnek kullanım: `UiKitKanbanView.vue`, `panels/crm/DealsView.vue`.
+
 ## lib/period.ts
 
 Dönem hesapları: `periodOf`, `shiftPeriod`, `bucketsOf`, `sumByBucket`, `sumBy`, `changePct`. Panellerin özet sayfaları kullanır.

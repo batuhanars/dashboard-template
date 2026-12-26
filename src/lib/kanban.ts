@@ -37,17 +37,17 @@ export const labelDotClass: Record<KanbanLabel, string> = {
   content: 'bg-chart-3',
 }
 
-/** Kartı sütuna taşır; `beforeId` verilirse o kartın önüne, yoksa sütunun sonuna koyar. */
-export function moveCard(
-  cards: readonly KanbanCard[],
+/** Kartı `changes` ile günceller ve `beforeId` kartının önüne, verilmezse listenin sonuna koyar. */
+export function moveCard<T extends { id: string }>(
+  cards: readonly T[],
   id: string,
-  column: KanbanColumnId,
+  changes: Partial<T>,
   beforeId: string | null,
-): KanbanCard[] {
+): T[] {
   const card = cards.find((item) => item.id === id)
   if (!card || beforeId === id) return [...cards]
   const others = cards.filter((item) => item.id !== id)
   const index = beforeId ? others.findIndex((item) => item.id === beforeId) : -1
   const position = index === -1 ? others.length : index
-  return [...others.slice(0, position), { ...card, column }, ...others.slice(position)]
+  return [...others.slice(0, position), { ...card, ...changes }, ...others.slice(position)]
 }

@@ -2,7 +2,7 @@
 import { Search } from 'lucide-vue-next'
 import { initials } from '@/lib/format'
 
-defineProps<{ people: string[] }>()
+defineProps<{ people: readonly { id: string; name: string }[] }>()
 const search = defineModel<string>('search', { required: true })
 const assignee = defineModel<string | null>('assignee', { required: true })
 </script>
@@ -18,25 +18,25 @@ const assignee = defineModel<string | null>('assignee', { required: true })
         v-model="search"
         type="search"
         class="bg-card pl-9"
-        :placeholder="$t('uiKit.kanban.search')"
-        :aria-label="$t('uiKit.kanban.search')"
+        :placeholder="$t('kanban.search')"
+        :aria-label="$t('kanban.search')"
       />
     </div>
-    <div class="flex items-center gap-1.5" role="group" :aria-label="$t('uiKit.kanban.filter')">
+    <div class="flex items-center gap-1.5" role="group" :aria-label="$t('kanban.filter')">
       <button
         v-for="person in people"
-        :key="person"
+        :key="person.id"
         type="button"
         class="bg-primary/10 text-primary focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground flex size-8 items-center justify-center rounded-full text-xs font-semibold transition-colors outline-none focus-visible:ring-3"
-        :aria-label="person"
-        :title="person"
-        :aria-pressed="assignee === person"
-        @click="assignee = assignee === person ? null : person"
+        :aria-label="person.name"
+        :title="person.name"
+        :aria-pressed="assignee === person.id"
+        @click="assignee = assignee === person.id ? null : person.id"
       >
-        {{ initials(person) }}
+        {{ initials(person.name) }}
       </button>
       <Button v-if="assignee" variant="ghost" size="sm" @click="assignee = null">
-        {{ $t('uiKit.kanban.clearFilter') }}
+        {{ $t('kanban.clearFilter') }}
       </Button>
     </div>
   </div>
