@@ -1,7 +1,8 @@
 import dayjs from 'dayjs'
 import { foldText } from '@/lib/search'
+import { sumBy } from '@/lib/period'
 import { PRODUCT_CATEGORIES, needsRestock, type Product, type ProductCategory } from '../products'
-import { ordersIn, sumBy } from '../sales'
+import { ordersIn } from '../sales'
 import { useEcommerceStore } from '../store'
 import { useProductNames } from './useProductNames'
 

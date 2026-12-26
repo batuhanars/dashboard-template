@@ -2,9 +2,10 @@
 import type { ChartData } from 'chart.js'
 import dayjs from 'dayjs'
 import { formatBucket, formatCompact, formatCurrency } from '@/lib/format'
+import { bucketsOf } from '@/lib/period'
 import type { CustomerSummary } from '../customers'
 import { orderTotal } from '../orders'
-import { bucketsOf, seriesOf } from '../sales'
+import { seriesOf } from '../sales'
 
 const MONTHS = 12
 const props = defineProps<{ customer: CustomerSummary }>()

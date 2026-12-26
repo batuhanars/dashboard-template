@@ -1,18 +1,16 @@
 import { presetRange, type DateRange } from '@/lib/date-range'
-import { provinceName } from '@/lib/turkey-provinces'
-import { itemCount, orderTotal } from '../orders'
 import {
   bucketsOf,
   changePct,
   dayCount,
   granularityOf,
-  ordersIn,
   periodOf,
-  seriesOf,
   shiftPeriod,
   sumBy,
-  totalSales,
-} from '../sales'
+} from '@/lib/period'
+import { provinceName } from '@/lib/turkey-provinces'
+import { itemCount, orderTotal } from '../orders'
+import { ordersIn, seriesOf, totalSales } from '../sales'
 import { useEcommerceStore } from '../store'
 import { useProductNames } from './useProductNames'
 

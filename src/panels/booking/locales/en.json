@@ -1,0 +1,96 @@
+{
+  "booking": {
+    "title": "Appointments",
+    "nav": { "overview": "Overview", "calendar": "Calendar" },
+    "off": "Day off",
+    "minutes": "{count} min",
+    "status": {
+      "pending": "Awaiting approval",
+      "confirmed": "Confirmed",
+      "done": "Completed",
+      "noShow": "No-show",
+      "cancelled": "Cancelled"
+    },
+    "role": {
+      "physio": "Physiotherapist",
+      "psychology": "Psychologist",
+      "nutrition": "Dietitian"
+    },
+    "service": {
+      "intro": "First consultation",
+      "physio": "Physiotherapy session",
+      "manual": "Manual therapy",
+      "therapy": "Counselling",
+      "nutrition": "Nutrition consultation",
+      "check": "Follow-up"
+    },
+    "field": {
+      "client": "Client",
+      "specialist": "Specialist",
+      "service": "Service",
+      "date": "Date",
+      "start": "Time",
+      "status": "Status",
+      "note": "Note"
+    },
+    "form": {
+      "new": "New appointment",
+      "edit": "Edit appointment",
+      "newDesc": "Only the specialist’s free times are shown.",
+      "pickClient": "Select a client",
+      "pickStart": "Choose a time",
+      "startHint": "Free times that fit {count} minutes",
+      "full": "No free times left on this day. Choose another day or specialist.",
+      "dayOff": "The specialist is off on this day. Choose another day or specialist."
+    },
+    "conflict": {
+      "past": "Appointments can’t be booked in the past",
+      "closed": "The appointment runs outside working hours",
+      "dayOff": "{name} is off on this day",
+      "busy": "{name} is busy at this time",
+      "service": "{name} doesn’t offer this service"
+    },
+    "toast": {
+      "added": "Appointment created",
+      "updated": "Appointment updated",
+      "moved": "Appointment moved",
+      "notMoved": "Appointment not moved",
+      "confirmed": "Appointment confirmed for {name}",
+      "done": "{name} marked as attended",
+      "noShow": "{name} marked as a no-show"
+    },
+    "calendar": {
+      "subtitle": "Drag an appointment to move it, or click a free time to add one",
+      "allSpecialists": "All specialists"
+    },
+    "overview": {
+      "title": "Appointments Overview",
+      "kpi": {
+        "today": "Appointments today",
+        "revenue": "Revenue (30 days)",
+        "occupancy": "Occupancy (30 days)",
+        "newClients": "New clients (30 days)"
+      },
+      "vsLastWeek": "vs last week",
+      "vsPrevious": "vs previous 30 days",
+      "upcoming": "Up next",
+      "upcomingDesc": "Current and upcoming sessions",
+      "openCalendar": "Open calendar",
+      "noUpcoming": "No upcoming appointments",
+      "came": "Attended",
+      "missed": "No-show",
+      "pending": "Awaiting approval",
+      "pendingDesc": "{count} appointments need a reply",
+      "noPending": "Nothing awaiting approval",
+      "confirm": "Confirm",
+      "confirmNamed": "Confirm the appointment for {name}",
+      "loads": "Specialist occupancy",
+      "loadsDesc": "Next 7 days, including today",
+      "loadOf": "Occupancy of {name}",
+      "appointments": "{count} appointments",
+      "busy": "Busiest hours",
+      "busyDesc": "Appointments started in the last 30 days; darker is busier",
+      "busyCell": "{day} {time}: {count} appointments"
+    }
+  }
+}

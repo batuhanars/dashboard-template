@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import type { CalendarEvent } from '@/lib/calendar'
+import type { ItemsByDay } from '@/lib/calendar'
 import { fromDateKey } from '@/lib/calendar'
-import CalendarEventChip from './CalendarEventChip.vue'
-import { useEventDrag } from './useEventDrag'
 
-const props = defineProps<{ days: string[]; anchor: string; today: string }>()
+const props = defineProps<{
+  days: string[]
+  anchor: string
+  today: string
+  itemsByDay: ItemsByDay
+}>()
 const emit = defineEmits<{
   create: [date: string]
-  edit: [event: CalendarEvent]
+  edit: [id: string]
   move: [id: string, date: string]
   openDay: [date: string]
 }>()
@@ -15,7 +18,6 @@ const emit = defineEmits<{
 const MAX_CHIPS = 3
 
 const { locale } = useI18n()
-const store = useCalendarStore()
 const { dragging, endDrag } = useEventDrag()
 const overDate = ref<string | null>(null)
 
@@ -27,16 +29,16 @@ const weekdays = computed(() => {
 const cells = computed(() => {
   const format = new Intl.DateTimeFormat(locale.value, { dateStyle: 'full' })
   return props.days.map((date) => {
-    const events = store.eventsByDay[date] ?? []
+    const items = props.itemsByDay[date] ?? []
     // Tek fazlalık için "+1" satırı açmak yerine etkinliğin kendisi gösterilir
-    const shown = events.length > MAX_CHIPS + 1 ? events.slice(0, MAX_CHIPS) : events
+    const shown = items.length > MAX_CHIPS + 1 ? items.slice(0, MAX_CHIPS) : items
     return {
       date,
       label: format.format(fromDateKey(date)),
       number: Number(date.slice(-2)),
       outside: date.slice(0, 7) !== props.anchor.slice(0, 7),
       shown,
-      hiddenCount: events.length - shown.length,
+      hiddenCount: items.length - shown.length,
     }
   })
 })
@@ -91,10 +93,10 @@ function drop(date: string) {
           {{ cell.number }}
         </button>
         <CalendarEventChip
-          v-for="event in cell.shown"
-          :key="event.id"
-          :event="event"
-          @select="emit('edit', $event)"
+          v-for="item in cell.shown"
+          :key="item.id"
+          :item="item"
+          @select="emit('edit', item.id)"
         />
         <button
           v-if="cell.hiddenCount"
@@ -102,7 +104,7 @@ function drop(date: string) {
           class="text-muted-foreground hover:text-foreground px-1.5 text-xs font-medium"
           @click.stop="emit('openDay', cell.date)"
         >
-          {{ $t('uiKit.calendar.more', { n: cell.hiddenCount }) }}
+          {{ $t('calendar.more', { n: cell.hiddenCount }) }}
         </button>
       </div>
     </div>

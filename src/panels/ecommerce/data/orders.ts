@@ -1,9 +1,9 @@
 import dayjs from 'dayjs'
+import { createRandom, type Random } from '@/lib/mocks/random'
 import type { Customer, Order, OrderStatus, PaymentMethod } from '../orders'
 import { ORDER_STEPS } from '../orders'
 import { createCustomers } from './customers'
 import { productPrices } from './products'
-import { createRandom, type Random } from './random'
 
 const SEED = 20
 const HISTORY_DAYS = 400

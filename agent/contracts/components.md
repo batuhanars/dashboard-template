@@ -100,6 +100,22 @@ useInbox(tickets: Ref<T[]>, { draftsKey: string, detailOf: (ticket: T) => string
 - `InboxThread` sağ sütunu slot'tan alır: müşteri, ilgili sipariş gibi kartlar.
 - `draftsKey` her gelen kutusunda farklı olmalı. Örnek kullanım: `UiKitInboxView.vue`, `panels/ecommerce/SupportView.vue`.
 
+## Collapse — `components/shared/Collapse.vue`
+
+İçeriği yükseklik animasyonuyla açıp kapatır: `open: boolean`, içerik slot'ta. Kapalıyken içerik DOM'da kalır ama `inert` olur. Yan menünün alt menüleri kullanır.
+
+## Takvim — `components/calendar/`
+
+Veriden bağımsız çizim parçaları: `CalendarToolbar`, `CalendarMonth`, `CalendarTimeGrid` (hafta, gün), `CalendarAgenda` (dar ekran), `CalendarEventRow`. Sayfa kendi kaydını `CalendarItem`a (lib/calendar.ts) çevirir, `groupByDay` ile `itemsByDay` olarak verir; gezinme `useCalendarNavigation(today)` composable'ındadır.
+
+- Olaylar kayıt kimliği taşır: `edit(id)`, `move(id, date, startMinute?, lane?)`, `create(date, startMinute?, lane?)`, `openDay(date)`.
+- `CalendarTimeGrid`: `lanes` verilirse tek gün kişi ya da oda sütunlarına bölünür (`item.lane` eşleşir). `fromHour`, `toHour`, `hourHeight` ızgarayı, `isClosed(date, lane?)` kapalı sütunları belirler.
+- `item.locked` kayıt sürüklenemez. Örnek kullanım: `UiKitCalendarView.vue`, `panels/booking/CalendarView.vue`.
+
+## lib/period.ts
+
+Dönem hesapları: `periodOf`, `shiftPeriod`, `bucketsOf`, `sumByBucket`, `sumBy`, `changePct`. Panellerin özet sayfaları kullanır.
+
 ## PersonAvatar — `components/shared/PersonAvatar.vue`
 
 Baş harfli yuvarlak: `name`, isteğe bağlı `online` (yeşil nokta).

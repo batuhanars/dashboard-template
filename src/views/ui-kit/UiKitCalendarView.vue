@@ -1,25 +1,18 @@
 <script setup lang="ts">
-import CalendarAgenda from './components/CalendarAgenda.vue'
 import CalendarCategories from './components/CalendarCategories.vue'
 import CalendarEditor from './components/CalendarEditor.vue'
-import CalendarMonth from './components/CalendarMonth.vue'
-import CalendarTimeGrid from './components/CalendarTimeGrid.vue'
-import CalendarToolbar from './components/CalendarToolbar.vue'
 import CalendarUpcoming from './components/CalendarUpcoming.vue'
 import UiKitPage from './components/UiKitPage.vue'
 import { useCalendarPage } from './components/useCalendarPage'
 
 const page = useCalendarPage()
-const { view, today, anchor, days, periodLabel, editorOpen, editingId, draft } = page
+const { view, today, anchor, days, agendaDays, itemsByDay, periodLabel } = page
+const { editorOpen, editingId, draft } = page
+const { now } = storeToRefs(useCalendarStore())
 
 const isWide = useMediaQuery('(min-width: 768px)')
 // Dar ekranda yedi sütun sığmaz: ay ve hafta günlük listeye döner
 const showAgenda = computed(() => !isWide.value && view.value !== 'day')
-const agendaDays = computed(() =>
-  view.value === 'month'
-    ? days.value.filter((day) => day.slice(0, 7) === anchor.value.slice(0, 7))
-    : days.value,
-)
 </script>
 
 <template>
@@ -29,16 +22,24 @@ const agendaDays = computed(() =>
         <CalendarToolbar
           v-model:view="view"
           :label="periodLabel"
+          :create-label="$t('uiKit.calendar.new')"
           @shift="page.shift"
           @today="page.goToday"
           @create="page.createAt(anchor)"
         />
-        <CalendarAgenda v-if="showAgenda" :days="agendaDays" :today="today" @edit="page.edit" />
+        <CalendarAgenda
+          v-if="showAgenda"
+          :days="agendaDays"
+          :today="today"
+          :items-by-day="itemsByDay"
+          @edit="page.edit"
+        />
         <CalendarMonth
           v-else-if="view === 'month'"
           :days="days"
           :anchor="anchor"
           :today="today"
+          :items-by-day="itemsByDay"
           @create="page.createAt"
           @edit="page.edit"
           @move="page.move"
@@ -48,6 +49,8 @@ const agendaDays = computed(() =>
           v-else
           :days="days"
           :today="today"
+          :now="now"
+          :items-by-day="itemsByDay"
           @create="page.createAt"
           @edit="page.edit"
           @move="page.move"

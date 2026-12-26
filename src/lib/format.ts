@@ -51,6 +51,11 @@ export function formatPercent(value: number, digits = 1): string {
   return `${value.toFixed(digits)}%`
 }
 
+/** 0–100 arası değeri tam yüzde olarak dilin yazımıyla verir: %42, 42%. */
+export function formatShare(value: number): string {
+  return new Intl.NumberFormat(i18n.global.locale.value, { style: 'percent' }).format(value / 100)
+}
+
 export function formatCompact(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(
     value,

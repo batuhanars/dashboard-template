@@ -29,7 +29,7 @@ watch(
   </div>
 
   <Sheet v-model:open="mobileOpen">
-    <SheetContent side="left" class="w-60 p-0">
+    <SheetContent side="left" class="w-60 p-0" :aria-describedby="undefined">
       <SheetTitle class="sr-only">{{ $t('layout.sidebar') }}</SheetTitle>
       <AppSidebar mobile />
     </SheetContent>

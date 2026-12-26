@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Plus } from 'lucide-vue-next'
 import type { CalendarView } from '@/lib/calendar'
 import { CALENDAR_VIEWS } from '@/lib/calendar'
 
-defineProps<{ label: string }>()
+defineProps<{ label: string; createLabel: string }>()
 const emit = defineEmits<{ shift: [direction: 1 | -1]; today: []; create: [] }>()
 const view = defineModel<CalendarView>('view', { required: true })
 </script>
@@ -14,7 +14,7 @@ const view = defineModel<CalendarView>('view', { required: true })
       <Button
         size="icon-sm"
         variant="ghost"
-        :aria-label="$t('uiKit.calendar.previous')"
+        :aria-label="$t('calendar.previous')"
         @click="emit('shift', -1)"
       >
         <ChevronLeft />
@@ -22,19 +22,20 @@ const view = defineModel<CalendarView>('view', { required: true })
       <Button
         size="icon-sm"
         variant="ghost"
-        :aria-label="$t('uiKit.calendar.next')"
+        :aria-label="$t('calendar.next')"
         @click="emit('shift', 1)"
       >
         <ChevronRight />
       </Button>
       <Button size="sm" variant="outline" class="ml-1" @click="emit('today')">
-        {{ $t('uiKit.calendar.today') }}
+        {{ $t('calendar.today') }}
       </Button>
     </div>
     <h2 class="min-w-0 flex-1 text-base font-semibold capitalize" aria-live="polite">
       {{ label }}
     </h2>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <slot />
       <div class="bg-muted flex items-center gap-0.5 rounded-lg p-0.75">
         <button
           v-for="item in CALENDAR_VIEWS"
@@ -49,10 +50,10 @@ const view = defineModel<CalendarView>('view', { required: true })
           :aria-pressed="view === item"
           @click="view = item"
         >
-          {{ $t(`uiKit.calendar.view.${item}`) }}
+          {{ $t(`calendar.view.${item}`) }}
         </button>
       </div>
-      <Button size="sm" @click="emit('create')"><Plus />{{ $t('uiKit.calendar.new') }}</Button>
+      <Button size="sm" @click="emit('create')"><Plus />{{ createLabel }}</Button>
     </div>
   </div>
 </template>

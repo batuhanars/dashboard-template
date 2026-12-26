@@ -122,7 +122,7 @@ watch(
                 </template>
 
                 <!-- Expanded: parent button + children -->
-                <template v-else>
+                <div v-else>
                   <button
                     :class="[
                       'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150',
@@ -136,28 +136,30 @@ watch(
                     <component :is="item.icon" class="size-4.5 shrink-0" />
                     <span class="flex-1 truncate text-left">{{ t(item.labelKey) }}</span>
                     <ChevronDown
-                      class="size-3.5 shrink-0 transition-transform duration-200"
+                      class="size-3.5 shrink-0 transition-transform duration-200 ease-out motion-reduce:transition-none"
                       :class="isExpanded(item.name) ? 'rotate-180' : ''"
                     />
                   </button>
 
                   <!-- Sub-items -->
-                  <div v-if="isExpanded(item.name)" class="ml-4 mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
-                    <RouterLink
-                      v-for="child in item.children"
-                      :key="child.name"
-                      :to="child.path"
-                      :class="[
-                        'flex items-center rounded-lg px-3 py-1.5 text-sm transition-all duration-150',
-                        isActive(child.name)
-                          ? 'text-primary font-semibold'
-                          : 'text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent',
-                      ]"
-                    >
-                      {{ t(child.labelKey) }}
-                    </RouterLink>
-                  </div>
-                </template>
+                  <Collapse :open="isExpanded(item.name)">
+                    <div class="ml-4 mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
+                      <RouterLink
+                        v-for="child in item.children"
+                        :key="child.name"
+                        :to="child.path"
+                        :class="[
+                          'flex items-center rounded-lg px-3 py-1.5 text-sm transition-all duration-150',
+                          isActive(child.name)
+                            ? 'text-primary font-semibold'
+                            : 'text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent',
+                        ]"
+                      >
+                        {{ t(child.labelKey) }}
+                      </RouterLink>
+                    </div>
+                  </Collapse>
+                </div>
               </template>
 
               <!-- ── Item WITHOUT children (plain link) ── -->

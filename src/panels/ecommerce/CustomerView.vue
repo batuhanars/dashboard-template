@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { UserX } from 'lucide-vue-next'
 import { formatDate, formatNumber } from '@/lib/format'
+import { sumBy } from '@/lib/period'
 import CustomerContact from './components/CustomerContact.vue'
 import CustomerKpis from './components/CustomerKpis.vue'
 import CustomerOrders from './components/CustomerOrders.vue'
@@ -8,7 +9,6 @@ import CustomerSpending from './components/CustomerSpending.vue'
 import RelatedTickets from './components/RelatedTickets.vue'
 import { useProductNames } from './components/useProductNames'
 import { segmentTone } from './customers'
-import { sumBy } from './sales'
 import { useEcommerceStore } from './store'
 
 const TOP_COUNT = 4

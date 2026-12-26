@@ -1,0 +1,92 @@
+{
+  "booking": {
+    "title": "Randevu",
+    "nav": { "overview": "Özet", "calendar": "Takvim" },
+    "off": "İzinli",
+    "minutes": "{count} dk",
+    "status": {
+      "pending": "Onay bekliyor",
+      "confirmed": "Onaylandı",
+      "done": "Tamamlandı",
+      "noShow": "Gelmedi",
+      "cancelled": "İptal"
+    },
+    "role": { "physio": "Fizyoterapist", "psychology": "Psikolog", "nutrition": "Diyetisyen" },
+    "service": {
+      "intro": "İlk görüşme",
+      "physio": "Fizyoterapi seansı",
+      "manual": "Manuel terapi",
+      "therapy": "Psikolojik danışmanlık",
+      "nutrition": "Beslenme danışmanlığı",
+      "check": "Kontrol"
+    },
+    "field": {
+      "client": "Danışan",
+      "specialist": "Uzman",
+      "service": "Hizmet",
+      "date": "Tarih",
+      "start": "Saat",
+      "status": "Durum",
+      "note": "Not"
+    },
+    "form": {
+      "new": "Yeni randevu",
+      "edit": "Randevuyu düzenle",
+      "newDesc": "Yalnızca uzmanın boş saatleri gösterilir.",
+      "pickClient": "Danışan seçin",
+      "pickStart": "Bir saat seçin",
+      "startHint": "{count} dakikaya yeten boş saatler",
+      "full": "Bu gün için boş saat kalmadı. Başka bir gün veya uzman seçin.",
+      "dayOff": "Uzman bu gün izinli. Başka bir gün veya uzman seçin."
+    },
+    "conflict": {
+      "past": "Geçmiş bir saate randevu verilemez",
+      "closed": "Randevu çalışma saatlerinin dışına taşıyor",
+      "dayOff": "{name} bu gün izinli",
+      "busy": "{name} bu saatte dolu",
+      "service": "{name} bu hizmeti vermiyor"
+    },
+    "toast": {
+      "added": "Randevu oluşturuldu",
+      "updated": "Randevu güncellendi",
+      "moved": "Randevu taşındı",
+      "notMoved": "Randevu taşınamadı",
+      "confirmed": "{name} için randevu onaylandı",
+      "done": "{name} geldi olarak işaretlendi",
+      "noShow": "{name} gelmedi olarak işaretlendi"
+    },
+    "calendar": {
+      "subtitle": "Randevuyu sürükleyerek taşıyın, boş bir saate tıklayarak yenisini açın",
+      "allSpecialists": "Tüm uzmanlar"
+    },
+    "overview": {
+      "title": "Randevu Özeti",
+      "kpi": {
+        "today": "Bugünkü randevu",
+        "revenue": "Gelir (30 gün)",
+        "occupancy": "Doluluk (30 gün)",
+        "newClients": "Yeni danışan (30 gün)"
+      },
+      "vsLastWeek": "geçen haftaya göre",
+      "vsPrevious": "önceki 30 güne göre",
+      "upcoming": "Sıradaki randevular",
+      "upcomingDesc": "Süren ve yaklaşan görüşmeler",
+      "openCalendar": "Takvimi aç",
+      "noUpcoming": "Yaklaşan randevu yok",
+      "came": "Geldi",
+      "missed": "Gelmedi",
+      "pending": "Onay bekleyenler",
+      "pendingDesc": "{count} randevu yanıt bekliyor",
+      "noPending": "Onay bekleyen randevu yok",
+      "confirm": "Onayla",
+      "confirmNamed": "{name} randevusunu onayla",
+      "loads": "Uzman doluluğu",
+      "loadsDesc": "Bugün dahil önümüzdeki 7 gün",
+      "loadOf": "{name} doluluğu",
+      "appointments": "{count} randevu",
+      "busy": "En yoğun saatler",
+      "busyDesc": "Son 30 günde başlayan randevular; koyu renk daha yoğun",
+      "busyCell": "{day} {time}: {count} randevu"
+    }
+  }
+}

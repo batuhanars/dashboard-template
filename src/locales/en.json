@@ -25,7 +25,8 @@
     "close": "Close",
     "noData": "No data",
     "yesterday": "Yesterday",
-    "online": "Online"
+    "online": "Online",
+    "undo": "Undo"
   },
   "picker": {
     "clear": "Clear",
@@ -578,19 +579,9 @@
     },
     "calendar": {
       "description": "Calendar with month, week and day views for events, tasks and reminders.",
-      "view": {
-        "month": "Month",
-        "week": "Week",
-        "day": "Day"
-      },
-      "today": "Today",
-      "previous": "Previous period",
-      "next": "Next period",
       "new": "New event",
-      "more": "+{n} more",
       "upcoming": "Upcoming",
       "categories": "Event types",
-      "empty": "No events",
       "category": {
         "meeting": "Meeting",
         "task": "Task",
@@ -822,5 +813,17 @@
     },
     "draft": "Draft:",
     "send": "Send"
+  },
+  "calendar": {
+    "view": {
+      "month": "Month",
+      "week": "Week",
+      "day": "Day"
+    },
+    "today": "Today",
+    "previous": "Previous period",
+    "next": "Next period",
+    "more": "+{n} more",
+    "empty": "No events"
   }
 }

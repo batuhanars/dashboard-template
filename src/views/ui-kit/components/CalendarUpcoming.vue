@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { CalendarCheck2 } from 'lucide-vue-next'
-import type { CalendarEvent } from '@/lib/calendar'
 import { eventEnd, fromDateKey } from '@/lib/calendar'
-import CalendarEventRow from './CalendarEventRow.vue'
+import { useCalendarItems } from './calendarCategories'
 
 const props = defineProps<{ today: string }>()
-const emit = defineEmits<{ edit: [event: CalendarEvent] }>()
+const emit = defineEmits<{ edit: [id: string] }>()
 
 const MAX_ITEMS = 6
 
 const { t, locale } = useI18n()
 const store = useCalendarStore()
+const toItem = useCalendarItems()
 
 const upcoming = computed(() => {
   const format = new Intl.DateTimeFormat(locale.value, {
@@ -22,11 +22,9 @@ const upcoming = computed(() => {
     .filter((event) => eventEnd(event) > store.now)
     .slice(0, MAX_ITEMS)
     .map((event) => ({
-      event,
+      item: toItem(event),
       dateLabel:
-        event.date === props.today
-          ? t('uiKit.calendar.today')
-          : format.format(fromDateKey(event.date)),
+        event.date === props.today ? t('calendar.today') : format.format(fromDateKey(event.date)),
     }))
 })
 </script>
@@ -34,16 +32,12 @@ const upcoming = computed(() => {
 <template>
   <PanelCard :title="$t('uiKit.calendar.upcoming')" flush content-class="pb-2">
     <CalendarEventRow
-      v-for="item in upcoming"
-      :key="item.event.id"
-      :event="item.event"
-      :date-label="item.dateLabel"
-      @select="emit('edit', $event)"
+      v-for="{ item, dateLabel } in upcoming"
+      :key="item.id"
+      :item="item"
+      :date-label="dateLabel"
+      @select="emit('edit', item.id)"
     />
-    <EmptyState
-      v-if="!upcoming.length"
-      :icon="CalendarCheck2"
-      :title="$t('uiKit.calendar.empty')"
-    />
+    <EmptyState v-if="!upcoming.length" :icon="CalendarCheck2" :title="$t('calendar.empty')" />
   </PanelCard>
 </template>

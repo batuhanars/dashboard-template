@@ -9,6 +9,15 @@ export const toneClass: Record<Tone, string> = {
   neutral: 'bg-muted text-muted-foreground',
 }
 
+/** Yumuşak zeminli blokların belirgin kenarı. */
+export const toneBorderClass: Record<Tone, string> = {
+  success: 'border-success/50',
+  warning: 'border-warning/50',
+  danger: 'border-destructive/50',
+  info: 'border-info/50',
+  neutral: 'border-muted-foreground/40',
+}
+
 export const toneBarClass: Record<Tone, string> = {
   success: 'bg-chart-success',
   warning: 'bg-chart-warning',

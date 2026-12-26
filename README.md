@@ -67,6 +67,13 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 |------|-------|
 | ![E-ticaret paneli (dark)](docs/panel-ecommerce-dark.webp) | ![E-ticaret paneli (light)](docs/panel-ecommerce-light.webp) |
 
+**Paneller: Randevu**
+
+| Dark | Light |
+|------|-------|
+| ![Randevu özeti (dark)](docs/panel-booking-dark.webp) | ![Randevu özeti (light)](docs/panel-booking-light.webp) |
+| ![Randevu takvimi (dark)](docs/panel-booking-calendar-dark.webp) | ![Randevu takvimi (light)](docs/panel-booking-calendar-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |

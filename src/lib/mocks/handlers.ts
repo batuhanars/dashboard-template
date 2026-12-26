@@ -53,9 +53,7 @@ export async function authRefresh(refreshToken: string): Promise<AuthTokens> {
 
 // ── Dashboard ────────────────────────────────────────────────────────────────
 
-export async function mockDashboardSummary(
-  params: DashboardParams,
-): Promise<DashboardSummary> {
+export async function mockDashboardSummary(params: DashboardParams): Promise<DashboardSummary> {
   await delay()
   return buildDashboardSummary(params)
 }

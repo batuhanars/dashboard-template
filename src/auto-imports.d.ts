@@ -150,6 +150,7 @@ declare global {
   const useBroadcastChannel: typeof import('@vueuse/core').useBroadcastChannel
   const useBrowserLocation: typeof import('@vueuse/core').useBrowserLocation
   const useCached: typeof import('@vueuse/core').useCached
+  const useCalendarNavigation: typeof import('./composables/useCalendarNavigation').useCalendarNavigation
   const useCalendarStore: typeof import('./stores/calendar').useCalendarStore
   const useChartTheme: typeof import('./composables/useChartTheme').useChartTheme
   const useClipboard: typeof import('@vueuse/core').useClipboard
@@ -187,6 +188,7 @@ declare global {
   const useElementSize: typeof import('@vueuse/core').useElementSize
   const useElementVisibility: typeof import('@vueuse/core').useElementVisibility
   const useEventBus: typeof import('@vueuse/core').useEventBus
+  const useEventDrag: typeof import('./composables/useEventDrag').useEventDrag
   const useEventListener: typeof import('@vueuse/core').useEventListener
   const useEventSource: typeof import('@vueuse/core').useEventSource
   const useEyeDropper: typeof import('@vueuse/core').useEyeDropper
@@ -494,6 +496,7 @@ declare module 'vue' {
     readonly useBroadcastChannel: UnwrapRef<typeof import('@vueuse/core')['useBroadcastChannel']>
     readonly useBrowserLocation: UnwrapRef<typeof import('@vueuse/core')['useBrowserLocation']>
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
+    readonly useCalendarNavigation: UnwrapRef<typeof import('./composables/useCalendarNavigation')['useCalendarNavigation']>
     readonly useCalendarStore: UnwrapRef<typeof import('./stores/calendar')['useCalendarStore']>
     readonly useChartTheme: UnwrapRef<typeof import('./composables/useChartTheme')['useChartTheme']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
@@ -531,6 +534,7 @@ declare module 'vue' {
     readonly useElementSize: UnwrapRef<typeof import('@vueuse/core')['useElementSize']>
     readonly useElementVisibility: UnwrapRef<typeof import('@vueuse/core')['useElementVisibility']>
     readonly useEventBus: UnwrapRef<typeof import('@vueuse/core')['useEventBus']>
+    readonly useEventDrag: UnwrapRef<typeof import('./composables/useEventDrag')['useEventDrag']>
     readonly useEventListener: UnwrapRef<typeof import('@vueuse/core')['useEventListener']>
     readonly useEventSource: UnwrapRef<typeof import('@vueuse/core')['useEventSource']>
     readonly useEyeDropper: UnwrapRef<typeof import('@vueuse/core')['useEyeDropper']>

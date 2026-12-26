@@ -25,7 +25,8 @@
     "close": "Kapat",
     "noData": "Veri yok",
     "yesterday": "Dün",
-    "online": "Çevrimiçi"
+    "online": "Çevrimiçi",
+    "undo": "Geri al"
   },
   "picker": {
     "clear": "Temizle",
@@ -578,19 +579,9 @@
     },
     "calendar": {
       "description": "Etkinlik, görev ve hatırlatıcılar için ay, hafta ve gün görünümlü takvim.",
-      "view": {
-        "month": "Ay",
-        "week": "Hafta",
-        "day": "Gün"
-      },
-      "today": "Bugün",
-      "previous": "Önceki dönem",
-      "next": "Sonraki dönem",
       "new": "Yeni etkinlik",
-      "more": "+{n} daha",
       "upcoming": "Yaklaşanlar",
       "categories": "Etkinlik türleri",
-      "empty": "Etkinlik yok",
       "category": {
         "meeting": "Toplantı",
         "task": "Görev",
@@ -822,5 +813,17 @@
     },
     "draft": "Taslak:",
     "send": "Gönder"
+  },
+  "calendar": {
+    "view": {
+      "month": "Ay",
+      "week": "Hafta",
+      "day": "Gün"
+    },
+    "today": "Bugün",
+    "previous": "Önceki dönem",
+    "next": "Sonraki dönem",
+    "more": "+{n} daha",
+    "empty": "Etkinlik yok"
   }
 }

@@ -1,7 +1,8 @@
 import type { DateRange } from '@/lib/date-range'
 import { foldText } from '@/lib/search'
+import { periodOf } from '@/lib/period'
 import { ORDER_STATUSES, orderTotal, type OrderStatus } from '../orders'
-import { ordersIn, periodOf } from '../sales'
+import { ordersIn } from '../sales'
 import { useEcommerceStore } from '../store'
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/

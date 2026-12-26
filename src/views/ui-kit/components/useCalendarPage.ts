@@ -1,51 +1,24 @@
 import { toast } from 'vue-sonner'
-import type { CalendarEvent, CalendarView, EventDraft } from '@/lib/calendar'
-import { fromDateKey, shiftAnchor, toDateKey, toTime, visibleDays } from '@/lib/calendar'
+import type { CalendarEvent, EventDraft } from '@/lib/calendar'
+import { groupByDay, toDateKey, toTime } from '@/lib/calendar'
+import { useCalendarItems } from './calendarCategories'
 
 const DEFAULT_START_MINUTE = 9 * 60
 const DEFAULT_DURATION = 60
 
 /** Takvim sayfasının gezinme ve düzenleme durumu; etkinlikler store'da tutulur. */
 export function useCalendarPage() {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
   const store = useCalendarStore()
+  const toItem = useCalendarItems()
 
-  const view = ref<CalendarView>('month')
   const today = computed(() => toDateKey(store.now))
-  const anchor = ref(today.value)
-  const days = computed(() => visibleDays(anchor.value, view.value))
-
-  const periodLabel = computed(() => {
-    const date = fromDateKey(anchor.value)
-    const full = { day: 'numeric', month: 'long', year: 'numeric' } as const
-    if (view.value === 'month')
-      return new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric' }).format(date)
-    if (view.value === 'day')
-      return new Intl.DateTimeFormat(locale.value, { ...full, weekday: 'long' }).format(date)
-    const [first = anchor.value] = days.value
-    const last = days.value.at(-1) ?? first
-    return new Intl.DateTimeFormat(locale.value, full).formatRange(
-      fromDateKey(first),
-      fromDateKey(last),
-    )
-  })
-
-  function shift(direction: 1 | -1) {
-    anchor.value = shiftAnchor(anchor.value, view.value, direction)
-  }
-
-  function goToday() {
-    anchor.value = today.value
-  }
-
-  function openDay(date: string) {
-    anchor.value = date
-    view.value = 'day'
-  }
+  const navigation = useCalendarNavigation(today)
+  const itemsByDay = computed(() => groupByDay(store.visibleEvents.map(toItem)))
 
   const editorOpen = ref(false)
   const editingId = ref<string | null>(null)
-  const draft = ref<EventDraft>(emptyDraft(anchor.value))
+  const draft = ref<EventDraft>(emptyDraft(today.value))
 
   function emptyDraft(date: string, startMinute = DEFAULT_START_MINUTE): EventDraft {
     return {
@@ -65,8 +38,10 @@ export function useCalendarPage() {
     editorOpen.value = true
   }
 
-  function edit(event: CalendarEvent) {
-    const { id, titleKey: _titleKey, ...rest } = event
+  function edit(id: string) {
+    const event = store.events.find((item) => item.id === id)
+    if (!event) return
+    const { id: _id, titleKey: _titleKey, ...rest } = event
     editingId.value = id
     draft.value = { ...rest, title: store.titleOf(event) }
     editorOpen.value = true
@@ -108,14 +83,9 @@ export function useCalendarPage() {
   }
 
   return {
-    view,
+    ...navigation,
     today,
-    anchor,
-    days,
-    periodLabel,
-    shift,
-    goToday,
-    openDay,
+    itemsByDay,
     editorOpen,
     editingId,
     draft,

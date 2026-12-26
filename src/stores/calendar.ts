@@ -23,11 +23,6 @@ export const useCalendarStore = defineStore('calendar', () => {
       .filter((event) => !hiddenCategories.value.includes(event.category))
       .sort(compareEvents),
   )
-  const eventsByDay = computed(() => {
-    const days: Record<string, CalendarEvent[]> = {}
-    for (const event of visibleEvents.value) (days[event.date] ??= []).push(event)
-    return days
-  })
 
   function titleOf(event: CalendarEvent): string {
     return event.titleKey ? i18n.global.t(event.titleKey) : event.title
@@ -94,7 +89,6 @@ export const useCalendarStore = defineStore('calendar', () => {
     hiddenCategories,
     now,
     visibleEvents,
-    eventsByDay,
     titleOf,
     toggleCategory,
     addEvent,

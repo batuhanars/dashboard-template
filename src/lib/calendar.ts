@@ -1,19 +1,48 @@
+import type { Component } from 'vue'
 import dayjs from 'dayjs'
+import type { Tone } from '@/lib/tones'
 
 export type CalendarView = 'month' | 'week' | 'day'
 export type EventCategory = 'meeting' | 'task' | 'reminder'
 
-export interface CalendarEvent {
-  id: string
-  title: string
-  /** Örnek kayıtların çevrilebilir başlığı; kullanıcı kaydettiğinde düşer. */
-  titleKey?: string
-  category: EventCategory
+export interface TimeSlot {
   /** YYYY-MM-DD, yerel gün. */
   date: string
   /** HH:mm */
   start: string
   end: string
+}
+
+/** Takvim bileşenlerinin çizdiği kayıt; sayfa kendi verisini buna çevirir. */
+export interface CalendarItem extends TimeSlot {
+  id: string
+  title: string
+  /** Saatin yanına yazılan kısa bilgi. */
+  detail?: string
+  /** Türü ya da durumu; ekran okuyucuya ve ipucuna yazılır. */
+  kind: string
+  tone: Tone
+  icon: Component
+  /** Gün görünümü şeritlere bölünmüşse kaydın şeridi. */
+  lane?: string
+  /** Sürüklenemez. */
+  locked?: boolean
+}
+export type ItemsByDay = Record<string, CalendarItem[]>
+
+/** Gün görünümünün sütunu: kişi, oda, cihaz gibi. */
+export interface CalendarLane {
+  id: string
+  name: string
+  hint?: string
+}
+
+export interface CalendarEvent extends TimeSlot {
+  id: string
+  title: string
+  /** Örnek kayıtların çevrilebilir başlığı; kullanıcı kaydettiğinde düşer. */
+  titleKey?: string
+  category: EventCategory
   /** Başlangıçtan kaç dakika önce hatırlatılacağı; null ise hatırlatma yok. */
   reminder: number | null
   note: string
@@ -21,8 +50,8 @@ export interface CalendarEvent {
 
 export type EventDraft = Omit<CalendarEvent, 'id' | 'titleKey'>
 
-export interface PositionedEvent {
-  event: CalendarEvent
+export interface PositionedItem<T extends TimeSlot> {
+  item: T
   startMinute: number
   endMinute: number
   column: number
@@ -80,34 +109,41 @@ export function shiftAnchor(anchor: string, view: CalendarView, direction: 1 | -
   return dayjs(anchor).add(direction, view).format(DATE_KEY)
 }
 
-export function eventStart(event: CalendarEvent): Date {
+export function eventStart(event: TimeSlot): Date {
   return dayjs(`${event.date}T${event.start}`).toDate()
 }
 
-export function eventEnd(event: CalendarEvent): Date {
+export function eventEnd(event: TimeSlot): Date {
   return dayjs(`${event.date}T${event.end}`).toDate()
 }
 
-export function compareEvents(a: CalendarEvent, b: CalendarEvent): number {
+export function compareEvents(a: TimeSlot, b: TimeSlot): number {
   return `${a.date}${a.start}${a.end}`.localeCompare(`${b.date}${b.start}${b.end}`)
 }
 
 /** Taşınan etkinliğin süresi korunur; gün sonunu aşarsa başlangıç geri çekilir. */
-export function moveTo(event: CalendarEvent, date: string, startMinute?: number): CalendarEvent {
+export function moveTo<T extends TimeSlot>(event: T, date: string, startMinute?: number): T {
   if (startMinute === undefined) return { ...event, date }
   const duration = toMinutes(event.end) - toMinutes(event.start)
   const start = Math.min(Math.max(startMinute, 0), LAST_MINUTE - duration)
   return { ...event, date, start: toTime(start), end: toTime(start + duration) }
 }
 
+/** Kayıtları günlere ayırır; her günün kayıtları saat sırasındadır. */
+export function groupByDay<T extends TimeSlot>(items: readonly T[]): Record<string, T[]> {
+  const days: Record<string, T[]> = {}
+  for (const item of [...items].sort(compareEvents)) (days[item.date] ??= []).push(item)
+  return days
+}
+
 /** Aynı saate denk gelen etkinlikleri yan yana sütunlara yerleştirir. */
-export function layoutDay(events: CalendarEvent[]): PositionedEvent[] {
-  const blocks = [...events].sort(compareEvents).map((event) => {
-    const startMinute = toMinutes(event.start)
+export function layoutDay<T extends TimeSlot>(items: readonly T[]): PositionedItem<T>[] {
+  const blocks = [...items].sort(compareEvents).map((item) => {
+    const startMinute = toMinutes(item.start)
     return {
-      event,
+      item,
       startMinute,
-      endMinute: Math.max(toMinutes(event.end), startMinute + MIN_BLOCK_MINUTES),
+      endMinute: Math.max(toMinutes(item.end), startMinute + MIN_BLOCK_MINUTES),
     }
   })
 
