@@ -1,6 +1,7 @@
 import dayjs from 'dayjs'
 import { documentTotals, toCents, type DocumentLine } from '@/lib/documents'
 import type { Tone } from '@/lib/tones'
+import type { Contact } from './contacts'
 
 /** Kesilen faturanın kalemleri; adı `finance.service.<service>` metninden gelir. */
 export const SERVICES = [
@@ -15,14 +16,6 @@ export type Service = (typeof SERVICES)[number]
 
 export const PAYMENT_METHODS = ['transfer', 'card', 'cheque', 'cash'] as const
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number]
-
-export interface Contact {
-  id: string
-  name: string
-  person: string
-  email: string
-  phone: string
-}
 
 export interface Payment {
   id: string

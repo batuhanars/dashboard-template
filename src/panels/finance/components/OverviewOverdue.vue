@@ -24,7 +24,12 @@ const { overdue, overdueCount } = props.overview
     <ul v-if="overdue.length" class="divide-border/60 divide-y border-t">
       <li v-for="item in overdue" :key="item.no" class="flex items-center gap-4 px-5 py-3 text-sm">
         <div class="min-w-0 flex-1">
-          <p class="truncate font-medium">{{ item.contact.name }}</p>
+          <RouterLink
+            :to="{ name: 'finance-account', params: { id: item.contact.id } }"
+            class="block truncate font-medium hover:underline"
+          >
+            {{ item.contact.name }}
+          </RouterLink>
           <RouterLink
             :to="{ name: 'finance-invoice', params: { no: item.no } }"
             class="text-primary text-xs font-medium tabular-nums hover:underline"

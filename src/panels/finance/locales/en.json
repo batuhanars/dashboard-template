@@ -3,7 +3,9 @@
     "title": "Finance",
     "nav": {
       "overview": "Overview",
-      "invoices": "Invoices"
+      "invoices": "Invoices",
+      "expenses": "Expenses",
+      "accounts": "Accounts"
     },
     "today": "Today",
     "days": "{count} days",
@@ -56,6 +58,7 @@
     },
     "contact": {
       "title": "Customer",
+      "info": "Contact",
       "person": "Person",
       "phone": "Phone",
       "email": "Email"
@@ -73,14 +76,18 @@
       "tooMuch": "Cannot exceed the remaining {amount}"
     },
     "toast": {
-      "expensePaid": "{payee} marked as paid",
       "saved": "{no} saved",
       "issued": "{no} issued",
       "cancelled": "{no} cancelled",
       "removed": "{no} deleted",
       "collected": "{amount} payment added",
       "paymentRemoved": "Payment deleted",
-      "copied": "Copy opened as {no}"
+      "copied": "Copy opened as {no}",
+      "expensePaid": "{title} marked as paid",
+      "expensesPaid": "{count} expenses marked as paid",
+      "expenseSaved": "Expense saved",
+      "expenseRemoved": "Expense deleted",
+      "contactSaved": "Account saved"
     },
     "overview": {
       "title": "Finance Overview",
@@ -107,7 +114,7 @@
       "upcomingDesc": "Past due and the next 14 days",
       "noUpcoming": "No upcoming payments",
       "pay": "Paid",
-      "payNamed": "Mark {payee} as paid",
+      "payNamed": "Mark {title} as paid",
       "categories": "Expenses",
       "last90": "Last 90 days",
       "customers": "Top paying customers",
@@ -142,6 +149,110 @@
       "notFoundDesc": "It may have been deleted, or the address may be wrong.",
       "notEditable": "This invoice cannot be edited",
       "notEditableDesc": "Only drafts can be edited. You can duplicate an issued invoice instead."
+    },
+    "expense": {
+      "subtitle": "Bills, regular payments and budget",
+      "new": "New expense",
+      "edit": "Edit expense",
+      "formDesc": "Pick a supplier to also post the expense to their account.",
+      "kpi": {
+        "paid": "Paid this month",
+        "payable": "Payable",
+        "overdue": "Overdue",
+        "average": "Monthly average (90 days)"
+      },
+      "budget": "This month's budget",
+      "budgetDesc": "Click a category to filter",
+      "ofBudget": "/ {amount}",
+      "overBudget": "{amount} over",
+      "title": "Description",
+      "titlePlaceholder": "e.g. Office rent",
+      "supplier": "Supplier",
+      "supplierOptional": "Supplier (optional)",
+      "pickSupplier": "Select a supplier",
+      "category": "Category",
+      "date": "Bill date",
+      "dueDate": "Due",
+      "state": "Status",
+      "amount": "Amount",
+      "amountField": "Amount incl. VAT (₺)",
+      "isPaid": "Paid",
+      "paidAt": "Payment date",
+      "paidOn": "Paid {date}",
+      "pay": "Paid",
+      "paySelected": "Pay selected ({count})",
+      "remove": "Delete expense",
+      "anyDate": "Any date"
+    },
+    "account": {
+      "subtitle": "What customers owe you and what you owe suppliers",
+      "detail": "Account",
+      "new": "New account",
+      "edit": "Edit account",
+      "formDesc": "Invoices and expenses are posted to this account.",
+      "kpi": {
+        "receivable": "Total receivable",
+        "payable": "Total payable",
+        "net": "Net position",
+        "overdue": "Overdue receivable"
+      },
+      "kind": {
+        "customer": "Customer",
+        "supplier": "Supplier"
+      },
+      "kinds": {
+        "customer": "Customers",
+        "supplier": "Suppliers"
+      },
+      "open": "Open accounts",
+      "name": "Account",
+      "kindLabel": "Type",
+      "lastDate": "Last entry",
+      "overdue": "Overdue",
+      "balance": "Balance",
+      "side": {
+        "receivable": "They owe us",
+        "payable": "We owe them",
+        "zero": "Settled"
+      },
+      "companyName": "Company name",
+      "person": "Contact person",
+      "phoneOptional": "Phone (optional)",
+      "emailOptional": "Email (optional)",
+      "nameTaken": "An account with this name already exists",
+      "invalidPhone": "Enter a valid phone number",
+      "back": "Back to accounts",
+      "notFound": "Account not found",
+      "notFoundDesc": "The address may be wrong.",
+      "billed": {
+        "customer": "Invoiced",
+        "supplier": "Billed to us"
+      },
+      "settled": {
+        "customer": "Collected",
+        "supplier": "Paid"
+      },
+      "statement": "Account statement",
+      "print": "Print statement",
+      "allTime": "All entries",
+      "date": "Date",
+      "entry": "Entry",
+      "debit": "Debit",
+      "credit": "Credit",
+      "opening": "Opening balance",
+      "totals": "Total",
+      "noEntries": "No entries in this period",
+      "ledger": {
+        "invoice": "Sales invoice",
+        "collection": "Payment received",
+        "bill": "Supplier bill",
+        "payment": "Payment made"
+      }
+    },
+    "expenseState": {
+      "open": "To pay",
+      "overdue": "Overdue",
+      "paid": "Paid"
     }
   }
 }

@@ -19,7 +19,8 @@ const draft = computed<InvoiceDraft | null>(() => {
     return invoice?.status === 'draft' ? invoice : null
   }
   return {
-    contactId: '',
+    // Cari sayfasından gelindiyse müşteri seçili açılır
+    contactId: store.customers.find(({ id }) => id === route.query.contact)?.id ?? '',
     issueDate: store.today,
     dueDate: dayjs(store.today).add(DUE_DAYS, 'day').format('YYYY-MM-DD'),
     lines: [],

@@ -22,7 +22,7 @@ watch(issueDate, (date) => {
 })
 
 const contacts = computed(() =>
-  store.contacts.map(({ id, name, person }) => ({ value: id, label: name, hint: person })),
+  store.customers.map(({ id, name, person }) => ({ value: id, label: name, hint: person })),
 )
 const services = computed(() =>
   SERVICES.map((value) => ({ value, label: t(`finance.service.${value}`) })),

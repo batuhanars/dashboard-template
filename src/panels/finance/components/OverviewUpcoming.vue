@@ -1,22 +1,12 @@
 <script setup lang="ts">
 import { Check, CircleCheck } from 'lucide-vue-next'
-import { toast } from 'vue-sonner'
 import { formatCurrency, formatDayMonth } from '@/lib/format'
-import type { Expense } from '../expenses'
-import { useFinanceStore } from '../store'
+import { useExpenseActions } from './useExpenseActions'
 import type { FinanceOverview } from './useFinanceOverview'
 
 const props = defineProps<{ overview: FinanceOverview }>()
 const { upcoming, today } = props.overview
-const { t } = useI18n()
-const store = useFinanceStore()
-
-function pay({ id, payee }: Expense) {
-  store.setExpensePaid(id, store.today)
-  toast.success(t('finance.toast.expensePaid', { payee }), {
-    action: { label: t('common.undo'), onClick: () => store.setExpensePaid(id, null) },
-  })
-}
+const { pay } = useExpenseActions()
 </script>
 
 <template>
@@ -25,10 +15,18 @@ function pay({ id, payee }: Expense) {
     :subtitle="$t('finance.overview.upcomingDesc')"
     flush
   >
+    <template #actions>
+      <RouterLink
+        :to="{ name: 'finance-expenses' }"
+        class="text-primary text-xs font-medium hover:underline"
+      >
+        {{ $t('finance.overview.all') }}
+      </RouterLink>
+    </template>
     <ul v-if="upcoming.length" class="divide-border/60 divide-y border-t">
       <li v-for="item in upcoming" :key="item.id" class="flex items-center gap-4 px-5 py-3 text-sm">
         <div class="min-w-0 flex-1">
-          <p class="truncate font-medium">{{ item.payee }}</p>
+          <p class="truncate font-medium">{{ item.title }}</p>
           <p class="text-muted-foreground text-xs">{{ $t(`finance.category.${item.category}`) }}</p>
         </div>
         <div class="text-right tabular-nums">
@@ -43,9 +41,9 @@ function pay({ id, payee }: Expense) {
         <Button
           size="icon-sm"
           variant="outline"
-          :aria-label="$t('finance.overview.payNamed', { payee: item.payee })"
+          :aria-label="$t('finance.overview.payNamed', { title: item.title })"
           :title="$t('finance.overview.pay')"
-          @click="pay(item)"
+          @click="pay([item])"
         >
           <Check />
         </Button>

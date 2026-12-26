@@ -1,14 +1,8 @@
 import dayjs from 'dayjs'
 import { documentTotals, toCents, type DocumentLine } from '@/lib/documents'
 import { createRandom, type Random } from '@/lib/mocks/random'
-import {
-  PAYMENT_METHODS,
-  SERVICES,
-  type Contact,
-  type Invoice,
-  type Payment,
-  type Service,
-} from '../invoices'
+import type { Contact } from '../contacts'
+import { PAYMENT_METHODS, SERVICES, type Invoice, type Payment, type Service } from '../invoices'
 
 const SEED = 57
 const PAST_DAYS = 430
@@ -95,10 +89,10 @@ function createInvoice(index: number, contacts: readonly Contact[], today: strin
 }
 
 /** Yaklaşık on dört aylık faturalar, yeniden eskiye. */
-export function createInvoices(contacts: readonly Contact[], now = new Date()): Invoice[] {
+export function createInvoices(customers: readonly Contact[], now = new Date()): Invoice[] {
   const random = createRandom(SEED)
   const today = dayjs(now).format('YYYY-MM-DD')
-  return Array.from({ length: INVOICE_COUNT }, (_, i) => createInvoice(i, contacts, today, random))
+  return Array.from({ length: INVOICE_COUNT }, (_, i) => createInvoice(i, customers, today, random))
     .sort((a, b) => a.issueDate.localeCompare(b.issueDate))
     .map((invoice, i) => ({ no: `F-${FIRST_NO + i}`, ...invoice }))
     .reverse()

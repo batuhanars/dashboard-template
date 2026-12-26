@@ -45,7 +45,12 @@ function save(payment: Omit<Payment, 'id'>) {
               {{ $t('finance.daysLate', { count: invoice.daysLate }) }}
             </span>
           </div>
-          <p class="text-muted-foreground mt-0.5 text-sm">{{ invoice.contact.name }}</p>
+          <RouterLink
+            :to="{ name: 'finance-account', params: { id: invoice.contact.id } }"
+            class="text-muted-foreground mt-0.5 block text-sm hover:underline"
+          >
+            {{ invoice.contact.name }}
+          </RouterLink>
         </div>
         <InvoiceActions :invoice="invoice" @collect="collecting = true" />
       </div>

@@ -88,6 +88,8 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 |------|-------|
 | ![Finans özeti (dark)](docs/panel-finance-dark.webp) | ![Finans özeti (light)](docs/panel-finance-light.webp) |
 | ![Fatura (dark)](docs/panel-finance-invoice-dark.webp) | ![Fatura (light)](docs/panel-finance-invoice-light.webp) |
+| ![Giderler (dark)](docs/panel-finance-expenses-dark.webp) | ![Giderler (light)](docs/panel-finance-expenses-light.webp) |
+| ![Cari hesap (dark)](docs/panel-finance-account-dark.webp) | ![Cari hesap (light)](docs/panel-finance-account-light.webp) |
 
 **UI Kit: Grafik ve İstatistik**
 

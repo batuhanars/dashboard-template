@@ -19,6 +19,16 @@ export const financePanel: Panel = {
         labelKey: 'finance.nav.invoices',
         path: '/panels/finance/invoices',
       },
+      {
+        name: 'finance-expenses',
+        labelKey: 'finance.nav.expenses',
+        path: '/panels/finance/expenses',
+      },
+      {
+        name: 'finance-accounts',
+        labelKey: 'finance.nav.accounts',
+        path: '/panels/finance/accounts',
+      },
     ],
   },
   route: {
@@ -60,6 +70,28 @@ export const financePanel: Panel = {
         name: 'finance-invoice-edit',
         component: () => import('./InvoiceEditView.vue'),
         meta: { requiresAuth: true, titleKey: 'finance.invoice.edit', parent: 'finance-invoices' },
+      },
+      {
+        path: 'expenses',
+        name: 'finance-expenses',
+        component: () => import('./ExpensesView.vue'),
+        meta: { requiresAuth: true, titleKey: 'finance.nav.expenses' },
+      },
+      {
+        path: 'accounts',
+        name: 'finance-accounts',
+        component: () => import('./AccountsView.vue'),
+        meta: { requiresAuth: true, titleKey: 'finance.nav.accounts' },
+      },
+      {
+        path: 'accounts/:id',
+        name: 'finance-account',
+        component: () => import('./AccountView.vue'),
+        meta: {
+          requiresAuth: true,
+          titleKey: 'finance.account.detail',
+          parent: 'finance-accounts',
+        },
       },
     ],
   },

@@ -3,7 +3,9 @@
     "title": "Finans",
     "nav": {
       "overview": "Özet",
-      "invoices": "Faturalar"
+      "invoices": "Faturalar",
+      "expenses": "Giderler",
+      "accounts": "Cari Hesaplar"
     },
     "today": "Bugün",
     "days": "{count} gün",
@@ -56,6 +58,7 @@
     },
     "contact": {
       "title": "Müşteri",
+      "info": "İletişim",
       "person": "Yetkili",
       "phone": "Telefon",
       "email": "E-posta"
@@ -73,14 +76,18 @@
       "tooMuch": "Kalan tutardan fazla olamaz: {amount}"
     },
     "toast": {
-      "expensePaid": "{payee} ödendi olarak işaretlendi",
       "saved": "{no} kaydedildi",
       "issued": "{no} kesildi",
       "cancelled": "{no} iptal edildi",
       "removed": "{no} silindi",
       "collected": "{amount} tahsilat eklendi",
       "paymentRemoved": "Tahsilat silindi",
-      "copied": "Kopya {no} numarasıyla açıldı"
+      "copied": "Kopya {no} numarasıyla açıldı",
+      "expensePaid": "{title} ödendi olarak işaretlendi",
+      "expensesPaid": "{count} gider ödendi olarak işaretlendi",
+      "expenseSaved": "Gider kaydedildi",
+      "expenseRemoved": "Gider silindi",
+      "contactSaved": "Cari kaydedildi"
     },
     "overview": {
       "title": "Finans Özeti",
@@ -107,7 +114,7 @@
       "upcomingDesc": "Günü geçenler ve önümüzdeki 14 gün",
       "noUpcoming": "Yaklaşan ödeme yok",
       "pay": "Ödendi",
-      "payNamed": "{payee} ödendi",
+      "payNamed": "{title} ödendi",
       "categories": "Giderler",
       "last90": "Son 90 gün",
       "customers": "En çok ödeyen müşteriler",
@@ -142,6 +149,110 @@
       "notFoundDesc": "Silinmiş ya da adresi yanlış yazılmış olabilir.",
       "notEditable": "Bu fatura düzenlenemez",
       "notEditableDesc": "Yalnızca taslaklar düzenlenir. Kesilmiş faturanın kopyasını çıkarabilirsiniz."
+    },
+    "expense": {
+      "subtitle": "Gelen faturalar, düzenli ödemeler ve bütçe",
+      "new": "Yeni gider",
+      "edit": "Gideri düzenle",
+      "formDesc": "Tedarikçi seçerseniz gider onun hesabına da işlenir.",
+      "kpi": {
+        "paid": "Bu ay ödenen",
+        "payable": "Ödenecek",
+        "overdue": "Geciken",
+        "average": "Aylık ortalama (90 gün)"
+      },
+      "budget": "Bu ayın bütçesi",
+      "budgetDesc": "Süzmek için bir gider türüne tıklayın",
+      "ofBudget": "/ {amount}",
+      "overBudget": "{amount} aşıldı",
+      "title": "Açıklama",
+      "titlePlaceholder": "Örn. Ofis kirası",
+      "supplier": "Tedarikçi",
+      "supplierOptional": "Tedarikçi (isteğe bağlı)",
+      "pickSupplier": "Tedarikçi seçin",
+      "category": "Tür",
+      "date": "Belge tarihi",
+      "dueDate": "Son ödeme",
+      "state": "Durum",
+      "amount": "Tutar",
+      "amountField": "Tutar, KDV dahil (₺)",
+      "isPaid": "Ödendi",
+      "paidAt": "Ödeme günü",
+      "paidOn": "{date} ödendi",
+      "pay": "Ödendi",
+      "paySelected": "Seçilenleri öde ({count})",
+      "remove": "Gideri sil",
+      "anyDate": "Bütün tarihler"
+    },
+    "account": {
+      "subtitle": "Müşteri ve tedarikçilerle alacak ve borç durumu",
+      "detail": "Cari hesap",
+      "new": "Yeni cari",
+      "edit": "Cariyi düzenle",
+      "formDesc": "Fatura ve giderler bu hesaba işlenir.",
+      "kpi": {
+        "receivable": "Toplam alacak",
+        "payable": "Toplam borç",
+        "net": "Net durum",
+        "overdue": "Geciken alacak"
+      },
+      "kind": {
+        "customer": "Müşteri",
+        "supplier": "Tedarikçi"
+      },
+      "kinds": {
+        "customer": "Müşteriler",
+        "supplier": "Tedarikçiler"
+      },
+      "open": "Açık hesaplar",
+      "name": "Cari",
+      "kindLabel": "Tür",
+      "lastDate": "Son hareket",
+      "overdue": "Geciken",
+      "balance": "Bakiye",
+      "side": {
+        "receivable": "Alacaklıyız",
+        "payable": "Borçluyuz",
+        "zero": "Hesap kapalı"
+      },
+      "companyName": "Şirket adı",
+      "person": "Yetkili",
+      "phoneOptional": "Telefon (isteğe bağlı)",
+      "emailOptional": "E-posta (isteğe bağlı)",
+      "nameTaken": "Bu adla bir cari zaten var",
+      "invalidPhone": "Geçerli bir telefon numarası girin",
+      "back": "Cari hesaplara dön",
+      "notFound": "Cari bulunamadı",
+      "notFoundDesc": "Adresi yanlış yazılmış olabilir.",
+      "billed": {
+        "customer": "Kesilen faturalar",
+        "supplier": "Gelen faturalar"
+      },
+      "settled": {
+        "customer": "Tahsil edilen",
+        "supplier": "Ödenen"
+      },
+      "statement": "Hesap ekstresi",
+      "print": "Ekstreyi yazdır",
+      "allTime": "Bütün hareketler",
+      "date": "Tarih",
+      "entry": "İşlem",
+      "debit": "Borç",
+      "credit": "Alacak",
+      "opening": "Devreden bakiye",
+      "totals": "Toplam",
+      "noEntries": "Bu tarihlerde hareket yok",
+      "ledger": {
+        "invoice": "Satış faturası",
+        "collection": "Tahsilat",
+        "bill": "Gider faturası",
+        "payment": "Ödeme"
+      }
+    },
+    "expenseState": {
+      "open": "Ödenecek",
+      "overdue": "Gecikti",
+      "paid": "Ödendi"
     }
   }
 }
