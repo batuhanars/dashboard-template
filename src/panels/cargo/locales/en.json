@@ -1,0 +1,132 @@
+{
+  "cargo": {
+    "title": "Cargo",
+    "nav": {
+      "overview": "Overview",
+      "shipments": "Shipments"
+    },
+    "status": {
+      "accepted": "Accepted",
+      "inTransit": "In transit",
+      "atBranch": "At branch",
+      "outForDelivery": "Out for delivery",
+      "undelivered": "Delivery failed",
+      "delivered": "Delivered",
+      "returned": "Returned"
+    },
+    "service": {
+      "standard": "Standard",
+      "express": "Express"
+    },
+    "payer": {
+      "sender": "Paid by sender",
+      "recipient": "Paid by recipient"
+    },
+    "kg": "{value} kg",
+    "reason": {
+      "notHome": "Nobody at the address",
+      "wrongAddress": "Wrong address",
+      "refused": "Refused by recipient"
+    },
+    "reasonDesc": {
+      "notHome": "Nobody was at the address. The shipment can go out for delivery again.",
+      "wrongAddress": "The address is wrong or incomplete. Call the recipient before the next attempt.",
+      "refused": "The recipient refused the shipment. It can be returned to the sender."
+    },
+    "event": {
+      "accepted": "Received from {sender} at the {branch} branch",
+      "inTransit": "Left the {branch} branch",
+      "atBranch": "Arrived at the {branch} branch",
+      "outForDelivery": "Courier: {courier}",
+      "undelivered": "Delivery failed",
+      "delivered": "Recipient: {recipient}",
+      "returned": "Returned to {sender}"
+    },
+    "action": {
+      "inTransit": "Dispatch",
+      "atBranch": "Arrived at branch",
+      "outForDelivery": "Send out for delivery",
+      "delivered": "Delivered",
+      "undelivered": "Delivery failed",
+      "returned": "Return to sender",
+      "pickCourier": "Select a courier",
+      "load": "{count} shipments"
+    },
+    "toast": {
+      "accepted": "{no} accepted",
+      "inTransit": "{no} dispatched",
+      "atBranch": "{no} arrived at the destination branch",
+      "outForDelivery": "{no} is out for delivery",
+      "undelivered": "{no} marked as delivery failed",
+      "delivered": "{no} delivered",
+      "returned": "{no} returned to sender"
+    },
+    "overview": {
+      "title": "Cargo Overview",
+      "subtitle": "Daily traffic, open shipments and delays",
+      "kpi": {
+        "accepted": "Accepted today",
+        "delivered": "Delivered today",
+        "open": "Awaiting delivery",
+        "onTime": "On time, 30 days"
+      },
+      "vsLastWeek": "vs last week",
+      "traffic": "Daily traffic",
+      "trafficDesc": "Last 14 days, excluding today",
+      "accepted": "Accepted",
+      "delivered": "Delivered",
+      "where": "Where are the shipments?",
+      "whereDesc": "Current status of undelivered shipments",
+      "shipments": "Shipments",
+      "late": "Late shipments",
+      "lateDesc": "Past their promised day: {count}",
+      "seeAll": "See all",
+      "promised": "Promised {date}",
+      "noLate": "No late shipments",
+      "routes": "Busiest routes",
+      "routesDesc": "Intercity shipments in the last 30 days"
+    },
+    "shipment": {
+      "subtitle": "All shipments from acceptance to delivery",
+      "new": "New shipment",
+      "detail": "Shipment details",
+      "back": "Shipments",
+      "no": "Tracking no",
+      "sender": "Sender",
+      "recipient": "Recipient",
+      "parcel": "Parcel",
+      "fromSender": "From: {name}",
+      "route": "To and from",
+      "status": "Status",
+      "promised": "Promised",
+      "promisedOn": "Promised {date}",
+      "price": "Price",
+      "late": "Late",
+      "anyDate": "Acceptance date",
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "branch": "Branch",
+      "service": "Service",
+      "weight": "Weight",
+      "courier": "Courier",
+      "events": "Tracking history",
+      "eventsDesc": "Most recent first",
+      "returnedDesc": "The shipment was handed back to the sender on {date}.",
+      "notFound": "Shipment not found",
+      "notFoundDesc": "The tracking number may be wrong, or the sample data was reset when the page reloaded."
+    },
+    "form": {
+      "desc": "The price and delivery day appear once both branches are selected.",
+      "from": "Origin branch",
+      "to": "Destination branch",
+      "branchPlaceholder": "Search branches",
+      "weight": "Weight (kg)",
+      "payer": "Payment",
+      "invalidPhone": "Enter a valid phone number",
+      "invalidWeight": "Enter a weight between 0 and {max} kg",
+      "quoteHint": "Select both branches to see the price",
+      "create": "Accept shipment"
+    }
+  }
+}

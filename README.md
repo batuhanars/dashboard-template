@@ -110,6 +110,14 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Masalar (dark)](docs/panel-restaurant-tables-dark.webp) | ![Masalar (light)](docs/panel-restaurant-tables-light.webp) |
 | ![Menü (dark)](docs/panel-restaurant-menu-dark.webp) | ![Menü (light)](docs/panel-restaurant-menu-light.webp) |
 
+**Paneller: Kargo**
+
+| Dark | Light |
+|------|-------|
+| ![Kargo özeti (dark)](docs/panel-cargo-dark.webp) | ![Kargo özeti (light)](docs/panel-cargo-light.webp) |
+| ![Gönderiler (dark)](docs/panel-cargo-shipments-dark.webp) | ![Gönderiler (light)](docs/panel-cargo-shipments-light.webp) |
+| ![Gönderi ayrıntısı (dark)](docs/panel-cargo-shipment-dark.webp) | ![Gönderi ayrıntısı (light)](docs/panel-cargo-shipment-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |

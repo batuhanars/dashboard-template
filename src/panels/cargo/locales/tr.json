@@ -1,0 +1,132 @@
+{
+  "cargo": {
+    "title": "Kargo",
+    "nav": {
+      "overview": "Özet",
+      "shipments": "Gönderiler"
+    },
+    "status": {
+      "accepted": "Kabul edildi",
+      "inTransit": "Yolda",
+      "atBranch": "Şubede",
+      "outForDelivery": "Dağıtımda",
+      "undelivered": "Teslim edilemedi",
+      "delivered": "Teslim edildi",
+      "returned": "İade"
+    },
+    "service": {
+      "standard": "Standart",
+      "express": "Hızlı"
+    },
+    "payer": {
+      "sender": "Gönderici ödemeli",
+      "recipient": "Alıcı ödemeli"
+    },
+    "kg": "{value} kg",
+    "reason": {
+      "notHome": "Adreste kimse yok",
+      "wrongAddress": "Adres hatalı",
+      "refused": "Alıcı kabul etmedi"
+    },
+    "reasonDesc": {
+      "notHome": "Adreste kimse bulunamadı. Gönderi yeniden dağıtıma çıkarılabilir.",
+      "wrongAddress": "Adres hatalı ya da eksik. Yeniden dağıtımdan önce alıcıyı arayın.",
+      "refused": "Alıcı gönderiyi kabul etmedi. Göndericiye iade edilebilir."
+    },
+    "event": {
+      "accepted": "{branch} şubesinde {sender} adına teslim alındı",
+      "inTransit": "{branch} şubesinden yola çıktı",
+      "atBranch": "{branch} şubesine ulaştı",
+      "outForDelivery": "Kurye: {courier}",
+      "undelivered": "Teslim edilemedi",
+      "delivered": "Alıcı: {recipient}",
+      "returned": "{sender} adına iade edildi"
+    },
+    "action": {
+      "inTransit": "Yola çıkar",
+      "atBranch": "Şubeye ulaştı",
+      "outForDelivery": "Dağıtıma çıkar",
+      "delivered": "Teslim edildi",
+      "undelivered": "Teslim edilemedi",
+      "returned": "Göndericiye iade et",
+      "pickCourier": "Kurye seçin",
+      "load": "{count} gönderi"
+    },
+    "toast": {
+      "accepted": "{no} kabul edildi",
+      "inTransit": "{no} yola çıktı",
+      "atBranch": "{no} varış şubesine ulaştı",
+      "outForDelivery": "{no} dağıtıma çıktı",
+      "undelivered": "{no} teslim edilemedi olarak işaretlendi",
+      "delivered": "{no} teslim edildi",
+      "returned": "{no} göndericiye iade edildi"
+    },
+    "overview": {
+      "title": "Kargo Özeti",
+      "subtitle": "Günlük trafik, yoldaki gönderiler ve gecikenler",
+      "kpi": {
+        "accepted": "Bugün kabul edilen",
+        "delivered": "Bugün teslim edilen",
+        "open": "Teslim bekleyen",
+        "onTime": "Zamanında teslim, 30 gün"
+      },
+      "vsLastWeek": "geçen haftaya göre",
+      "traffic": "Günlük trafik",
+      "trafficDesc": "Bugün hariç son 14 gün",
+      "accepted": "Kabul edilen",
+      "delivered": "Teslim edilen",
+      "where": "Gönderiler nerede?",
+      "whereDesc": "Teslim bekleyenlerin şu anki durumu",
+      "shipments": "Gönderi",
+      "late": "Geciken gönderiler",
+      "lateDesc": "Teslim günü geçen: {count}",
+      "seeAll": "Tümünü gör",
+      "promised": "Söz: {date}",
+      "noLate": "Geciken gönderi yok",
+      "routes": "En yoğun hatlar",
+      "routesDesc": "Son 30 günde şehirler arası gönderi"
+    },
+    "shipment": {
+      "subtitle": "Kabulden teslime bütün gönderiler",
+      "new": "Yeni gönderi",
+      "detail": "Gönderi ayrıntısı",
+      "back": "Gönderiler",
+      "no": "Takip no",
+      "sender": "Gönderici",
+      "recipient": "Alıcı",
+      "parcel": "Paket",
+      "fromSender": "Gönderici: {name}",
+      "route": "Varış ve çıkış",
+      "status": "Durum",
+      "promised": "Teslim sözü",
+      "promisedOn": "Teslim sözü {date}",
+      "price": "Ücret",
+      "late": "Geciken",
+      "anyDate": "Kabul tarihi",
+      "name": "Ad",
+      "phone": "Telefon",
+      "address": "Adres",
+      "branch": "Şube",
+      "service": "Hizmet",
+      "weight": "Ağırlık",
+      "courier": "Kurye",
+      "events": "Hareketler",
+      "eventsDesc": "En son hareket üstte",
+      "returnedDesc": "Gönderi {date} tarihinde göndericiye teslim edildi.",
+      "notFound": "Gönderi bulunamadı",
+      "notFoundDesc": "Takip numarası hatalı olabilir ya da sayfa yenilenince örnek veriler başa dönmüş olabilir."
+    },
+    "form": {
+      "desc": "Ücret ve teslim günü, şubeler seçilince hesaplanır.",
+      "from": "Çıkış şubesi",
+      "to": "Varış şubesi",
+      "branchPlaceholder": "Şube arayın",
+      "weight": "Ağırlık (kg)",
+      "payer": "Ödeme",
+      "invalidPhone": "Geçerli bir telefon numarası yazın",
+      "invalidWeight": "0 ile {max} kg arasında bir ağırlık yazın",
+      "quoteHint": "Ücret için iki şubeyi de seçin",
+      "create": "Gönderiyi kabul et"
+    }
+  }
+}
