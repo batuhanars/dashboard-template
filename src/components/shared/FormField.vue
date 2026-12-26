@@ -6,6 +6,7 @@ const props = defineProps<{
   label?: string
   type?: string
   placeholder?: string
+  inputmode?: 'text' | 'decimal' | 'numeric'
 }>()
 
 const { value, errorMessage } = useField<string>(() => props.name)
@@ -19,6 +20,7 @@ const { value, errorMessage } = useField<string>(() => props.name)
       v-model="value"
       :type="type ?? 'text'"
       :placeholder="placeholder"
+      :inputmode="inputmode"
       :class="errorMessage ? 'border-destructive focus-visible:ring-destructive' : ''"
     />
     <p v-if="errorMessage" class="text-destructive text-xs">{{ errorMessage }}</p>

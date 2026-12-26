@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { formatCurrency } from '@/lib/format'
 import { includedVat, orderSubtotal, orderTotal, type Order } from '../orders'
+import { useProductNames } from './useProductNames'
 
 const props = defineProps<{ order: Order }>()
 
+const { nameById } = useProductNames()
 const total = computed(() => orderTotal(props.order))
 </script>
 
@@ -23,7 +25,7 @@ const total = computed(() => orderTotal(props.order))
       <TableBody class="tabular-nums">
         <TableRow v-for="item in order.items" :key="item.productId">
           <TableCell class="py-3.5 pl-5 font-medium whitespace-normal">
-            {{ $t(`ecommerce.product.${item.productId}`) }}
+            {{ nameById(item.productId) }}
           </TableCell>
           <TableCell class="text-muted-foreground hidden text-right sm:table-cell">
             {{ formatCurrency(item.price) }}

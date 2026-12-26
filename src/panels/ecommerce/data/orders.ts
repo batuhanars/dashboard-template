@@ -20,7 +20,7 @@ const PAYMENTS: PaymentMethod[] = ['card', 'card', 'card', 'card', 'transfer', '
 const POPULAR = [
   'headphones', 'headphones', 'headphones', 'mouse', 'mouse', 'mouse', 'charger', 'charger',
   'charger', 'keyboard', 'keyboard', 'speaker', 'speaker', 'hub', 'hub', 'webcam', 'backpack',
-  'backpack', 'lamp', 'monitor',
+  'backpack', 'lamp', 'monitor', 'ssd', 'ssd', 'microphone', 'stand',
 ]
 
 function createItems(random: Random): Order['items'] {

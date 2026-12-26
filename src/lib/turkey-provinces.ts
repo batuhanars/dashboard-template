@@ -517,3 +517,7 @@ export const turkeyProvinces: TurkeyProvince[] = [
     path: 'M277.4 72.7l7 -.2 1.7 -.9 5.6 .4 6 -4 2 1.9 8.9 4.4 12.6 1.2 -.9 6 -2.5 3.1 -11.5 2.2 -2.6 1.9 -.2 3.6 -1.9 5 -4 3.1 -5 .5 -5.9 -2.5 -8.4 .3 -4.3 -1.5 1.1 -2.1 -1.5 -3.4 .7 -2 -.2 -2 -1.2 -4 1.8 -4 3 -2.8z',
   },
 ]
+
+const namesByPlate = new Map(turkeyProvinces.map(({ plate, name }) => [plate, name]))
+
+export const provinceName = (plate: number): string => namesByPlate.get(plate) ?? ''

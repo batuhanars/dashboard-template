@@ -3,7 +3,9 @@
     "title": "E-commerce",
     "nav": {
       "overview": "Overview",
-      "orders": "Orders"
+      "orders": "Orders",
+      "products": "Products",
+      "customers": "Customers"
     },
     "pieces": "{count} pcs",
     "overview": {
@@ -18,16 +20,18 @@
       "sales": "Sales",
       "salesDesc": "Selected period alongside the previous one. Cancellations excluded.",
       "pending": "Pending work",
-      "pendingDesc": "All open orders",
+      "pendingDesc": "Open orders and stock alerts",
       "pendingStep": {
         "new": "To prepare",
         "preparing": "To ship",
-        "shipped": "On the way"
+        "shipped": "On the way",
+        "restock": "Low on stock"
       },
       "pendingHint": {
         "new": "Newly received orders",
         "preparing": "Being packed",
-        "shipped": "Waiting to be delivered"
+        "shipped": "Waiting to be delivered",
+        "restock": "Sold-out and low products"
       },
       "map": "Sales by province",
       "mapDesc": "Click a province for details",
@@ -61,7 +65,21 @@
     "customer": {
       "email": "Email",
       "phone": "Phone",
-      "address": "Delivery address"
+      "address": "Delivery address",
+      "subtitle": "Who buys how much, and who is slipping away",
+      "detail": "Customer details",
+      "province": "Province",
+      "allProvinces": "All provinces",
+      "spent": "Total spent",
+      "last": "Last order",
+      "since": "First order: {date}",
+      "contact": "Contact",
+      "favorites": "Most bought products",
+      "spending": "Monthly spending",
+      "spendingDesc": "Last 12 months, cancellations excluded",
+      "back": "Back to customers",
+      "notFound": "Customer not found",
+      "notFoundDesc": "The record may be gone or the address may be wrong."
     },
     "order": {
       "subtitle": "Filter orders by status and date, click a number for details",
@@ -114,7 +132,51 @@
       "charger": "Fast Charger",
       "hub": "USB-C Hub",
       "backpack": "Laptop Backpack",
-      "lamp": "LED Desk Lamp"
+      "lamp": "LED Desk Lamp",
+      "microphone": "USB Microphone",
+      "ssd": "1 TB External SSD",
+      "stand": "Laptop Stand",
+      "trackpad": "Wireless Trackpad"
+    },
+    "category": {
+      "audio": "Audio",
+      "peripherals": "Peripherals",
+      "computing": "Computing",
+      "accessories": "Accessories"
+    },
+    "products": {
+      "subtitle": "Prices, stock and sales status",
+      "name": "Product",
+      "category": "Category",
+      "price": "Price",
+      "priceField": "Price (₺, VAT included)",
+      "stock": "Stock",
+      "sold": "30-day sales",
+      "low": "Low",
+      "out": "Sold out",
+      "active": "On sale",
+      "inactive": "Off sale",
+      "activeHint": "Turning this off removes the product from sale; past orders still show it.",
+      "view": {
+        "all": "All",
+        "restock": "Needs restock",
+        "inactive": "Off sale"
+      },
+      "allCategories": "All categories",
+      "add": "Add product",
+      "addHint": "A stock code is assigned on save.",
+      "edit": "Edit product",
+      "editNamed": "Edit {name}",
+      "added": "Product added",
+      "updated": "Product updated",
+      "invalidPrice": "Enter a valid price, for example 1490.50",
+      "invalidStock": "Enter a whole number"
+    },
+    "segment": {
+      "loyal": "Loyal",
+      "regular": "Regular",
+      "new": "New",
+      "inactive": "Slipping away"
     }
   }
 }

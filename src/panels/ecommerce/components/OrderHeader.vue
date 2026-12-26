@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, Check } from 'lucide-vue-next'
+import { Check } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
 import { formatDateTime } from '@/lib/format'
 import { isCancellable, nextStep, type Order } from '../orders'
@@ -9,17 +9,10 @@ import OrderStatusBadge from './OrderStatusBadge.vue'
 const props = defineProps<{ order: Order }>()
 
 const { t } = useI18n()
-const router = useRouter()
 const { confirm } = useConfirm()
 const { setStatus } = useEcommerceStore()
 
 const next = computed(() => nextStep(props.order.status))
-/** Listeden gelindiyse süzgeçli adresine, değilse sade listeye döner. */
-const listPath = computed(() => {
-  const back = router.options.history.state.back
-  const list = router.resolve({ name: 'ecommerce-orders' }).path
-  return typeof back === 'string' && back.split('?')[0] === list ? back : list
-})
 
 function advance() {
   if (!next.value) return
@@ -44,13 +37,7 @@ async function cancel() {
 
 <template>
   <header>
-    <RouterLink
-      :to="listPath"
-      class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
-    >
-      <ArrowLeft class="size-4" aria-hidden="true" />
-      {{ $t('ecommerce.order.back') }}
-    </RouterLink>
+    <BackLink to="ecommerce-orders">{{ $t('ecommerce.order.back') }}</BackLink>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
       <div>
         <div class="flex flex-wrap items-center gap-2.5">

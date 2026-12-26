@@ -1,23 +1,34 @@
 <script setup lang="ts">
-import { ChevronRight, PackageCheck, PackageOpen, Truck } from 'lucide-vue-next'
+import { ChevronRight, PackageCheck, PackageOpen, TriangleAlert, Truck } from 'lucide-vue-next'
 import { toneClass } from '@/lib/tones'
 import { statusTone } from '../orders'
+import { needsRestock } from '../products'
 import { useEcommerceStore } from '../store'
 
-const { orders } = storeToRefs(useEcommerceStore())
+const { orders, products } = storeToRefs(useEcommerceStore())
 
-const rows = computed(() =>
-  (
-    [
-      { status: 'new', icon: PackageOpen },
-      { status: 'preparing', icon: PackageCheck },
-      { status: 'shipped', icon: Truck },
-    ] as const
-  ).map((row) => ({
-    ...row,
-    count: orders.value.filter((order) => order.status === row.status).length,
+const orderRows = [
+  { key: 'new', icon: PackageOpen },
+  { key: 'preparing', icon: PackageCheck },
+  { key: 'shipped', icon: Truck },
+] as const
+
+const rows = computed(() => [
+  ...orderRows.map(({ key, icon }) => ({
+    key,
+    icon,
+    tone: statusTone[key],
+    count: orders.value.filter((order) => order.status === key).length,
+    to: { name: 'ecommerce-orders', query: { status: key } },
   })),
-)
+  {
+    key: 'restock',
+    icon: TriangleAlert,
+    tone: 'danger' as const,
+    count: products.value.filter(needsRestock).length,
+    to: { name: 'ecommerce-products', query: { view: 'restock' } },
+  },
+])
 </script>
 
 <template>
@@ -27,23 +38,23 @@ const rows = computed(() =>
     flush
   >
     <ul class="divide-y border-t">
-      <li v-for="row in rows" :key="row.status">
+      <li v-for="row in rows" :key="row.key">
         <RouterLink
-          :to="{ name: 'ecommerce-orders', query: { status: row.status } }"
-          class="hover:bg-muted/50 focus-visible:ring-ring/50 flex items-center gap-3 px-5 py-4 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset"
+          :to="row.to"
+          class="hover:bg-muted/50 focus-visible:ring-ring/50 flex items-center gap-3 px-5 py-3.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset"
         >
           <span
             class="flex size-10 shrink-0 items-center justify-center rounded-lg"
-            :class="toneClass[statusTone[row.status]]"
+            :class="toneClass[row.tone]"
           >
             <component :is="row.icon" class="size-5" />
           </span>
           <span class="min-w-0 flex-1">
             <span class="block text-sm font-medium">
-              {{ $t(`ecommerce.overview.pendingStep.${row.status}`) }}
+              {{ $t(`ecommerce.overview.pendingStep.${row.key}`) }}
             </span>
             <span class="text-muted-foreground block text-xs">
-              {{ $t(`ecommerce.overview.pendingHint.${row.status}`) }}
+              {{ $t(`ecommerce.overview.pendingHint.${row.key}`) }}
             </span>
           </span>
           <span class="text-xl font-bold tabular-nums">{{ row.count }}</span>

@@ -2,11 +2,9 @@ import { h } from 'vue'
 import type { ColumnDef } from '@tanstack/vue-table'
 import { RouterLink } from 'vue-router'
 import { formatCurrency, formatDateTime } from '@/lib/format'
-import { turkeyProvinces } from '@/lib/turkey-provinces'
+import { provinceName } from '@/lib/turkey-provinces'
 import { itemCount, orderTotal, type Order } from '../orders'
 import OrderStatusBadge from './OrderStatusBadge.vue'
-
-const provinceNames = new Map(turkeyProvinces.map(({ plate, name }) => [plate, name]))
 
 export function useOrderColumns() {
   const { t } = useI18n()
@@ -35,7 +33,7 @@ export function useOrderColumns() {
         const { name, province } = row.original.customer
         return h('div', [
           h('p', { class: 'font-medium' }, name),
-          h('p', { class: 'text-muted-foreground text-xs' }, provinceNames.get(province)),
+          h('p', { class: 'text-muted-foreground text-xs' }, provinceName(province)),
         ])
       },
     },

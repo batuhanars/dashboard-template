@@ -73,6 +73,22 @@ v-model:selected: T | null
 props: { items: { key: string; icon: Component; label: string; text: string; href?: string }[] }
 ```
 
+## BackLink — `components/shared/BackLink.vue`
+
+Detaydan listeye dönüş. `to: string` liste route adıdır; listeden gelindiyse süzgeçli adresine döner. Metin slot'ta.
+
+## useListQuery · useListRows — `composables/useListQuery.ts`
+
+```ts
+// Liste süzgeçleri adreste durur (q, page ve sayfanın kendi parametreleri)
+useListQuery(): { param(name); patch(changes); filter(name); search: Ref<string>; pageIndex: Ref<number> }
+
+// Bellekteki kayıtları sıralar ve sayfalar; karşılaştırıcı adı DataTable sütun kimliğidir
+useListRows(items, comparators, pageIndex): { sorting, pageCount, rows }
+```
+
+Süzgeç değiştiren `patch` çağrısı `page: undefined` da göndermeli. `DataTable`'a `page-index` ve `initial-filter` ver.
+
 ## TextArea — `components/shared/TextArea.vue`
 
 Çok satırlı metin alanı; `rows`, `placeholder`, `maxlength` gibi öznitelikler doğrudan geçer. `v-model: string`, `focus()` dışa açıktır.

@@ -1,5 +1,5 @@
 import { presetRange, type DateRange } from '@/lib/date-range'
-import { turkeyProvinces } from '@/lib/turkey-provinces'
+import { provinceName } from '@/lib/turkey-provinces'
 import { itemCount, orderTotal } from '../orders'
 import {
   bucketsOf,
@@ -14,13 +14,13 @@ import {
   totalSales,
 } from '../sales'
 import { useEcommerceStore } from '../store'
+import { useProductNames } from './useProductNames'
 
 const TOP_COUNT = 6
-const provinceNames = new Map(turkeyProvinces.map(({ plate, name }) => [plate, name]))
 
 /** Özet sayfası: seçili dönemin satışları ve bir önceki eşit dönemle karşılaştırması. */
 export function useSalesOverview() {
-  const { t } = useI18n()
+  const { nameById } = useProductNames()
   const { orders } = storeToRefs(useEcommerceStore())
   const range = ref<DateRange | null>(presetRange('last30'))
 
@@ -70,7 +70,7 @@ export function useSalesOverview() {
 
   const provinces = computed(() =>
     sumBy(current.value.map((order) => [order.customer.province, orderTotal(order)] as const)).map(
-      (item) => ({ ...item, name: provinceNames.get(item.id) ?? '' }),
+      (item) => ({ ...item, name: provinceName(item.id) }),
     ),
   )
   const provinceValues = computed(() =>
@@ -83,7 +83,7 @@ export function useSalesOverview() {
       ),
     )
       .slice(0, TOP_COUNT)
-      .map((item) => ({ ...item, name: t(`ecommerce.product.${item.id}`) })),
+      .map((item) => ({ ...item, name: nameById(item.id) })),
   )
   const soldItems = computed(() => current.value.reduce((sum, order) => sum + itemCount(order), 0))
 

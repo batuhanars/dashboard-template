@@ -3,7 +3,9 @@
     "title": "E-ticaret",
     "nav": {
       "overview": "Özet",
-      "orders": "Siparişler"
+      "orders": "Siparişler",
+      "products": "Ürünler",
+      "customers": "Müşteriler"
     },
     "pieces": "{count} adet",
     "overview": {
@@ -18,16 +20,18 @@
       "sales": "Satışlar",
       "salesDesc": "Seçili dönem, önceki dönemle birlikte. İptaller hariç.",
       "pending": "Bekleyen işler",
-      "pendingDesc": "Bütün açık siparişler",
+      "pendingDesc": "Açık siparişler ve stok uyarıları",
       "pendingStep": {
         "new": "Hazırlanacak",
         "preparing": "Kargoya verilecek",
-        "shipped": "Yolda"
+        "shipped": "Yolda",
+        "restock": "Stoğu azalan"
       },
       "pendingHint": {
         "new": "Yeni gelen siparişler",
         "preparing": "Paketi hazırlananlar",
-        "shipped": "Teslim edilmesi beklenenler"
+        "shipped": "Teslim edilmesi beklenenler",
+        "restock": "Tükenen ve azalan ürünler"
       },
       "map": "İllere göre satış",
       "mapDesc": "Ayrıntı için bir ile tıklayın",
@@ -61,7 +65,21 @@
     "customer": {
       "email": "E-posta",
       "phone": "Telefon",
-      "address": "Teslimat adresi"
+      "address": "Teslimat adresi",
+      "subtitle": "Kim ne kadar alışveriş yapıyor, kim uzaklaşıyor",
+      "detail": "Müşteri detayı",
+      "province": "İl",
+      "allProvinces": "Tüm iller",
+      "spent": "Toplam harcama",
+      "last": "Son sipariş",
+      "since": "İlk siparişi: {date}",
+      "contact": "İletişim",
+      "favorites": "En çok aldığı ürünler",
+      "spending": "Aylık harcama",
+      "spendingDesc": "Son 12 ay, iptaller hariç",
+      "back": "Müşterilere dön",
+      "notFound": "Müşteri bulunamadı",
+      "notFoundDesc": "Kayıt silinmiş ya da adres yanlış olabilir."
     },
     "order": {
       "subtitle": "Siparişleri duruma ve tarihe göre süzün, ayrıntı için numarasına tıklayın",
@@ -114,7 +132,51 @@
       "charger": "Hızlı Şarj Cihazı",
       "hub": "USB-C Çoğaltıcı",
       "backpack": "Laptop Sırt Çantası",
-      "lamp": "LED Masa Lambası"
+      "lamp": "LED Masa Lambası",
+      "microphone": "USB Mikrofon",
+      "ssd": "1 TB Harici SSD",
+      "stand": "Laptop Standı",
+      "trackpad": "Kablosuz Dokunmatik Yüzey"
+    },
+    "category": {
+      "audio": "Ses",
+      "peripherals": "Çevre birimi",
+      "computing": "Bilgisayar",
+      "accessories": "Aksesuar"
+    },
+    "products": {
+      "subtitle": "Fiyat, stok ve satış durumu",
+      "name": "Ürün",
+      "category": "Kategori",
+      "price": "Fiyat",
+      "priceField": "Fiyat (₺, KDV dahil)",
+      "stock": "Stok",
+      "sold": "30 günlük satış",
+      "low": "Azaldı",
+      "out": "Tükendi",
+      "active": "Satışta",
+      "inactive": "Satış dışı",
+      "activeHint": "Kapatınca ürün satıştan kalkar, eski siparişlerde görünmeye devam eder.",
+      "view": {
+        "all": "Tümü",
+        "restock": "Stok gerekli",
+        "inactive": "Satış dışı"
+      },
+      "allCategories": "Tüm kategoriler",
+      "add": "Ürün ekle",
+      "addHint": "Stok kodu kaydedince verilir.",
+      "edit": "Ürünü düzenle",
+      "editNamed": "{name} ürününü düzenle",
+      "added": "Ürün eklendi",
+      "updated": "Ürün güncellendi",
+      "invalidPrice": "Geçerli bir fiyat yazın, örneğin 1490,50",
+      "invalidStock": "Tam sayı yazın"
+    },
+    "segment": {
+      "loyal": "Sadık",
+      "regular": "Düzenli",
+      "new": "Yeni",
+      "inactive": "Uzaklaşan"
     }
   }
 }

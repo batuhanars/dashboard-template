@@ -1,25 +1,14 @@
 <script setup lang="ts">
-import { Mail, MapPin, Phone } from 'lucide-vue-next'
-import { formatCurrency, formatDate, initials } from '@/lib/format'
-import { turkeyProvinces } from '@/lib/turkey-provinces'
+import { formatCurrency, formatDate } from '@/lib/format'
 import { orderTotal, type Order } from '../orders'
 import { useEcommerceStore } from '../store'
+import CustomerContact from './CustomerContact.vue'
 
 const OTHER_COUNT = 3
 const props = defineProps<{ order: Order }>()
 
-const { t } = useI18n()
 const { orders } = storeToRefs(useEcommerceStore())
 
-const details = computed(() => {
-  const { email, phone, address, province } = props.order.customer
-  const city = turkeyProvinces.find(({ plate }) => plate === province)?.name ?? ''
-  return [
-    { key: 'email', icon: Mail, text: email, href: `mailto:${email}` },
-    { key: 'phone', icon: Phone, text: phone, href: `tel:${phone.replaceAll(' ', '')}` },
-    { key: 'address', icon: MapPin, text: `${address}, ${city}` },
-  ].map((item) => ({ ...item, label: t(`ecommerce.customer.${item.key}`) }))
-})
 const others = computed(() =>
   orders.value.filter(
     ({ no, customer }) => customer.id === props.order.customer.id && no !== props.order.no,
@@ -29,18 +18,7 @@ const others = computed(() =>
 
 <template>
   <div class="space-y-5">
-    <PanelCard :title="$t('ecommerce.order.customer')">
-      <div class="flex items-center gap-3">
-        <span
-          class="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-          aria-hidden="true"
-        >
-          {{ initials(order.customer.name) }}
-        </span>
-        <p class="min-w-0 truncate text-sm font-semibold">{{ order.customer.name }}</p>
-      </div>
-      <DetailList class="mt-4" :items="details" />
-    </PanelCard>
+    <CustomerContact :title="$t('ecommerce.order.customer')" :customer="order.customer" linked />
 
     <PanelCard
       v-if="others.length"

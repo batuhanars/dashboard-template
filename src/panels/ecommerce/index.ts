@@ -19,6 +19,16 @@ export const ecommercePanel: Panel = {
         labelKey: 'ecommerce.nav.orders',
         path: '/panels/ecommerce/orders',
       },
+      {
+        name: 'ecommerce-products',
+        labelKey: 'ecommerce.nav.products',
+        path: '/panels/ecommerce/products',
+      },
+      {
+        name: 'ecommerce-customers',
+        labelKey: 'ecommerce.nav.customers',
+        path: '/panels/ecommerce/customers',
+      },
     ],
   },
   route: {
@@ -47,6 +57,28 @@ export const ecommercePanel: Panel = {
           requiresAuth: true,
           titleKey: 'ecommerce.order.detail',
           parent: 'ecommerce-orders',
+        },
+      },
+      {
+        path: 'products',
+        name: 'ecommerce-products',
+        component: () => import('./ProductsView.vue'),
+        meta: { requiresAuth: true, titleKey: 'ecommerce.nav.products' },
+      },
+      {
+        path: 'customers',
+        name: 'ecommerce-customers',
+        component: () => import('./CustomersView.vue'),
+        meta: { requiresAuth: true, titleKey: 'ecommerce.nav.customers' },
+      },
+      {
+        path: 'customers/:id',
+        name: 'ecommerce-customer',
+        component: () => import('./CustomerView.vue'),
+        meta: {
+          requiresAuth: true,
+          titleKey: 'ecommerce.customer.detail',
+          parent: 'ecommerce-customers',
         },
       },
     ],
