@@ -7,7 +7,9 @@ const HOME = 'home'
 
 const crumbs = computed(() => {
   const names = route.matched.filter((r) => r.meta.titleKey).map((r) => String(r.name))
-  const trail = [HOME, ...names.slice(0, -1), route.meta.parent, ...names.slice(-1)].filter((name): name is string => !!name)
+  const trail = [HOME, ...names.slice(0, -1), route.meta.parent, ...names.slice(-1)].filter(
+    (name): name is string => !!name,
+  )
   const records = new Map(router.getRoutes().map((r) => [String(r.name), r]))
 
   return [...new Set(trail)].map((name) => ({

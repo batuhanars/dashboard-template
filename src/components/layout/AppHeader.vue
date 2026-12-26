@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { Menu, PanelLeftClose, PanelLeftOpen, Bell, Sun, Moon, LogOut, User, Search } from 'lucide-vue-next'
+import {
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Bell,
+  Sun,
+  Moon,
+  LogOut,
+  User,
+  Search,
+} from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
 
 const emit = defineEmits<{
@@ -42,11 +52,14 @@ function nextLocale(): void {
 </script>
 
 <template>
-  <header class="print:hidden border-border bg-card/95 backdrop-blur-sm flex h-16 shrink-0 items-center gap-3 border-b px-4">
+  <header
+    class="border-border bg-card/95 flex h-16 shrink-0 items-center gap-3 border-b px-4 backdrop-blur-sm print:hidden"
+  >
     <!-- Mobile menu trigger -->
     <button
       class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-9 items-center justify-center rounded-lg transition-colors lg:hidden"
-      :data-tip="t('layout.openMenu')" :aria-label="t('layout.openMenu')"
+      :data-tip="t('layout.openMenu')"
+      :aria-label="t('layout.openMenu')"
       @click="emit('open-mobile-menu')"
     >
       <Menu class="size-5" />
@@ -72,19 +85,20 @@ function nextLocale(): void {
     <div class="flex items-center gap-1">
       <!-- Search bar -->
       <div class="relative hidden items-center sm:flex">
-        <Search class="pointer-events-none absolute left-2.5 size-3.5 text-muted-foreground" />
+        <Search class="text-muted-foreground pointer-events-none absolute left-2.5 size-3.5" />
         <input
           v-model="searchQuery"
           type="text"
           :placeholder="t('common.search')"
-          class="border-border bg-muted/40 placeholder:text-muted-foreground/60 focus:ring-ring h-8 w-40 rounded-lg border pl-8 pr-3 text-sm transition-all outline-none focus:w-52 focus:ring-1"
+          class="border-border bg-muted/40 placeholder:text-muted-foreground/60 focus:ring-ring h-8 w-40 rounded-lg border pr-3 pl-8 text-sm transition-all outline-none focus:w-52 focus:ring-1"
         />
       </div>
 
       <!-- Notifications -->
       <button
         class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-9 items-center justify-center rounded-lg transition-colors"
-        :data-tip="t('layout.notifications.title')" :aria-label="t('layout.notifications.title')"
+        :data-tip="t('layout.notifications.title')"
+        :aria-label="t('layout.notifications.title')"
         @click="notificationsOpen = true"
       >
         <Bell class="size-5" />
@@ -93,7 +107,8 @@ function nextLocale(): void {
       <!-- Theme toggle -->
       <button
         class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-9 items-center justify-center rounded-lg transition-colors"
-        :data-tip="t('theme.toggle')" :aria-label="t('theme.toggle')"
+        :data-tip="t('theme.toggle')"
+        :aria-label="t('theme.toggle')"
         @click="toggleTheme"
       >
         <Sun v-if="isDark" class="size-5" />
@@ -103,7 +118,8 @@ function nextLocale(): void {
       <!-- Locale toggle -->
       <button
         class="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-semibold transition-colors"
-        :data-tip="t('locale.toggle')" :aria-label="t('locale.toggle')"
+        :data-tip="t('locale.toggle')"
+        :aria-label="t('locale.toggle')"
         @click="nextLocale"
       >
         {{ locale.toUpperCase() }}

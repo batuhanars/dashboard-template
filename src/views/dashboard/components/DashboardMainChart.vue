@@ -72,9 +72,14 @@ const chartOptions = computed(
 </script>
 
 <template>
-  <PanelCard :title="$t('dashboard.chart.performance')" :subtitle="$t('dashboard.chart.performanceDesc')">
+  <PanelCard
+    :title="$t('dashboard.chart.performance')"
+    :subtitle="$t('dashboard.chart.performanceDesc')"
+  >
     <template #actions>
-      <div class="bg-muted flex max-w-full items-center gap-0.5 overflow-x-auto [scrollbar-width:none] rounded-lg p-1">
+      <div
+        class="bg-muted flex max-w-full [scrollbar-width:none] items-center gap-0.5 overflow-x-auto rounded-lg p-1"
+      >
         <button
           v-for="metric in summary.metrics"
           :key="metric.key"

@@ -23,7 +23,16 @@ const props = defineProps<{
       </div>
       <slot name="actions" />
     </header>
-    <div :class="cn('min-w-0 flex-1', !props.flush && 'px-5 pb-5', !props.title && !props.flush && 'pt-5', props.contentClass)">
+    <div
+      :class="
+        cn(
+          'min-w-0 flex-1',
+          !props.flush && 'px-5 pb-5',
+          !props.title && !props.flush && 'pt-5',
+          props.contentClass,
+        )
+      "
+    >
       <slot />
     </div>
   </section>

@@ -37,5 +37,15 @@ export function useDashboardSummary() {
     { immediate: true },
   )
 
-  return { range, customRange, data, isPending, isError, isPlaceholderData, refetch, viewKey, viewRange }
+  return {
+    range,
+    customRange,
+    data,
+    isPending,
+    isError,
+    isPlaceholderData,
+    refetch,
+    viewKey,
+    viewRange,
+  }
 }
