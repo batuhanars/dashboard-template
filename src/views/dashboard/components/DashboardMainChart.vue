@@ -78,15 +78,16 @@ const chartOptions = computed(
   >
     <template #actions>
       <div
-        class="bg-muted flex max-w-full [scrollbar-width:none] items-center gap-0.5 overflow-x-auto rounded-lg p-1"
+        class="bg-muted relative flex max-w-full [scrollbar-width:none] items-center gap-0.5 overflow-x-auto rounded-lg p-1"
       >
+        <ActiveIndicator />
         <button
           v-for="metric in summary.metrics"
           :key="metric.key"
-          class="shrink-0 rounded-md px-3 py-1 text-xs font-medium transition-colors"
+          class="relative shrink-0 rounded-md px-3 py-1 text-xs font-medium transition-colors"
           :class="
             activeKey === metric.key
-              ? 'bg-card text-foreground shadow-xs'
+              ? 'text-foreground'
               : 'text-muted-foreground hover:text-foreground'
           "
           :aria-pressed="activeKey === metric.key"

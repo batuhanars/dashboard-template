@@ -43,11 +43,17 @@ const tabs = computed(() =>
               :aria-label="$t('projects.list.search')"
             />
           </div>
-          <div class="ml-auto flex gap-1" role="group" :aria-label="$t('projects.list.view')">
+          <div
+            class="relative ml-auto flex gap-1"
+            role="group"
+            :aria-label="$t('projects.list.view')"
+          >
+            <ActiveIndicator class="bg-secondary dark:bg-secondary border-0 shadow-none" />
             <Button
               v-for="item in VIEWS"
               :key="item"
-              :variant="view === item ? 'secondary' : 'ghost'"
+              variant="ghost"
+              class="relative"
               :aria-pressed="view === item"
               :aria-label="$t(`projects.list.${item}`)"
               @click="view = item"

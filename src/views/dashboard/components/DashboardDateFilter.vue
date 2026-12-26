@@ -189,28 +189,27 @@ function selectPreset(value: DashboardRange) {
   <div ref="pickerRef" class="relative">
     <!-- Segmented control -->
     <div
-      class="bg-card inline-flex max-w-full [scrollbar-width:none] items-center gap-0.5 overflow-x-auto rounded-lg border p-1 shadow-xs"
+      class="bg-card relative inline-flex max-w-full [scrollbar-width:none] items-center gap-0.5 overflow-x-auto rounded-lg border p-1 shadow-xs"
     >
+      <ActiveIndicator class="bg-primary/10 dark:bg-primary/10 border-0 shadow-none" />
       <button
         v-for="opt in presets"
         :key="opt.value"
-        class="shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-150"
+        class="relative shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-150"
         :class="
-          modelValue === opt.value
-            ? 'bg-primary/10 text-primary'
-            : 'text-muted-foreground hover:text-foreground'
+          modelValue === opt.value ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
         "
+        :aria-pressed="modelValue === opt.value"
         @click="selectPreset(opt.value)"
       >
         {{ t(opt.labelKey) }}
       </button>
       <button
-        class="inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-150"
+        class="relative inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-150"
         :class="
-          modelValue === 'custom'
-            ? 'bg-primary/10 text-primary'
-            : 'text-muted-foreground hover:text-foreground'
+          modelValue === 'custom' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
         "
+        :aria-pressed="modelValue === 'custom'"
         @click="showPicker = !showPicker"
       >
         <CalendarDays class="size-3 shrink-0" />

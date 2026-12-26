@@ -32,10 +32,6 @@ export const useUiStore = defineStore('ui', () => {
     theme.value = value
   }
 
-  function toggleTheme(): void {
-    theme.value = theme.value === 'dark' ? 'light' : 'dark'
-  }
-
   function setLocale(value: Locale): void {
     locale.value = value
     i18n.global.locale.value = value
@@ -55,7 +51,6 @@ export const useUiStore = defineStore('ui', () => {
     sidebarCollapsed,
     isDark,
     setTheme,
-    toggleTheme,
     setLocale,
     toggleSidebar,
     setSidebarCollapsed,

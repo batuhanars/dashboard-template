@@ -31,6 +31,14 @@ defineEmits<{
 
 **Telefon (640 px altı):** satırlar `DataTableCards` ile karta dönüşür, ek kod gerekmez. İlk sütun kartın başlığı, `actions` kimlikli sütun sağ üst köşesi, kalanlar "ad: değer" satırları olur. Bu yüzden kaydı tanıtan sütunu başa koy, işlem sütununa `actions` adını ver, hücrelere sabit genişlik verme (`sm:min-w-…` kullan).
 
+## ActiveIndicator — `components/shared/ActiveIndicator.vue`
+
+Seçili sekmenin arkasında kayan zemin. `TabsList` (dolayısıyla `FolderTabs`) ve `SegmentedControl` içinde hazır gelir. Yeni bir seçicide `relative` kabın ilk çocuğu yap; öğeler `relative` olmalı ve `data-state="active"`, `data-state="checked"` ya da `aria-pressed="true"` taşımalı. Zemin rengi `class` ile değişir.
+
+## Tema geçişi — `composables/useTheme.ts`
+
+Tema düğmesine `@click="toggle"` bağla: yeni tema düğmeden başlayan bir daireyle açılır. Başka yerden `set(value, origin)` çağır. Temayı doğrudan store'dan değiştirme, geçiş çalışmaz. Hareketi azaltan kullanıcıda ve desteklemeyen tarayıcıda tema anında değişir.
+
 ## FolderTabs — `components/shared/FolderTabs.vue`
 
 Klasör görünümlü sekmeler: sekme şeridi alttaki kart veya tabloyla tek parça durur.

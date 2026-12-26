@@ -14,16 +14,15 @@ const selected = defineModel<number | null>('selected', { required: true })
 <template>
   <PanelCard :title="$t('uiKit.maps.provinces')" :subtitle="$t('uiKit.maps.provincesDesc')">
     <template #actions>
-      <div class="bg-muted flex items-center gap-0.5 rounded-lg p-1">
+      <div class="bg-muted relative flex items-center gap-0.5 rounded-lg p-1">
+        <ActiveIndicator />
         <button
           v-for="item in PROVINCE_METRICS"
           :key="item"
           type="button"
-          class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
+          class="relative rounded-md px-3 py-1 text-xs font-medium transition-colors"
           :class="
-            metric === item
-              ? 'bg-card text-foreground shadow-xs'
-              : 'text-muted-foreground hover:text-foreground'
+            metric === item ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
           "
           :aria-pressed="metric === item"
           @click="metric = item"

@@ -36,17 +36,14 @@ const view = defineModel<CalendarView>('view', { required: true })
     </h2>
     <div class="flex flex-wrap items-center gap-2">
       <slot />
-      <div class="bg-muted flex items-center gap-0.5 rounded-lg p-0.75">
+      <div class="bg-muted relative flex items-center gap-0.5 rounded-lg p-0.75">
+        <ActiveIndicator />
         <button
           v-for="item in CALENDAR_VIEWS"
           :key="item"
           type="button"
-          class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
-          :class="
-            view === item
-              ? 'bg-card text-foreground shadow-xs'
-              : 'text-muted-foreground hover:text-foreground'
-          "
+          class="relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+          :class="view === item ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'"
           :aria-pressed="view === item"
           @click="view = item"
         >

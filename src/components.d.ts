@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AccordionList: typeof import('./components/shared/AccordionList.vue')['default']
+    ActiveIndicator: typeof import('./components/shared/ActiveIndicator.vue')['default']
     AlertBanner: typeof import('./components/shared/AlertBanner.vue')['default']
     AlertDialog: typeof import('./components/ui/alert-dialog/AlertDialog.vue')['default']
     AlertDialogAction: typeof import('./components/ui/alert-dialog/AlertDialogAction.vue')['default']
