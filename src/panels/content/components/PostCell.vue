@@ -10,7 +10,7 @@ const cover = computed(() => store.findMedia(props.post.coverId))
 </script>
 
 <template>
-  <div class="flex min-w-64 items-center gap-3">
+  <div class="flex items-center gap-3 sm:min-w-64">
     <img
       v-if="cover"
       :src="cover.src"

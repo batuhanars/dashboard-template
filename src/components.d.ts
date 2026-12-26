@@ -65,6 +65,7 @@ declare module 'vue' {
     ContextMenu: typeof import('./components/shared/ContextMenu.vue')['default']
     CopyButton: typeof import('./components/controls/CopyButton.vue')['default']
     DataTable: typeof import('./components/shared/DataTable.vue')['default']
+    DataTableCards: typeof import('./components/shared/DataTableCards.vue')['default']
     DatePicker: typeof import('./components/shared/DatePicker.vue')['default']
     DateRangePicker: typeof import('./components/shared/DateRangePicker.vue')['default']
     DetailList: typeof import('./components/shared/DetailList.vue')['default']

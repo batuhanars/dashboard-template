@@ -67,6 +67,12 @@
       "desc": "If you leave this page, your changes will be lost.",
       "leave": "Leave without saving",
       "stay": "Stay on page"
+    },
+    "sort": {
+      "label": "Sort by",
+      "none": "Default order",
+      "asc": "Ascending, reverse",
+      "desc": "Descending, reverse"
     }
   },
   "picker": {

@@ -67,6 +67,12 @@
       "desc": "Sayfadan çıkarsanız yaptığınız değişiklikler kaybolur.",
       "leave": "Kaydetmeden çık",
       "stay": "Sayfada kal"
+    },
+    "sort": {
+      "label": "Sırala",
+      "none": "Varsayılan sıra",
+      "asc": "Artan sırada, çevir",
+      "desc": "Azalan sırada, çevir"
     }
   },
   "picker": {

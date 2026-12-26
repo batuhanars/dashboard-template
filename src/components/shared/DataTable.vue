@@ -163,6 +163,12 @@ const table = useVueTable<TData>({
   },
 })
 
+/** Telefonda tablo yana kaydırılmaz, satırlar karta dönüşür. */
+const isPhone = useMediaQuery('(max-width: 639px)')
+const hasCards = computed(
+  () => isPhone.value && !props.loading && table.getRowModel().rows.length > 0,
+)
+
 const SKELETON_ROWS = 6
 
 const currentPage = computed(() => pagination.value.pageIndex + 1)
@@ -193,7 +199,7 @@ function nextPage() {
   <div class="bg-card overflow-hidden rounded-xl border shadow-xs">
     <!-- Top bar: arama + ek araçlar (slot) -->
     <div class="border-border/40 flex flex-wrap items-center gap-2 border-b px-4 py-3">
-      <div class="relative">
+      <div class="relative w-full sm:w-auto">
         <Search
           class="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2"
         />
@@ -201,16 +207,18 @@ function nextPage() {
           v-model="searchInput"
           type="text"
           :placeholder="t('common.search')"
-          class="border-border/50 bg-background/70 placeholder:text-muted-foreground/60 focus:ring-ring h-8 w-48 rounded-lg border pr-3 pl-8 text-sm transition-all outline-none focus:w-60 focus:ring-1"
+          class="border-border/50 bg-background/70 placeholder:text-muted-foreground/60 focus:ring-ring h-9 w-full rounded-lg border pr-3 pl-8 text-sm transition-all outline-none focus:ring-1 sm:h-8 sm:w-48 sm:focus:w-60"
         />
       </div>
       <slot name="toolbar" />
     </div>
 
     <!-- Tablo -->
-    <div class="overflow-x-auto">
+    <DataTableCards v-if="hasCards" :table="table" />
+    <div v-else class="overflow-x-auto">
       <Table>
-        <TableHeader>
+        <!-- Telefonda tablo yalnızca boşken ya da yüklenirken çizilir; boşken başlık gereksizdir -->
+        <TableHeader v-if="!isPhone || loading">
           <TableRow
             v-for="headerGroup in table.getHeaderGroups()"
             :key="headerGroup.id"

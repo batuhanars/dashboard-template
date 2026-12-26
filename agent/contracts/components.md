@@ -29,6 +29,8 @@ defineEmits<{
 
 **Sözleşme:** Sorting, pagination, global filter **server-side/manual** modda çalışır (mock `users.list` parametre alır). Yani DataTable state değiştiğinde emit eder, veriyi kendisi filtrelemez; parent vue-query ile yeniden çeker. Row selection bulk action'ları besler.
 
+**Telefon (640 px altı):** satırlar `DataTableCards` ile karta dönüşür, ek kod gerekmez. İlk sütun kartın başlığı, `actions` kimlikli sütun sağ üst köşesi, kalanlar "ad: değer" satırları olur. Bu yüzden kaydı tanıtan sütunu başa koy, işlem sütununa `actions` adını ver, hücrelere sabit genişlik verme (`sm:min-w-…` kullan).
+
 ## FolderTabs — `components/shared/FolderTabs.vue`
 
 Klasör görünümlü sekmeler: sekme şeridi alttaki kart veya tabloyla tek parça durur.

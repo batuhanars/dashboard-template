@@ -18,6 +18,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **UI Kit** — `/ui-kit` altında bileşenlerden kurulan hazır bölümler: grafik, süreç ve akış (Gantt, dönüşüm hunisi, doluluk tablosu), tablo, form, içerik editörü, hazır kart, takvim, Türkiye il haritası, mesajlaşma, gelen kutusu ve Kanban panosu
 - **İpucu** — herhangi bir öğeye `data-tip="Metin"` yazmak yeter; yönü `data-tip-side` ile seçilir
 - **Animasyonlu veriler** — sayılar ve grafikler açılışta ve filtre değişiminde baştan oynar (`prefers-reduced-motion` desteklenir)
+- **Telefonda kart görünümü** — `DataTable` küçük ekranda her satırı karta çevirir; sıralama ve seçim orada da çalışır
 - **Type-safe** — TypeScript strict, Zod şemaları, VeeValidate form validasyonu
 
 ## Stack
