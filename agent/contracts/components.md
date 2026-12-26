@@ -39,6 +39,15 @@ Seçili sekmenin arkasında kayan zemin. `TabsList` (dolayısıyla `FolderTabs`)
 
 Tema düğmesine `@click="toggle"` bağla: yeni tema düğmeden başlayan bir daireyle açılır. Başka yerden `set(value, origin)` çağır. Temayı doğrudan store'dan değiştirme, geçiş çalışmaz. Hareketi azaltan kullanıcıda ve desteklemeyen tarayıcıda tema anında değişir.
 
+## Çerçeve varyantları — `lib/layout-variants.ts`
+
+`classic` · `dark` (koyu menü) · `floating` (yüzen panel). Seçim `useUiStore().layout` içindedir. Yalnızca `DashboardLayout`, `AppHeader` ve `AppSidebar` farklılaşır; sayfa kodu varyanta bakmaz.
+
+- Projenin varsayılanı: `DEFAULT_LAYOUT`. Kullanıcı seçemesin istenirse `AppHeader` içindeki `LayoutMenu` ve `SettingsAppearance` içindeki çerçeve bölümü silinir.
+- `floating:` sınıf öneki yalnızca masaüstünde ve yüzen panelde çalışır. Çerçeve renkleri `--shell` ve `.on-shell` ile `style.css` içindedir.
+- Ekran boyuna göre yükseklik hesaplayan sayfa `var(--shell-inset)` değerini de düşer (bkz. `UiKitMessagesView`).
+- Menüde seçili öğenin zemini `bg-sidebar-active`.
+
 ## FolderTabs — `components/shared/FolderTabs.vue`
 
 Klasör görünümlü sekmeler: sekme şeridi alttaki kart veya tabloyla tek parça durur.

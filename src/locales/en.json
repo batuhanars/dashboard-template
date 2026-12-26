@@ -167,6 +167,15 @@
     "user": {
       "profile": "Profile",
       "logout": "Sign Out"
+    },
+    "variant": {
+      "title": "Layout",
+      "classic": "Classic",
+      "classicDesc": "Light menu and top bar",
+      "dark": "Dark menu",
+      "darkDesc": "Menu stays dark in every theme",
+      "floating": "Floating panel",
+      "floatingDesc": "Content sits on a gray base"
     }
   },
   "dashboard": {
@@ -315,11 +324,13 @@
     },
     "appearance": {
       "title": "Appearance",
-      "subtitle": "Manage your theme and language preferences",
+      "subtitle": "Manage your theme, layout and language preferences",
       "theme": "Theme",
       "themeDesc": "Choose between light and dark theme",
       "locale": "Language",
-      "localeDesc": "Select the interface language"
+      "localeDesc": "Select the interface language",
+      "layout": "Layout",
+      "layoutDesc": "Choose how the menu and content area are arranged"
     },
     "notifications": {
       "title": "Notifications",

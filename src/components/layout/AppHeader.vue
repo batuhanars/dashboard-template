@@ -53,7 +53,7 @@ function nextLocale(): void {
 
 <template>
   <header
-    class="border-border bg-card/95 flex h-16 shrink-0 items-center gap-3 border-b px-4 backdrop-blur-sm print:hidden"
+    class="on-shell border-border bg-card/95 floating:border-transparent floating:bg-transparent floating:backdrop-blur-none flex h-16 shrink-0 items-center gap-3 border-b px-4 backdrop-blur-sm print:hidden"
   >
     <!-- Mobile menu trigger -->
     <button
@@ -114,6 +114,8 @@ function nextLocale(): void {
         <Sun v-if="isDark" class="size-5" />
         <Moon v-else class="size-5" />
       </button>
+
+      <LayoutMenu />
 
       <!-- Locale toggle -->
       <button

@@ -12,7 +12,18 @@
   }
 }
 
+/* Yüzen panel çerçevesi yalnızca masaüstünde uygulanır; telefonda klasik düzen kalır */
+@custom-variant floating {
+  @media screen and (min-width: 64rem) {
+    :root[data-layout='floating'] & {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
+  --color-shell: var(--shell);
+  --color-sidebar-active: var(--sidebar-active);
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -97,7 +108,10 @@
   --chart-muted: #a1a1aa;
   --chart-grid: #ececf0;
   --chart-tick: #666670;
+  --shell: oklch(0.957 0.003 264);
+  --shell-inset: 0px;
   --sidebar: oklch(1 0 0);
+  --sidebar-active: color-mix(in oklab, var(--primary) 10%, transparent);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
   --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -143,7 +157,9 @@
     --chart-muted: #71717a;
     --chart-grid: #2a2a2f;
     --chart-tick: #a1a1aa;
+    --shell: #18181b;
     --sidebar: #131316;
+    --sidebar-active: color-mix(in oklab, var(--primary) 10%, transparent);
     --sidebar-foreground: oklch(0.985 0 0);
     --sidebar-primary: #5b93f7;
     --sidebar-primary-foreground: oklch(0.16 0.02 264);
@@ -151,6 +167,30 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: #5b93f7;
+  }
+}
+
+/* Koyu temada da klasikten ayrılsın diye sayfa zemininden koyudur */
+.dark.sidebar-dark {
+  --sidebar: #0f0f12;
+}
+:root.dark .dark.sidebar-dark {
+  --sidebar: #000;
+}
+
+@media screen and (min-width: 64rem) {
+  :root[data-layout='floating'] {
+    /* Panelin altındaki boşluk ve kenarlıkları; ekran boyuna göre ölçülen içerik bunu düşer */
+    --shell-inset: 0.625rem;
+  }
+  /* Gri zeminde kart rengi öne çıkar, üzerine gelme ve ikincil yazı bir ton koyulaşır */
+  :root[data-layout='floating']:not(.dark) .on-shell {
+    --muted: var(--card);
+    --muted-foreground: oklch(0.5 0.016 285.938);
+    --accent: oklch(0.905 0.004 264);
+    --sidebar-accent: oklch(0.905 0.004 264);
+    --sidebar-border: oklch(0.87 0.005 264);
+    --sidebar-active: var(--card);
   }
 }
 
@@ -162,6 +202,27 @@
     @apply bg-background text-foreground;
   }
 }
+/* İnce kaydırma çubuğu: yeri hep ayrılır (içerik kaymaz), üzerine gelince ya da odakta görünür */
+@utility scrollbar-slim {
+  --scrollbar-thumb: transparent;
+  scrollbar-gutter: stable;
+  &:hover,
+  &:focus-within {
+    --scrollbar-thumb: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  }
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: var(--scrollbar-thumb);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
 /* Küsuratlı genişlikte Chart.js ilk çizimin ardından yeniden boyutlanır ve açılış
    animasyonunu iptal eder. Tam piksel genişlik bunu önler. */
 @utility chart-frame {

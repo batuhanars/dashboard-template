@@ -167,6 +167,15 @@
     "user": {
       "profile": "Profil",
       "logout": "Çıkış Yap"
+    },
+    "variant": {
+      "title": "Çerçeve",
+      "classic": "Klasik",
+      "classicDesc": "Açık menü ve üst çubuk",
+      "dark": "Koyu menü",
+      "darkDesc": "Menü her temada koyu",
+      "floating": "Yüzen panel",
+      "floatingDesc": "İçerik gri zeminin üstünde"
     }
   },
   "dashboard": {
@@ -315,11 +324,13 @@
     },
     "appearance": {
       "title": "Görünüm",
-      "subtitle": "Tema ve dil tercihlerinizi yönetin",
+      "subtitle": "Tema, çerçeve ve dil tercihlerinizi yönetin",
       "theme": "Tema",
       "themeDesc": "Açık veya koyu tema seçin",
       "locale": "Dil",
-      "localeDesc": "Arayüz dilini seçin"
+      "localeDesc": "Arayüz dilini seçin",
+      "layout": "Çerçeve",
+      "layoutDesc": "Menünün ve içerik alanının düzenini seçin"
     },
     "notifications": {
       "title": "Bildirimler",

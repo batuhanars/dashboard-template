@@ -112,6 +112,8 @@ declare module 'vue' {
     KanbanToolbar: typeof import('./components/kanban/KanbanToolbar.vue')['default']
     KeyCap: typeof import('./components/shared/KeyCap.vue')['default']
     Label: typeof import('./components/ui/label/Label.vue')['default']
+    LayoutMenu: typeof import('./components/layout/LayoutMenu.vue')['default']
+    LayoutThumb: typeof import('./components/layout/LayoutThumb.vue')['default']
     LineItemsEditor: typeof import('./components/document/LineItemsEditor.vue')['default']
     LoadGrid: typeof import('./components/shared/LoadGrid.vue')['default']
     ModalDialog: typeof import('./components/shared/ModalDialog.vue')['default']

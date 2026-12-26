@@ -10,6 +10,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 
 - **Mock API** — `VITE_USE_MOCKS=true` ile hiçbir backend olmadan tam çalışan demo
 - **Dark mode** — ilk render'da flicker yok (inline script, localStorage tabanlı)
+- **Üç çerçeve** — klasik, koyu menü ve yüzen panel; üst çubuktan ya da Ayarlar > Görünüm'den değişir. Projenin varsayılanı `src/lib/layout-variants.ts` içindeki `DEFAULT_LAYOUT`
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail

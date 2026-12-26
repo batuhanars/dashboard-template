@@ -19,7 +19,7 @@ if (isWide.value) page.open(visible.value[0]?.id ?? null)
   <UiKitPage :title="$t('nav.uiKitMessages')" :description="$t('uiKit.messages.description')">
     <PanelCard
       flush
-      content-class="grid h-[calc(100dvh-12.25rem)] flex-none min-h-[30rem] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-xl lg:grid-cols-[20rem_minmax(0,1fr)]"
+      content-class="grid h-[calc(100dvh-12.25rem-var(--shell-inset))] flex-none min-h-[30rem] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-xl lg:grid-cols-[20rem_minmax(0,1fr)]"
     >
       <MessagesList
         v-model:search="search"

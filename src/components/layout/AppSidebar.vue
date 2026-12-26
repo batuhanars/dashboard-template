@@ -53,13 +53,14 @@ watch(
 <template>
   <div
     :class="[
-      'border-sidebar-border bg-sidebar flex flex-col border-r transition-all duration-300',
+      'on-shell border-sidebar-border bg-sidebar floating:border-transparent floating:bg-transparent flex flex-col border-r transition-all duration-300',
+      ui.layout === 'dark' && 'dark sidebar-dark',
       sidebarCollapsed ? 'w-16' : 'w-60',
     ]"
   >
     <!-- Logo -->
     <div
-      class="border-sidebar-border flex h-16 shrink-0 items-center border-b px-3"
+      class="border-sidebar-border floating:border-transparent flex h-16 shrink-0 items-center border-b px-3"
       :class="sidebarCollapsed ? 'justify-center' : 'gap-2.5'"
     >
       <div
@@ -76,7 +77,8 @@ watch(
     </div>
 
     <!-- Nav -->
-    <nav class="flex-1 overflow-y-auto p-2">
+    <!-- Çubuk (4 px) iki yanındaki 3 px boşlukla sol kenar kadar yer tutar, menü ortada kalır -->
+    <nav class="scrollbar-slim mr-[3px] flex-1 overflow-y-auto py-2 pr-[3px] pl-2.5">
       <div v-for="(group, gi) in navGroups" :key="gi" :class="gi > 0 ? 'mt-4' : ''">
         <!-- Group header (expanded sidebar only) -->
         <p
@@ -104,7 +106,7 @@ watch(
                   :class="[
                     'flex w-full items-center justify-center rounded-lg p-2 transition-all duration-150',
                     isGroupActive(item)
-                      ? 'bg-primary/10 text-primary'
+                      ? 'bg-sidebar-active text-primary'
                       : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                   ]"
                   @click="openFromCollapsed(item.name)"
@@ -119,7 +121,7 @@ watch(
                   :class="[
                     'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150',
                     isGroupActive(item)
-                      ? 'bg-primary/10 text-primary font-semibold'
+                      ? 'bg-sidebar-active text-primary font-semibold'
                       : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                   ]"
                   :aria-expanded="isExpanded(item.name)"
@@ -166,7 +168,7 @@ watch(
                   :class="[
                     'flex items-center justify-center rounded-lg p-2 transition-all duration-150',
                     isActive(item.name)
-                      ? 'bg-primary/10 text-primary'
+                      ? 'bg-sidebar-active text-primary'
                       : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                   ]"
                 >
@@ -181,7 +183,7 @@ watch(
                 :class="[
                   'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150',
                   isActive(item.name)
-                    ? 'bg-primary/10 text-primary font-semibold'
+                    ? 'bg-sidebar-active text-primary font-semibold'
                     : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                 ]"
               >

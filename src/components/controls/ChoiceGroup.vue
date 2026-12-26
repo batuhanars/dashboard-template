@@ -2,7 +2,10 @@
 import type { Component } from 'vue'
 import { RadioGroupIndicator, RadioGroupItem, RadioGroupRoot } from 'reka-ui'
 
-/** Seçeneklerin hepsi görünür, biri seçilir. `cards` ile her seçenek kart olur. */
+/**
+ * Seçeneklerin hepsi görünür, biri seçilir. `cards` ile her seçenek kart olur; `#media` yuvası
+ * kartın üstüne görsel koyar.
+ */
 defineProps<{
   items: readonly {
     value: T
@@ -34,9 +37,11 @@ const model = defineModel<T | null>({ required: true })
       :class="[
         cards &&
           'has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5 hover:bg-muted/40 rounded-lg border p-3.5 transition-colors',
+        $slots.media && 'flex-wrap',
         cards && invalid && 'border-destructive',
       ]"
     >
+      <span v-if="$slots.media" class="basis-full"><slot name="media" :item="item" /></span>
       <RadioGroupItem
         :value="item.value"
         :disabled="item.disabled"
