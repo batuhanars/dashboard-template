@@ -48,6 +48,7 @@ export const navGroups: NavGroup[] = [
           { name: 'ui-kit-widgets', labelKey: 'nav.uiKitWidgets', path: '/ui-kit/widgets' },
           { name: 'ui-kit-calendar', labelKey: 'nav.uiKitCalendar', path: '/ui-kit/calendar' },
           { name: 'ui-kit-maps', labelKey: 'nav.uiKitMaps', path: '/ui-kit/maps' },
+          { name: 'ui-kit-messages', labelKey: 'nav.uiKitMessages', path: '/ui-kit/messages' },
         ],
       },
     ],

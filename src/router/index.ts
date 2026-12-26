@@ -82,6 +82,12 @@ const router = createRouter({
               component: () => import('@/views/ui-kit/UiKitMapsView.vue'),
               meta: { requiresAuth: true, titleKey: 'nav.uiKitMaps' },
             },
+            {
+              path: 'messages',
+              name: 'ui-kit-messages',
+              component: () => import('@/views/ui-kit/UiKitMessagesView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.uiKitMessages' },
+            },
           ],
         },
       ],

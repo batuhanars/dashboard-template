@@ -23,7 +23,8 @@
     "nextPage": "Next page",
     "retry": "Try again",
     "close": "Close",
-    "noData": "No data"
+    "noData": "No data",
+    "yesterday": "Yesterday"
   },
   "picker": {
     "clear": "Clear",
@@ -59,7 +60,8 @@
     "uiKitForms": "Buttons & Forms",
     "uiKitWidgets": "Widgets",
     "uiKitCalendar": "Calendar",
-    "uiKitMaps": "Maps"
+    "uiKitMaps": "Maps",
+    "uiKitMessages": "Messages"
   },
   "auth": {
     "login": {
@@ -630,6 +632,44 @@
         "measurement": "Site survey",
         "delivery": "Prepare delivery",
         "subscription": "Renew subscription"
+      }
+    },
+    "messages": {
+      "description": "Contact list, conversation and reply box. Send a message to get a sample reply.",
+      "search": "Search people or messages",
+      "unread": "Unread",
+      "online": "Online",
+      "offline": "Offline",
+      "today": "Today",
+      "typing": "typing…",
+      "draft": "Draft:",
+      "you": "You:",
+      "seen": "Seen",
+      "sent": "Sent",
+      "newBelow": "New message",
+      "placeholder": "Write a message",
+      "send": "Send",
+      "pick": "Pick a conversation",
+      "thread": "Conversation with {name}",
+      "sample": {
+        "elif1": "Hi, I’ve put together a draft for the new proposal.",
+        "elif2": "Great, I’ll take a look today.",
+        "elif3": "The client asked for two changes: delivery date and payment plan.",
+        "elif4": "Can we move the date to the 12th?",
+        "elif5": "The 12th works. We can split the payment in two.",
+        "elif6": "Perfect, I’ll update it and send it over.",
+        "mert1": "Is the final report ready?",
+        "mert2": "Yes, I added the charts too.",
+        "mert3": "Once you approve it, I’ll send it to the team.",
+        "zeynep1": "Shall we move the meeting to Thursday?",
+        "zeynep2": "Thursday at 2 pm works for me.",
+        "can1": "We received the invoice, thank you.",
+        "can2": "You’re welcome, have a good day.",
+        "selin1": "Is the login issue fixed?",
+        "selin2": "Yes, we shipped it today.",
+        "reply1": "Got it, noted.",
+        "reply2": "Thanks! I’ll get back to you shortly.",
+        "reply3": "Works for me, let’s go ahead."
       }
     },
     "maps": {

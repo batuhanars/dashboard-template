@@ -23,6 +23,20 @@ export function formatDate(dateStr: string | null | undefined): string {
   return dayjs(dateStr).locale(i18n.global.locale.value).format('DD MMM YYYY')
 }
 
+export function formatDateTime(dateStr: string | null | undefined): string {
+  if (!dateStr) return '—'
+  return dayjs(dateStr).locale(i18n.global.locale.value).format('DD MMM YYYY HH:mm')
+}
+
+/** Mesaj listesi zamanı: bugünse saat, dünse "Dün", daha eskiyse gün ve ay. */
+export function formatMessageTime(dateStr: string | null | undefined): string {
+  if (!dateStr) return ''
+  const date = dayjs(dateStr)
+  if (date.isSame(dayjs(), 'day')) return date.format('HH:mm')
+  if (date.isSame(dayjs().subtract(1, 'day'), 'day')) return i18n.global.t('common.yesterday')
+  return date.locale(i18n.global.locale.value).format('D MMM')
+}
+
 export function formatDateShort(dateStr: string | null | undefined): string {
   if (!dateStr) return '—'
   return dayjs(dateStr).format('DD.MM.YYYY')

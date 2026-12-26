@@ -23,7 +23,8 @@
     "nextPage": "Sonraki sayfa",
     "retry": "Tekrar dene",
     "close": "Kapat",
-    "noData": "Veri yok"
+    "noData": "Veri yok",
+    "yesterday": "Dün"
   },
   "picker": {
     "clear": "Temizle",
@@ -59,7 +60,8 @@
     "uiKitForms": "Buton ve Form",
     "uiKitWidgets": "Hazır Kartlar",
     "uiKitCalendar": "Takvim",
-    "uiKitMaps": "Harita"
+    "uiKitMaps": "Harita",
+    "uiKitMessages": "Mesajlar"
   },
   "auth": {
     "login": {
@@ -630,6 +632,44 @@
         "measurement": "Keşif randevusu",
         "delivery": "Teslimat hazırlığı",
         "subscription": "Abonelik yenileme"
+      }
+    },
+    "messages": {
+      "description": "Kişi listesi, yazışma ve yanıt alanı. Mesaj yazın, örnek bir yanıt gelsin.",
+      "search": "Kişi veya mesaj ara",
+      "unread": "Okunmamış",
+      "online": "Çevrimiçi",
+      "offline": "Çevrimdışı",
+      "today": "Bugün",
+      "typing": "yazıyor…",
+      "draft": "Taslak:",
+      "you": "Siz:",
+      "seen": "Görüldü",
+      "sent": "Gönderildi",
+      "newBelow": "Yeni mesaj",
+      "placeholder": "Mesaj yazın",
+      "send": "Gönder",
+      "pick": "Bir yazışma seçin",
+      "thread": "{name} ile yazışma",
+      "sample": {
+        "elif1": "Merhaba, yeni teklif için bir taslak hazırladım.",
+        "elif2": "Harika, bugün içinde bakıyorum.",
+        "elif3": "Müşteri iki değişiklik istedi: teslim tarihi ve ödeme planı.",
+        "elif4": "Tarihi 12’sine çekebilir miyiz?",
+        "elif5": "12’si uygun. Ödeme planını da ikiye böleriz.",
+        "elif6": "Süper, güncelleyip gönderiyorum.",
+        "mert1": "Raporun son hali hazır mı?",
+        "mert2": "Evet, grafikleri de ekledim.",
+        "mert3": "Bakıp onaylarsan ekibe göndereceğim.",
+        "zeynep1": "Toplantıyı perşembeye alalım mı?",
+        "zeynep2": "Perşembe 14.00 benim için uygun.",
+        "can1": "Fatura elimize ulaştı, teşekkürler.",
+        "can2": "Rica ederim, iyi çalışmalar.",
+        "selin1": "Giriş sorunu düzeldi mi?",
+        "selin2": "Evet, bugün yayına aldık.",
+        "reply1": "Tamamdır, not aldım.",
+        "reply2": "Teşekkürler! Birazdan dönüş yaparım.",
+        "reply3": "Bana uyar, devam edelim."
       }
     },
     "maps": {

@@ -11,7 +11,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
-- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form, hazır kart, takvim ve Türkiye il haritası örnekleri
+- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form, hazır kart, takvim, Türkiye il haritası ve mesajlaşma örnekleri
 - **Animasyonlu veriler** — sayılar ve grafikler açılışta ve filtre değişiminde baştan oynar (`prefers-reduced-motion` desteklenir)
 - **Type-safe** — TypeScript strict, Zod şemaları, VeeValidate form validasyonu
 
@@ -102,6 +102,12 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | Dark | Light |
 |------|-------|
 | ![UI Kit: Harita (dark)](docs/ui-kit-maps-dark.webp) | ![UI Kit: Harita (light)](docs/ui-kit-maps-light.webp) |
+
+**UI Kit: Mesajlar**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Mesajlar (dark)](docs/ui-kit-messages-dark.webp) | ![UI Kit: Mesajlar (light)](docs/ui-kit-messages-light.webp) |
 
 **Giriş**
 
