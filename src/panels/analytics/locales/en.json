@@ -1,0 +1,143 @@
+{
+  "analytics": {
+    "title": "Analytics",
+    "nav": {
+      "overview": "Overview",
+      "live": "Live",
+      "pages": "Pages",
+      "conversions": "Conversions"
+    },
+    "filters": "Filters",
+    "channelLabel": "Channel",
+    "deviceLabel": "Device",
+    "allChannels": "All channels",
+    "allDevices": "All devices",
+    "removeProvince": "Remove province filter",
+    "clear": "Clear",
+    "previousPeriod": "Previous period",
+    "vsPrevious": "vs previous period",
+    "sessions": "Visits",
+    "sessionCount": "{count} visit | {count} visits",
+    "noData": "No records with these filters",
+    "channel": {
+      "search": "Search engines",
+      "ads": "Ads",
+      "social": "Social media",
+      "direct": "Direct",
+      "email": "Email",
+      "referral": "Other sites"
+    },
+    "device": {
+      "mobile": "Phone",
+      "desktop": "Computer",
+      "tablet": "Tablet"
+    },
+    "step": {
+      "visit": "Site visit",
+      "product": "Product view",
+      "cart": "Cart",
+      "checkout": "Checkout",
+      "purchase": "Order"
+    },
+    "kpi": {
+      "visitors": "Visitors",
+      "views": "Page views",
+      "duration": "Average visit duration",
+      "engagedRate": "Viewed more than one page"
+    },
+    "overview": {
+      "title": "Site Overview",
+      "subtitle": "Where visitors come from and what they look at",
+      "trend": "Visitors",
+      "trendDesc": "Selected period and the period of equal length before it",
+      "channels": "Channels",
+      "channelsDesc": "Pick a channel to filter",
+      "topPages": "Most viewed pages",
+      "topPagesDesc": "By number of views",
+      "seeAll": "See all",
+      "map": "Visits by province",
+      "mapDesc": "Pick a province to filter",
+      "devices": "Devices",
+      "devicesDesc": "Device used for the visit",
+      "hours": "Busy hours",
+      "hoursDesc": "Visits by weekday and hour",
+      "busiest": "Busiest hour:",
+      "hourCell": "Selected hour:"
+    },
+    "pages": {
+      "subtitle": "How much attention each page gets",
+      "page": "Page",
+      "views": "Views",
+      "change": "Change",
+      "time": "Average time",
+      "exitRate": "Exit rate",
+      "tab": {
+        "all": "All",
+        "content": "Content",
+        "product": "Product",
+        "order": "Order"
+      }
+    },
+    "page": {
+      "title": "Page details",
+      "kpi": {
+        "views": "Views",
+        "readers": "Visits that saw this page",
+        "time": "Average time",
+        "exitRate": "Left from here"
+      },
+      "trend": "Views",
+      "flow": "Visitor flow",
+      "flowDesc": "What happened right before and after this page",
+      "before": "Where they came from",
+      "after": "Where they went",
+      "entry": "Entered the site here",
+      "exit": "Left the site",
+      "channels": "Channels",
+      "devices": "Devices",
+      "readersDesc": "Visits that saw this page",
+      "notFound": "Page not found",
+      "notFoundDesc": "The link may be wrong."
+    },
+    "funnel": {
+      "subtitle": "The path from visit to order, and where people leave",
+      "title": "Path to purchase",
+      "desc": "Pick a step to see where people gave up",
+      "left": "{share} went no further",
+      "done": "Path completed",
+      "rate": "Conversion rate",
+      "purchases": "Orders",
+      "abandoned": "Abandoned carts",
+      "trend": "Conversion rate",
+      "lastPages": "Last page seen",
+      "lastPagesDesc": "Those who stopped at “{step}”",
+      "byChannel": "By channel",
+      "byDevice": "By device",
+      "breakdownDesc": "Highest conversion rate first"
+    },
+    "live": {
+      "subtitle": "What is happening on the site right now (sample feed)",
+      "now": "On the site now",
+      "paused": "Feed paused",
+      "pause": "Pause",
+      "resume": "Resume",
+      "perMinute": "Page views per minute",
+      "minute": "{minutes} minutes ago: {count}",
+      "ago": "{count} min ago",
+      "thisMinute": "now",
+      "feed": "Latest activity",
+      "feedDesc": "Newest first",
+      "event": {
+        "enter": "Entered the site",
+        "view": "Viewed a page",
+        "cart": "Went to cart",
+        "purchase": "Placed an order"
+      },
+      "map": "Where people are right now",
+      "mapDesc": "Province of visitors on the site",
+      "pages": "Open pages",
+      "pagesDesc": "Pages being viewed right now",
+      "channelsDesc": "Where current visitors came from"
+    }
+  }
+}

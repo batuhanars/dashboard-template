@@ -1,4 +1,5 @@
 import type { Locale } from '@/stores/ui'
+import { analyticsPanel } from './analytics'
 import { bookingPanel } from './booking'
 import { cargoPanel } from './cargo'
 import { crmPanel } from './crm'
@@ -21,6 +22,7 @@ export const panels: Panel[] = [
   cargoPanel,
   realEstatePanel,
   projectsPanel,
+  analyticsPanel,
 ]
 
 export function panelMessages(locale: Locale): Record<string, unknown> {

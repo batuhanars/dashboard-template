@@ -25,15 +25,15 @@ const { elementX, elementY, elementWidth } = useMouseInElement(frame)
 const hovered = ref<TurkeyProvince | null>(null)
 
 const thresholds = computed(() => quantileThresholds(Object.values(props.values), LEVELS.length))
+/** Aralıklar gruptaki gerçek değerlerden yazılır; boş kalan grup gösterilmez. */
 const legend = computed(() => {
   const all = Object.values(props.values)
-  if (!all.length) return []
-  const min = Math.min(...all)
-  const max = Math.max(...all)
-  return LEVELS.map((opacity, i) => ({
-    opacity,
-    label: `${props.format(i ? (thresholds.value[i - 1] ?? min) : min)} – ${props.format(thresholds.value[i] ?? max)}`,
-  }))
+  return LEVELS.flatMap((opacity, i) => {
+    const group = all.filter((value) => groupIndex(value, thresholds.value) === i)
+    if (!group.length) return []
+    const [min, max] = [Math.min(...group), Math.max(...group)].map(props.format)
+    return [{ opacity, label: min === max ? `${min}` : `${min} – ${max}` }]
+  })
 })
 const selectedPath = computed(
   () => turkeyProvinces.find((province) => province.plate === selected.value)?.path,

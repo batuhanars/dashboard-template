@@ -1,0 +1,143 @@
+{
+  "analytics": {
+    "title": "Analitik",
+    "nav": {
+      "overview": "Özet",
+      "live": "Canlı",
+      "pages": "Sayfalar",
+      "conversions": "Dönüşümler"
+    },
+    "filters": "Süzgeçler",
+    "channelLabel": "Kanal",
+    "deviceLabel": "Cihaz",
+    "allChannels": "Bütün kanallar",
+    "allDevices": "Bütün cihazlar",
+    "removeProvince": "İl süzgecini kaldır",
+    "clear": "Temizle",
+    "previousPeriod": "Önceki dönem",
+    "vsPrevious": "önceki döneme göre",
+    "sessions": "Ziyaret",
+    "sessionCount": "{count} ziyaret",
+    "noData": "Bu süzgeçlerle kayıt yok",
+    "channel": {
+      "search": "Arama motoru",
+      "ads": "Reklam",
+      "social": "Sosyal medya",
+      "direct": "Doğrudan",
+      "email": "E-posta",
+      "referral": "Başka siteler"
+    },
+    "device": {
+      "mobile": "Telefon",
+      "desktop": "Bilgisayar",
+      "tablet": "Tablet"
+    },
+    "step": {
+      "visit": "Siteye giriş",
+      "product": "Ürüne bakış",
+      "cart": "Sepet",
+      "checkout": "Ödeme",
+      "purchase": "Sipariş"
+    },
+    "kpi": {
+      "visitors": "Ziyaretçi",
+      "views": "Sayfa görüntüleme",
+      "duration": "Ortalama ziyaret süresi",
+      "engagedRate": "Birden çok sayfa gezen"
+    },
+    "overview": {
+      "title": "Site Özeti",
+      "subtitle": "Ziyaretçiler nereden geliyor, neye bakıyor",
+      "trend": "Ziyaretçiler",
+      "trendDesc": "Seçili dönem ve hemen öncesindeki aynı uzunlukta dönem",
+      "channels": "Kanallar",
+      "channelsDesc": "Süzmek için bir kanal seçin",
+      "topPages": "En çok bakılan sayfalar",
+      "topPagesDesc": "Görüntüleme sayısına göre",
+      "seeAll": "Tümünü gör",
+      "map": "İllere göre ziyaret",
+      "mapDesc": "Süzmek için bir il seçin",
+      "devices": "Cihazlar",
+      "devicesDesc": "Ziyaretlerin yapıldığı cihaz",
+      "hours": "Günün yoğun saatleri",
+      "hoursDesc": "Haftanın gününe ve saate göre ziyaretler",
+      "busiest": "En yoğun saat:",
+      "hourCell": "Seçilen saat:"
+    },
+    "pages": {
+      "subtitle": "Her sayfanın ne kadar ilgi gördüğü",
+      "page": "Sayfa",
+      "views": "Görüntüleme",
+      "change": "Değişim",
+      "time": "Ortalama süre",
+      "exitRate": "Çıkış oranı",
+      "tab": {
+        "all": "Tümü",
+        "content": "Tanıtım",
+        "product": "Ürün",
+        "order": "Sipariş"
+      }
+    },
+    "page": {
+      "title": "Sayfa ayrıntısı",
+      "kpi": {
+        "views": "Görüntüleme",
+        "readers": "Sayfayı gören ziyaret",
+        "time": "Ortalama süre",
+        "exitRate": "Buradan çıkanlar"
+      },
+      "trend": "Görüntülemeler",
+      "flow": "Ziyaretçi akışı",
+      "flowDesc": "Bu sayfadan hemen önce ve sonra ne yapıldı",
+      "before": "Nereden geldiler",
+      "after": "Nereye gittiler",
+      "entry": "Siteye buradan girdi",
+      "exit": "Siteden çıktı",
+      "channels": "Kanallar",
+      "devices": "Cihazlar",
+      "readersDesc": "Bu sayfayı gören ziyaretler",
+      "notFound": "Sayfa bulunamadı",
+      "notFoundDesc": "Bağlantı hatalı olabilir."
+    },
+    "funnel": {
+      "subtitle": "Ziyaretten siparişe giden yol ve kayıplar",
+      "title": "Satın alma yolu",
+      "desc": "Nerede vazgeçildiğini görmek için bir basamak seçin",
+      "left": "{share} ilerlemedi",
+      "done": "Yol tamamlandı",
+      "rate": "Dönüşüm oranı",
+      "purchases": "Sipariş",
+      "abandoned": "Yarım kalan sepet",
+      "trend": "Dönüşüm oranı",
+      "lastPages": "Son görülen sayfa",
+      "lastPagesDesc": "“{step}” basamağından ileri gitmeyenler",
+      "byChannel": "Kanala göre",
+      "byDevice": "Cihaza göre",
+      "breakdownDesc": "Dönüşüm oranı yüksek olan üstte"
+    },
+    "live": {
+      "subtitle": "Şu anda sitede olup bitenler (örnek akış)",
+      "now": "Şu an sitede",
+      "paused": "Akış durdu",
+      "pause": "Durdur",
+      "resume": "Sürdür",
+      "perMinute": "Dakikadaki sayfa görüntüleme",
+      "minute": "{minutes} dakika önce: {count}",
+      "ago": "{count} dk önce",
+      "thisMinute": "şimdi",
+      "feed": "Son hareketler",
+      "feedDesc": "Yeni gelen üstte",
+      "event": {
+        "enter": "Siteye girdi",
+        "view": "Sayfaya baktı",
+        "cart": "Sepete gitti",
+        "purchase": "Sipariş verdi"
+      },
+      "map": "Şu an nereden bakılıyor",
+      "mapDesc": "Sitedeki ziyaretçilerin ili",
+      "pages": "Açık sayfalar",
+      "pagesDesc": "Şu an bakılan sayfalar",
+      "channelsDesc": "Sitedekiler nereden geldi"
+    }
+  }
+}

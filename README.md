@@ -141,6 +141,16 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Görevler (dark)](docs/panel-projects-tasks-dark.webp) | ![Görevler (light)](docs/panel-projects-tasks-light.webp) |
 | ![Ekip (dark)](docs/panel-projects-team-dark.webp) | ![Ekip (light)](docs/panel-projects-team-light.webp) |
 
+**Paneller: Analitik**
+
+| Dark | Light |
+|------|-------|
+| ![Site özeti (dark)](docs/panel-analytics-dark.webp) | ![Site özeti (light)](docs/panel-analytics-light.webp) |
+| ![Canlı (dark)](docs/panel-analytics-live-dark.webp) | ![Canlı (light)](docs/panel-analytics-live-light.webp) |
+| ![Sayfalar (dark)](docs/panel-analytics-pages-dark.webp) | ![Sayfalar (light)](docs/panel-analytics-pages-light.webp) |
+| ![Sayfa ayrıntısı (dark)](docs/panel-analytics-page-dark.webp) | ![Sayfa ayrıntısı (light)](docs/panel-analytics-page-light.webp) |
+| ![Dönüşümler (dark)](docs/panel-analytics-conversions-dark.webp) | ![Dönüşümler (light)](docs/panel-analytics-conversions-light.webp) |
+
 **UI Kit: Grafik ve İstatistik**
 
 | Dark | Light |
