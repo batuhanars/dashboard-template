@@ -5,5 +5,5 @@ defineProps<{ status: TicketStatus }>()
 </script>
 
 <template>
-  <StatusBadge :tone="ticketTone[status]">{{ $t(`uiKit.tickets.status.${status}`) }}</StatusBadge>
+  <StatusBadge :tone="ticketTone[status]">{{ $t(`inbox.status.${status}`) }}</StatusBadge>
 </template>

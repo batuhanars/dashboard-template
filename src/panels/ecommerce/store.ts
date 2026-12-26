@@ -1,14 +1,17 @@
 import { summarizeCustomers } from './customers'
 import { createOrders } from './data/orders'
 import { createProducts } from './data/products'
+import { createTickets } from './data/tickets'
 import type { Order, OrderStatus } from './orders'
 import type { Product, ProductDraft } from './products'
+import type { SupportTicket } from './support'
 
 /** Panelin ortak verisi: bütün sayfalar aynı kayıtları görür. Sayfa yenilenince başa döner. */
 export const useEcommerceStore = defineStore('panel-ecommerce', () => {
   // shallow: binlerce kaydın derin izlenmesine gerek yok, güncellemeler yeni dizi yazar
   const orders = shallowRef<Order[]>(createOrders())
   const products = shallowRef<Product[]>(createProducts())
+  const tickets = shallowRef<SupportTicket[]>(createTickets(orders.value))
   const customers = computed(() => summarizeCustomers(orders.value))
 
   function setStatus(no: number, status: OrderStatus): void {
@@ -33,5 +36,5 @@ export const useEcommerceStore = defineStore('panel-ecommerce', () => {
     )
   }
 
-  return { orders, products, customers, setStatus, addProduct, updateProduct }
+  return { orders, products, tickets, customers, setStatus, addProduct, updateProduct }
 })

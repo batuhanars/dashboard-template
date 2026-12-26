@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { TicketMessage } from '@/lib/tickets'
 import { formatDateTime, formatMessageTime } from '@/lib/format'
-import MessagesAvatar from './MessagesAvatar.vue'
 
 const props = defineProps<{
   message: TicketMessage
@@ -24,7 +23,7 @@ const isTeam = computed(() => props.message.author === 'team')
       :class="folded ? 'items-center py-2.5' : 'items-start pt-4 pb-3'"
       @click="emit('toggle')"
     >
-      <MessagesAvatar :name="sender" :class="folded && 'scale-75'" />
+      <PersonAvatar :name="sender" :class="folded && 'scale-75'" />
       <span
         class="min-w-0 flex-1"
         :class="folded && 'flex flex-col sm:flex-row sm:items-baseline sm:gap-3'"
@@ -32,7 +31,7 @@ const isTeam = computed(() => props.message.author === 'team')
         <span class="truncate text-sm font-semibold sm:shrink-0">{{ sender }}</span>
         <span v-if="folded" class="text-muted-foreground truncate text-sm">{{ body }}</span>
         <span v-else class="text-muted-foreground block truncate text-xs">
-          {{ $t('uiKit.tickets.to', { name: recipient }) }}
+          {{ $t('inbox.to', { name: recipient }) }}
         </span>
       </span>
       <time

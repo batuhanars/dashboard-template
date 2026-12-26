@@ -1,11 +1,18 @@
 <script setup lang="ts">
-import { ChevronRight, PackageCheck, PackageOpen, TriangleAlert, Truck } from 'lucide-vue-next'
+import {
+  ChevronRight,
+  MessageSquareText,
+  PackageCheck,
+  PackageOpen,
+  TriangleAlert,
+  Truck,
+} from 'lucide-vue-next'
 import { toneClass } from '@/lib/tones'
 import { statusTone } from '../orders'
 import { needsRestock } from '../products'
 import { useEcommerceStore } from '../store'
 
-const { orders, products } = storeToRefs(useEcommerceStore())
+const { orders, products, tickets } = storeToRefs(useEcommerceStore())
 
 const orderRows = [
   { key: 'new', icon: PackageOpen },
@@ -27,6 +34,13 @@ const rows = computed(() => [
     tone: 'danger' as const,
     count: products.value.filter(needsRestock).length,
     to: { name: 'ecommerce-products', query: { view: 'restock' } },
+  },
+  {
+    key: 'support',
+    icon: MessageSquareText,
+    tone: 'warning' as const,
+    count: tickets.value.filter(({ status }) => status === 'waiting').length,
+    to: { name: 'ecommerce-support' },
   },
 ])
 </script>

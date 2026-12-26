@@ -5,7 +5,8 @@
       "overview": "Özet",
       "orders": "Siparişler",
       "products": "Ürünler",
-      "customers": "Müşteriler"
+      "customers": "Müşteriler",
+      "support": "Destek"
     },
     "pieces": "{count} adet",
     "overview": {
@@ -20,18 +21,20 @@
       "sales": "Satışlar",
       "salesDesc": "Seçili dönem, önceki dönemle birlikte. İptaller hariç.",
       "pending": "Bekleyen işler",
-      "pendingDesc": "Açık siparişler ve stok uyarıları",
+      "pendingDesc": "Açık siparişler, stok ve destek",
       "pendingStep": {
         "new": "Hazırlanacak",
         "preparing": "Kargoya verilecek",
         "shipped": "Yolda",
-        "restock": "Stoğu azalan"
+        "restock": "Stoğu azalan",
+        "support": "Yanıt bekleyen"
       },
       "pendingHint": {
         "new": "Yeni gelen siparişler",
         "preparing": "Paketi hazırlananlar",
         "shipped": "Teslim edilmesi beklenenler",
-        "restock": "Tükenen ve azalan ürünler"
+        "restock": "Tükenen ve azalan ürünler",
+        "support": "Müşterilerin destek talepleri"
       },
       "map": "İllere göre satış",
       "mapDesc": "Ayrıntı için bir ile tıklayın",
@@ -177,6 +180,57 @@
       "regular": "Düzenli",
       "new": "Yeni",
       "inactive": "Uzaklaşan"
+    },
+    "support": {
+      "subtitle": "Müşterilerin soruları, ilgili siparişleriyle birlikte",
+      "order": "İlgili sipariş",
+      "related": "Destek talepleri",
+      "category": {
+        "order": "Sipariş",
+        "delivery": "Teslimat",
+        "return": "İade",
+        "invoice": "Fatura",
+        "product": "Ürün"
+      },
+      "sample": {
+        "where": {
+          "subject": "Siparişim nerede kaldı?",
+          "m1": "Merhaba,\n\n#{no} numaralı siparişim kargoda görünüyor ama henüz bir haber alamadım. Ne zaman elime ulaşır?\n\nTeşekkürler,\n{name}"
+        },
+        "address": {
+          "subject": "Teslimat adresimi değiştirebilir miyim?",
+          "m1": "Merhaba,\n\n#{no} numaralı siparişi verirken eski adresimi seçmişim. Kargoya verilmeden iş adresimle değiştirebilir misiniz?"
+        },
+        "restock": {
+          "subject": "Web kamerası ne zaman stoğa girer?",
+          "m1": "Merhaba, HD Web Kamerası tükenmiş görünüyor. Yeniden gelecek mi?",
+          "m2": "Merhaba {name},\n\nEvet, yeni ürünleri iki hafta içinde bekliyoruz. Stoğa girince size haber vereceğiz."
+        },
+        "damaged": {
+          "subject": "Paket ezilmiş geldi",
+          "m1": "Merhaba, #{no} numaralı siparişimin kutusu ezilmiş geldi. Ürün çalışıyor ama köşesinde çizik var.",
+          "m2": "Merhaba {name},\n\nBunun için üzgünüz. Dilerseniz ürünü ücretsiz değiştirelim, dilerseniz iade alalım. Hangisini istersiniz?"
+        },
+        "return": {
+          "subject": "İade etmek istiyorum",
+          "m1": "Merhaba,\n\n#{no} numaralı siparişimi iade etmek istiyorum. Ürünü denedim ama bana uygun değil. Nasıl ilerlemeliyim?",
+          "m2": "Merhaba {name},\n\nÜrünü kutusuyla birlikte 14 gün içinde ücretsiz gönderebilirsiniz. İade kodunuzu e-posta ile ilettik.",
+          "m3": "Kod geldi, teşekkürler. Aksesuarları da kutuya koymam gerekiyor mu?",
+          "m4": "Evet, kutudan çıkan her şeyi eklemeniz yeterli.",
+          "m5": "Paketi bugün kargoya verdim. Para iadesi ne zaman hesabıma geçer?"
+        },
+        "invoice": {
+          "subject": "Faturayı şirket adına alabilir miyim?",
+          "m1": "Merhaba, #{no} numaralı siparişin faturasını şirketim adına düzenleyebilir misiniz?",
+          "m2": "Merhaba {name},\n\nFaturanızı şirket bilgilerinizle yeniden düzenledik ve e-posta ile gönderdik."
+        },
+        "thanks": {
+          "subject": "Paketim komşuya mı bırakıldı?",
+          "m1": "Merhaba, #{no} numaralı sipariş teslim edildi görünüyor ama paket bende değil.",
+          "m2": "Merhaba {name},\n\nKargo firması paketi bina görevlisine bıraktığını iletti. Kontrol edebilir misiniz?",
+          "m3": "Evet, görevlideymiş. Hızlı yanıtınız için teşekkürler!"
+        }
+      }
     }
   }
 }

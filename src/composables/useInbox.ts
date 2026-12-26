@@ -1,31 +1,54 @@
+import type { Ref } from 'vue'
 import { toast } from 'vue-sonner'
-import { createTickets } from '@/lib/mocks/data/tickets'
 import { foldText } from '@/lib/search'
 import { TICKET_FILTERS } from '@/lib/tickets'
-import type { Ticket, TicketFilter, TicketMessage, TicketStatus } from '@/lib/tickets'
+import type { SampleText, Ticket, TicketFilter, TicketMessage, TicketStatus } from '@/lib/tickets'
 
-/** Destek talepleri sayfasının durumu. Açık talep adreste durur: tarayıcının geri tuşu listeye döner. */
-export function useTicketsPage() {
+/** Talep ve ileti metinleri; örnek kayıtlarda etkin dile çevrilir. */
+export function useTicketTexts() {
+  const { t } = useI18n()
+  const text = (written: string, sample?: SampleText) =>
+    sample ? t(sample.key, sample.params ?? {}) : written
+
+  return {
+    subjectOf: ({ subject, subjectSample }: Ticket) => text(subject, subjectSample),
+    bodyOf: ({ body, sample }: TicketMessage) => text(body, sample),
+  }
+}
+
+interface InboxOptions<T extends Ticket> {
+  /** Yarım kalan yanıtların tarayıcıdaki anahtarı; her gelen kutusunda farklı olmalı. */
+  draftsKey: string
+  /** Listede müşteri adının yanında görünen, aramaya da giren kısa bilgi. */
+  detailOf: (ticket: T) => string
+}
+
+/** Gelen kutusunun durumu. Açık talep adreste durur: tarayıcının geri tuşu listeye döner. */
+export function useInbox<T extends Ticket>(
+  tickets: Ref<T[]>,
+  { draftsKey, detailOf }: InboxOptions<T>,
+) {
   const { t } = useI18n()
   const route = useRoute()
+  const { subjectOf, bodyOf } = useTicketTexts()
 
-  const tickets = ref<Ticket[]>(createTickets())
   const filter = ref<TicketFilter>('waiting')
   const search = ref('')
   // Yarım kalan yanıt sayfa yenilense de sekmede kalır
-  const drafts = useSessionStorage<Record<string, string>>('ui-kit-ticket-drafts', {})
+  const drafts = useSessionStorage<Record<string, string>>(draftsKey, {})
 
-  const subjectOf = (ticket: Ticket) => t(ticket.subjectKey)
-  const bodyOf = (message: TicketMessage) => (message.bodyKey ? t(message.bodyKey) : message.body)
-  const lastSentAt = ({ messages }: Ticket) => messages.at(-1)?.sentAt ?? ''
+  const lastSentAt = ({ messages }: T) => messages.at(-1)?.sentAt ?? ''
 
   const active = computed(() => tickets.value.find(({ id }) => id === route.query.ticket) ?? null)
 
-  const matches = (ticket: Ticket, query: string) => {
-    const { no, customer, messages } = ticket
-    const texts = [`#${no}`, subjectOf(ticket), customer.name, customer.company]
-    return [...texts, ...messages.map(bodyOf)].some((text) => foldText(text).includes(query))
-  }
+  const matches = (ticket: T, query: string) =>
+    [
+      `#${ticket.no}`,
+      subjectOf(ticket),
+      ticket.customer.name,
+      detailOf(ticket),
+      ...ticket.messages.map(bodyOf),
+    ].some((text) => foldText(text).includes(query))
 
   const found = computed(() => {
     const query = foldText(search.value.trim())
@@ -38,7 +61,7 @@ export function useTicketsPage() {
   const tabs = computed(() =>
     TICKET_FILTERS.map((value) => ({
       value,
-      label: value === 'all' ? t('common.all') : t(`uiKit.tickets.status.${value}`),
+      label: value === 'all' ? t('common.all') : t(`inbox.status.${value}`),
       count: byFilter(value).length,
     })),
   )
@@ -54,7 +77,7 @@ export function useTicketsPage() {
     },
   })
 
-  function update(id: string, change: (ticket: Ticket) => Partial<Ticket>) {
+  function update(id: string, change: (ticket: T) => Partial<Ticket>) {
     tickets.value = tickets.value.map((ticket) =>
       ticket.id === id ? { ...ticket, ...change(ticket) } : ticket,
     )
@@ -70,7 +93,7 @@ export function useTicketsPage() {
 
   function setStatus(id: string, status: TicketStatus) {
     update(id, () => ({ status }))
-    toast.success(t(status === 'closed' ? 'uiKit.tickets.closed' : 'uiKit.tickets.reopened'))
+    toast.success(t(status === 'closed' ? 'inbox.closed' : 'inbox.reopened'))
   }
 
   function reply(options: { close: boolean }) {
@@ -87,7 +110,7 @@ export function useTicketsPage() {
       status: options.close ? 'closed' : 'answered',
     }))
     draft.value = ''
-    toast.success(t(options.close ? 'uiKit.tickets.sentAndClosed' : 'uiKit.tickets.sent'))
+    toast.success(t(options.close ? 'inbox.sentAndClosed' : 'inbox.sent'))
   }
 
   return {

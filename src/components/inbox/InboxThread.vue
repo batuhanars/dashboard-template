@@ -2,14 +2,11 @@
 import { ArrowLeft, CircleCheck, RotateCcw } from 'lucide-vue-next'
 import { foldedByDefault } from '@/lib/tickets'
 import type { Ticket, TicketMessage, TicketStatus } from '@/lib/tickets'
-import TicketsCustomer from './TicketsCustomer.vue'
-import TicketsMessage from './TicketsMessage.vue'
-import TicketsReply from './TicketsReply.vue'
-import TicketsStatus from './TicketsStatus.vue'
 
 const props = defineProps<{
   ticket: Ticket
   subject: string
+  category: string
   bodyOf: (message: TicketMessage) => string
 }>()
 const emit = defineEmits<{ reply: [options: { close: boolean }]; status: [status: TicketStatus] }>()
@@ -27,7 +24,7 @@ function toggle(id: string) {
   folded.value = new Set(folded.value.has(id) ? others : [...others, id])
 }
 
-const teamName = computed(() => t('uiKit.tickets.teamName'))
+const teamName = computed(() => t('inbox.teamName'))
 const senderOf = ({ author }: TicketMessage) =>
   author === 'team' ? teamName.value : props.ticket.customer.name
 const recipientOf = ({ author }: TicketMessage) =>
@@ -43,17 +40,15 @@ onMounted(() => root.value?.closest('main')?.scrollTo({ top: 0 }))
       class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm"
     >
       <ArrowLeft class="size-4" aria-hidden="true" />
-      {{ $t('uiKit.tickets.back') }}
+      {{ $t('inbox.back') }}
     </RouterLink>
 
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
         <h1 class="text-xl font-bold tracking-tight wrap-anywhere">{{ subject }}</h1>
         <div class="mt-1.5 flex flex-wrap items-center gap-2">
-          <TicketsStatus :status="ticket.status" />
-          <span class="text-muted-foreground text-xs">
-            #{{ ticket.no }} · {{ $t(`uiKit.tickets.category.${ticket.category}`) }}
-          </span>
+          <InboxStatus :status="ticket.status" />
+          <span class="text-muted-foreground text-xs"> #{{ ticket.no }} · {{ category }} </span>
         </div>
       </div>
       <Button
@@ -62,11 +57,11 @@ onMounted(() => root.value?.closest('main')?.scrollTo({ top: 0 }))
         @click="emit('status', 'waiting')"
       >
         <RotateCcw />
-        {{ $t('uiKit.tickets.reopen') }}
+        {{ $t('inbox.reopen') }}
       </Button>
       <Button v-else variant="outline" @click="emit('status', 'closed')">
         <CircleCheck />
-        {{ $t('uiKit.tickets.close') }}
+        {{ $t('inbox.close') }}
       </Button>
     </div>
 
@@ -76,13 +71,13 @@ onMounted(() => root.value?.closest('main')?.scrollTo({ top: 0 }))
           v-if="canExpandAll"
           class="text-muted-foreground flex items-center justify-between border-b px-4 py-2 text-xs sm:px-5"
         >
-          {{ $t('uiKit.tickets.foldedCount', { count: folded.size }) }}
+          {{ $t('inbox.foldedCount', { count: folded.size }) }}
           <Button variant="ghost" size="sm" @click="folded = new Set()">
-            {{ $t('uiKit.tickets.expandAll') }}
+            {{ $t('inbox.expandAll') }}
           </Button>
         </div>
         <ol class="divide-y">
-          <TicketsMessage
+          <InboxMessage
             v-for="message in ticket.messages"
             :key="message.id"
             :message="message"
@@ -93,13 +88,13 @@ onMounted(() => root.value?.closest('main')?.scrollTo({ top: 0 }))
             @toggle="toggle(message.id)"
           />
         </ol>
-        <TicketsReply
+        <InboxReply
           v-model="draft"
           :recipient="ticket.customer.name"
           @send="emit('reply', $event)"
         />
       </PanelCard>
-      <TicketsCustomer :customer="ticket.customer" />
+      <div class="space-y-5"><slot /></div>
     </div>
   </div>
 </template>

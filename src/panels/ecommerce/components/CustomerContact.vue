@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Mail, MapPin, Phone } from 'lucide-vue-next'
-import { initials } from '@/lib/format'
 import { provinceName } from '@/lib/turkey-provinces'
 import type { Customer } from '../orders'
 
@@ -25,12 +24,7 @@ const details = computed(() => {
 <template>
   <PanelCard :title="title">
     <div class="flex items-center gap-3">
-      <span
-        class="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-        aria-hidden="true"
-      >
-        {{ initials(customer.name) }}
-      </span>
+      <PersonAvatar :name="customer.name" />
       <RouterLink
         v-if="linked"
         :to="{ name: 'ecommerce-customer', params: { id: customer.id } }"

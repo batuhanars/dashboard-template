@@ -2,25 +2,30 @@ import type { Tone } from '@/lib/tones'
 
 export type TicketStatus = 'waiting' | 'answered' | 'closed'
 export type TicketFilter = TicketStatus | 'all'
-export type TicketCategory = 'billing' | 'technical' | 'account' | 'suggestion'
+
+/** Çevrilebilir örnek metin; `key` verilirse yazılı metnin yerine gösterilir. */
+export interface SampleText {
+  key: string
+  params?: Record<string, string | number>
+}
 
 export interface TicketMessage {
   id: string
   author: 'customer' | 'team'
   body: string
-  /** Örnek iletilerin çevrilebilir metni; verilirse `body` yerine gösterilir. */
-  bodyKey?: string
+  sample?: SampleText
   sentAt: string
 }
 
+/** Gelen kutusunun ihtiyaç duyduğu alanlar; sayfalar kendi alanlarını ekleyerek genişletir. */
 export interface Ticket {
   id: string
   no: number
-  subjectKey: string
-  category: TicketCategory
+  subject: string
+  subjectSample?: SampleText
   status: TicketStatus
   unread: boolean
-  customer: { name: string; company: string; email: string; phone: string; since: string }
+  customer: { name: string }
   messages: TicketMessage[]
 }
 

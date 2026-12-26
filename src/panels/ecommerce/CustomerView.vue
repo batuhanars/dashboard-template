@@ -5,6 +5,7 @@ import CustomerContact from './components/CustomerContact.vue'
 import CustomerKpis from './components/CustomerKpis.vue'
 import CustomerOrders from './components/CustomerOrders.vue'
 import CustomerSpending from './components/CustomerSpending.vue'
+import RelatedTickets from './components/RelatedTickets.vue'
 import { useProductNames } from './components/useProductNames'
 import { segmentTone } from './customers'
 import { sumBy } from './sales'
@@ -50,6 +51,7 @@ const favorites = computed(() =>
       </div>
       <div class="space-y-5">
         <CustomerContact :title="$t('ecommerce.customer.contact')" :customer="customer" />
+        <RelatedTickets :customer-id="customer.id" />
         <RankedList
           :title="$t('ecommerce.customer.favorites')"
           :items="favorites"

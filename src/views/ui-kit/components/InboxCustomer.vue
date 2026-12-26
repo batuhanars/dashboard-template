@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Building2, CalendarDays, Mail, Phone } from 'lucide-vue-next'
-import type { Ticket } from '@/lib/tickets'
+import type { SampleTicket } from '@/lib/mocks/data/tickets'
 import { formatDate } from '@/lib/format'
-import MessagesAvatar from './MessagesAvatar.vue'
 
-const props = defineProps<{ customer: Ticket['customer'] }>()
+const props = defineProps<{ customer: SampleTicket['customer'] }>()
 const { t } = useI18n()
 
 const rows = computed(() =>
@@ -30,7 +29,7 @@ const rows = computed(() =>
 <template>
   <PanelCard :title="$t('uiKit.tickets.customer')">
     <div class="flex items-center gap-3">
-      <MessagesAvatar :name="customer.name" />
+      <PersonAvatar :name="customer.name" />
       <p class="min-w-0 truncate text-sm font-semibold">{{ customer.name }}</p>
     </div>
     <DetailList class="mt-4" :items="rows" />

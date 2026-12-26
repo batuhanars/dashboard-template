@@ -15,7 +15,7 @@ defineProps<{ name: string; online?: boolean }>()
       v-if="online"
       class="bg-chart-success ring-card absolute right-0 bottom-0 size-2.5 rounded-full ring-2"
     >
-      <span class="sr-only">{{ $t('uiKit.messages.online') }}</span>
+      <span class="sr-only">{{ $t('common.online') }}</span>
     </span>
   </span>
 </template>

@@ -3,6 +3,7 @@ import { formatCurrency, formatDate } from '@/lib/format'
 import { orderTotal, type Order } from '../orders'
 import { useEcommerceStore } from '../store'
 import CustomerContact from './CustomerContact.vue'
+import RelatedTickets from './RelatedTickets.vue'
 
 const OTHER_COUNT = 3
 const props = defineProps<{ order: Order }>()
@@ -19,6 +20,7 @@ const others = computed(() =>
 <template>
   <div class="space-y-5">
     <CustomerContact :title="$t('ecommerce.order.customer')" :customer="order.customer" linked />
+    <RelatedTickets :order-no="order.no" />
 
     <PanelCard
       v-if="others.length"

@@ -24,7 +24,8 @@
     "retry": "Tekrar dene",
     "close": "Kapat",
     "noData": "Veri yok",
-    "yesterday": "Dün"
+    "yesterday": "Dün",
+    "online": "Çevrimiçi"
   },
   "picker": {
     "clear": "Temizle",
@@ -677,30 +678,7 @@
     },
     "tickets": {
       "description": "E-posta düzeninde yazışma; örnekte destek talepleri var. Açmak için bir talebe tıklayın.",
-      "search": "Talep, müşteri veya ileti ara",
-      "unread": "Okunmadı",
-      "count": "({count})",
-      "teamName": "Destek Ekibi",
-      "to": "Kime: {name}",
       "customer": "Müşteri",
-      "back": "Taleplere dön",
-      "close": "Çözüldü olarak işaretle",
-      "reopen": "Yeniden aç",
-      "closed": "Talep çözüldü olarak işaretlendi",
-      "reopened": "Talep yeniden açıldı",
-      "reply": "Yanıtla",
-      "placeholder": "Yanıtınızı yazın",
-      "sendAndClose": "Gönder ve çöz",
-      "shortcut": "Ctrl + Enter ile gönderin",
-      "sent": "Yanıt gönderildi",
-      "sentAndClosed": "Yanıt gönderildi, talep çözüldü",
-      "foldedCount": "{count} ileti katlandı",
-      "expandAll": "Tümünü aç",
-      "status": {
-        "waiting": "Yanıt bekliyor",
-        "answered": "Yanıtlandı",
-        "closed": "Çözüldü"
-      },
       "category": {
         "billing": "Ödeme",
         "technical": "Teknik",
@@ -817,5 +795,32 @@
         "southeasternAnatolia": "Güneydoğu Anadolu"
       }
     }
+  },
+  "inbox": {
+    "search": "Talep, müşteri veya ileti ara",
+    "unread": "Okunmadı",
+    "count": "({count})",
+    "teamName": "Destek Ekibi",
+    "to": "Kime: {name}",
+    "back": "Taleplere dön",
+    "close": "Çözüldü olarak işaretle",
+    "reopen": "Yeniden aç",
+    "closed": "Talep çözüldü olarak işaretlendi",
+    "reopened": "Talep yeniden açıldı",
+    "reply": "Yanıtla",
+    "placeholder": "Yanıtınızı yazın",
+    "sendAndClose": "Gönder ve çöz",
+    "shortcut": "Ctrl + Enter ile gönderin",
+    "sent": "Yanıt gönderildi",
+    "sentAndClosed": "Yanıt gönderildi, talep çözüldü",
+    "foldedCount": "{count} ileti katlandı",
+    "expandAll": "Tümünü aç",
+    "status": {
+      "waiting": "Yanıt bekliyor",
+      "answered": "Yanıtlandı",
+      "closed": "Çözüldü"
+    },
+    "draft": "Taslak:",
+    "send": "Gönder"
   }
 }

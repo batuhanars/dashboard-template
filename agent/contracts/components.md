@@ -89,6 +89,21 @@ useListRows(items, comparators, pageIndex): { sorting, pageCount, rows }
 
 Süzgeç değiştiren `patch` çağrısı `page: undefined` da göndermeli. `DataTable`'a `page-index` ve `initial-filter` ver.
 
+## Gelen kutusu — `components/inbox/` + `composables/useInbox.ts`
+
+```ts
+// Talep tipi `Ticket`i (lib/tickets.ts) genişletir; sayfaya özgü alanlar korunur
+useInbox(tickets: Ref<T[]>, { draftsKey: string, detailOf: (ticket: T) => string })
+```
+
+- `InboxList` (sekme, arama, satırlar) ve `InboxThread` (yazışma, yanıt) bu composable'ın döndürdükleriyle çalışır. Açık talep adreste `?ticket=<id>` olarak durur.
+- `InboxThread` sağ sütunu slot'tan alır: müşteri, ilgili sipariş gibi kartlar.
+- `draftsKey` her gelen kutusunda farklı olmalı. Örnek kullanım: `UiKitInboxView.vue`, `panels/ecommerce/SupportView.vue`.
+
+## PersonAvatar — `components/shared/PersonAvatar.vue`
+
+Baş harfli yuvarlak: `name`, isteğe bağlı `online` (yeşil nokta).
+
 ## TextArea — `components/shared/TextArea.vue`
 
 Çok satırlı metin alanı; `rows`, `placeholder`, `maxlength` gibi öznitelikler doğrudan geçer. `v-model: string`, `focus()` dışa açıktır.

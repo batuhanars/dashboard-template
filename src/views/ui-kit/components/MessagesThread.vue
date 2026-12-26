@@ -3,7 +3,6 @@ import dayjs from 'dayjs'
 import { ArrowDown, ArrowLeft, Check, CheckCheck } from 'lucide-vue-next'
 import { groupMessages, type ChatMessage, type Conversation } from '@/lib/messages'
 import { formatDate } from '@/lib/format'
-import MessagesAvatar from './MessagesAvatar.vue'
 
 const props = defineProps<{
   conversation: Conversation
@@ -69,7 +68,7 @@ function onScroll() {
       >
         <ArrowLeft />
       </Button>
-      <MessagesAvatar :name="conversation.name" :online="conversation.online" />
+      <PersonAvatar :name="conversation.name" :online="conversation.online" />
       <div class="min-w-0">
         <h2 class="truncate text-sm font-semibold">{{ conversation.name }}</h2>
         <p class="text-muted-foreground text-xs">

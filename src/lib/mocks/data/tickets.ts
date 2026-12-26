@@ -1,12 +1,17 @@
 import dayjs from 'dayjs'
 import type { Ticket, TicketMessage } from '@/lib/tickets'
 
+export interface SampleTicket extends Ticket {
+  category: 'billing' | 'technical' | 'account' | 'suggestion'
+  customer: { name: string; company: string; email: string; phone: string; since: string }
+}
+
 const HOUR = 60
 const DAY = 24 * HOUR
 
 /** [gönderen, kaç dakika önce]; metin anahtarı sıradan üretilir. */
 type Line = [TicketMessage['author'], number]
-type Seed = Omit<Ticket, 'subjectKey' | 'messages'> & { lines: Line[] }
+type Seed = Omit<SampleTicket, 'subject' | 'subjectSample' | 'messages'> & { lines: Line[] }
 
 const seeds: Seed[] = [
   {
@@ -103,15 +108,16 @@ const seeds: Seed[] = [
 ]
 
 /** Saatler sayfa açılışına göre hesaplanır; örnek talepler hep taze görünür. */
-export function createTickets(now = dayjs()): Ticket[] {
+export function createTickets(now = dayjs()): SampleTicket[] {
   return seeds.map(({ lines, ...ticket }) => ({
     ...ticket,
-    subjectKey: `uiKit.tickets.sample.${ticket.id}.subject`,
+    subject: '',
+    subjectSample: { key: `uiKit.tickets.sample.${ticket.id}.subject` },
     messages: lines.map(([author, minutesAgo], index) => ({
       id: `${ticket.id}-${index + 1}`,
       author,
       body: '',
-      bodyKey: `uiKit.tickets.sample.${ticket.id}.m${index + 1}`,
+      sample: { key: `uiKit.tickets.sample.${ticket.id}.m${index + 1}` },
       sentAt: now.subtract(minutesAgo, 'minute').toISOString(),
     })),
   }))

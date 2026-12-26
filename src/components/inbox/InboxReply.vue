@@ -35,33 +35,33 @@ function onEnter(event: KeyboardEvent) {
   <div class="border-t p-4 sm:px-5">
     <Button v-if="!open" variant="outline" @click="show">
       <Reply />
-      {{ $t('uiKit.tickets.reply') }}
+      {{ $t('inbox.reply') }}
     </Button>
     <form v-else class="space-y-3" @submit.prevent="send(false)">
       <Label :for="id" class="text-muted-foreground text-xs font-normal">
-        {{ $t('uiKit.tickets.to', { name: recipient }) }}
+        {{ $t('inbox.to', { name: recipient }) }}
       </Label>
       <TextArea
         :id="id"
         ref="field"
         v-model="text"
         rows="6"
-        :placeholder="$t('uiKit.tickets.placeholder')"
+        :placeholder="$t('inbox.placeholder')"
         @keydown.enter="onEnter"
       />
       <div class="flex flex-wrap items-center gap-2">
         <Button type="submit" :disabled="isEmpty">
           <SendHorizontal />
-          {{ $t('uiKit.messages.send') }}
+          {{ $t('inbox.send') }}
         </Button>
         <Button type="button" variant="outline" :disabled="isEmpty" @click="send(true)">
-          {{ $t('uiKit.tickets.sendAndClose') }}
+          {{ $t('inbox.sendAndClose') }}
         </Button>
         <Button type="button" variant="ghost" @click="open = false">
           {{ $t('common.close') }}
         </Button>
         <span class="text-muted-foreground ml-auto hidden text-xs sm:inline">
-          {{ $t('uiKit.tickets.shortcut') }}
+          {{ $t('inbox.shortcut') }}
         </span>
       </div>
     </form>

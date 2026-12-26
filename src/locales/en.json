@@ -24,7 +24,8 @@
     "retry": "Try again",
     "close": "Close",
     "noData": "No data",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "online": "Online"
   },
   "picker": {
     "clear": "Clear",
@@ -677,30 +678,7 @@
     },
     "tickets": {
       "description": "Email-style conversations, shown here with support tickets. Click a ticket to open it.",
-      "search": "Search tickets, customers or messages",
-      "unread": "Unread",
-      "count": "({count})",
-      "teamName": "Support Team",
-      "to": "To: {name}",
       "customer": "Customer",
-      "back": "Back to tickets",
-      "close": "Mark as resolved",
-      "reopen": "Reopen",
-      "closed": "Ticket marked as resolved",
-      "reopened": "Ticket reopened",
-      "reply": "Reply",
-      "placeholder": "Write your reply",
-      "sendAndClose": "Send and resolve",
-      "shortcut": "Press Ctrl + Enter to send",
-      "sent": "Reply sent",
-      "sentAndClosed": "Reply sent, ticket resolved",
-      "foldedCount": "Collapsed messages: {count}",
-      "expandAll": "Expand all",
-      "status": {
-        "waiting": "Awaiting reply",
-        "answered": "Answered",
-        "closed": "Resolved"
-      },
       "category": {
         "billing": "Billing",
         "technical": "Technical",
@@ -817,5 +795,32 @@
         "southeasternAnatolia": "Southeastern Anatolia"
       }
     }
+  },
+  "inbox": {
+    "search": "Search tickets, customers or messages",
+    "unread": "Unread",
+    "count": "({count})",
+    "teamName": "Support Team",
+    "to": "To: {name}",
+    "back": "Back to tickets",
+    "close": "Mark as resolved",
+    "reopen": "Reopen",
+    "closed": "Ticket marked as resolved",
+    "reopened": "Ticket reopened",
+    "reply": "Reply",
+    "placeholder": "Write your reply",
+    "sendAndClose": "Send and resolve",
+    "shortcut": "Press Ctrl + Enter to send",
+    "sent": "Reply sent",
+    "sentAndClosed": "Reply sent, ticket resolved",
+    "foldedCount": "Collapsed messages: {count}",
+    "expandAll": "Expand all",
+    "status": {
+      "waiting": "Awaiting reply",
+      "answered": "Answered",
+      "closed": "Resolved"
+    },
+    "draft": "Draft:",
+    "send": "Send"
   }
 }

@@ -29,6 +29,11 @@ export const ecommercePanel: Panel = {
         labelKey: 'ecommerce.nav.customers',
         path: '/panels/ecommerce/customers',
       },
+      {
+        name: 'ecommerce-support',
+        labelKey: 'ecommerce.nav.support',
+        path: '/panels/ecommerce/support',
+      },
     ],
   },
   route: {
@@ -80,6 +85,12 @@ export const ecommercePanel: Panel = {
           titleKey: 'ecommerce.customer.detail',
           parent: 'ecommerce-customers',
         },
+      },
+      {
+        path: 'support',
+        name: 'ecommerce-support',
+        component: () => import('./SupportView.vue'),
+        meta: { requiresAuth: true, titleKey: 'ecommerce.nav.support' },
       },
     ],
   },

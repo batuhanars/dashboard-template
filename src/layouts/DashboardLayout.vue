@@ -1,10 +1,18 @@
 <script setup lang="ts">
 const mobileOpen = ref(false)
 const route = useRoute()
+const main = useTemplateRef<HTMLElement>('main')
 
 watch(
   () => route.fullPath,
   () => (mobileOpen.value = false),
+)
+
+// Kaydırılan alan pencere değil <main>: yeni sayfa öncekinin kaldığı yerden değil baştan açılır
+watch(
+  () => route.path,
+  () => main.value?.scrollTo({ top: 0 }),
+  { flush: 'post' },
 )
 </script>
 
@@ -14,7 +22,7 @@ watch(
 
     <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
       <AppHeader @open-mobile-menu="mobileOpen = true" />
-      <main class="relative flex-1 overflow-y-auto p-4 sm:p-6">
+      <main ref="main" class="relative flex-1 overflow-y-auto p-4 sm:p-6">
         <RouterView />
       </main>
     </div>

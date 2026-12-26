@@ -5,7 +5,8 @@
       "overview": "Overview",
       "orders": "Orders",
       "products": "Products",
-      "customers": "Customers"
+      "customers": "Customers",
+      "support": "Support"
     },
     "pieces": "{count} pcs",
     "overview": {
@@ -20,18 +21,20 @@
       "sales": "Sales",
       "salesDesc": "Selected period alongside the previous one. Cancellations excluded.",
       "pending": "Pending work",
-      "pendingDesc": "Open orders and stock alerts",
+      "pendingDesc": "Open orders, stock and support",
       "pendingStep": {
         "new": "To prepare",
         "preparing": "To ship",
         "shipped": "On the way",
-        "restock": "Low on stock"
+        "restock": "Low on stock",
+        "support": "Awaiting reply"
       },
       "pendingHint": {
         "new": "Newly received orders",
         "preparing": "Being packed",
         "shipped": "Waiting to be delivered",
-        "restock": "Sold-out and low products"
+        "restock": "Sold-out and low products",
+        "support": "Customer support tickets"
       },
       "map": "Sales by province",
       "mapDesc": "Click a province for details",
@@ -177,6 +180,57 @@
       "regular": "Regular",
       "new": "New",
       "inactive": "Slipping away"
+    },
+    "support": {
+      "subtitle": "Customer questions, shown with the related order",
+      "order": "Related order",
+      "related": "Support tickets",
+      "category": {
+        "order": "Order",
+        "delivery": "Delivery",
+        "return": "Return",
+        "invoice": "Invoice",
+        "product": "Product"
+      },
+      "sample": {
+        "where": {
+          "subject": "Where is my order?",
+          "m1": "Hello,\n\nMy order #{no} shows as shipped, but I haven’t heard anything yet. When will it arrive?\n\nThanks,\n{name}"
+        },
+        "address": {
+          "subject": "Can I change my delivery address?",
+          "m1": "Hello,\n\nI picked my old address when placing order #{no}. Could you change it to my work address before it ships?"
+        },
+        "restock": {
+          "subject": "When will the webcam be back in stock?",
+          "m1": "Hello, the HD Webcam appears to be sold out. Will it be available again?",
+          "m2": "Hello {name},\n\nYes, we expect new units within two weeks. We’ll let you know when they arrive."
+        },
+        "damaged": {
+          "subject": "Package arrived crushed",
+          "m1": "Hello, the box for order #{no} arrived crushed. The product works, but one corner is scratched.",
+          "m2": "Hello {name},\n\nWe’re sorry about that. We can replace it free of charge or take it back. Which would you prefer?"
+        },
+        "return": {
+          "subject": "I would like to return my order",
+          "m1": "Hello,\n\nI’d like to return order #{no}. I tried the product, but it isn’t right for me. What should I do?",
+          "m2": "Hello {name},\n\nYou can send it back free of charge in its box within 14 days. We’ve emailed you the return code.",
+          "m3": "I got the code, thanks. Do I need to include the accessories too?",
+          "m4": "Yes, just include everything that came in the box.",
+          "m5": "I shipped the package today. When will I get my refund?"
+        },
+        "invoice": {
+          "subject": "Can I get the invoice in my company’s name?",
+          "m1": "Hello, could you issue the invoice for order #{no} in my company’s name?",
+          "m2": "Hello {name},\n\nWe’ve reissued your invoice with your company details and emailed it to you."
+        },
+        "thanks": {
+          "subject": "Was my package left with a neighbour?",
+          "m1": "Hello, order #{no} shows as delivered, but I don’t have the package.",
+          "m2": "Hello {name},\n\nThe courier says they left it with the building attendant. Could you check?",
+          "m3": "Yes, the attendant had it. Thanks for the quick reply!"
+        }
+      }
     }
   }
 }

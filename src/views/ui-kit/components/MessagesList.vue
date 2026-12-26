@@ -2,7 +2,6 @@
 import { Search } from 'lucide-vue-next'
 import { formatMessageTime } from '@/lib/format'
 import type { ChatMessage, Conversation } from '@/lib/messages'
-import MessagesAvatar from './MessagesAvatar.vue'
 import type { ConversationFilter } from './useMessagesPage'
 
 const props = defineProps<{
@@ -69,7 +68,7 @@ const rows = computed(() =>
           :aria-current="row.id === activeId"
           @click="emit('open', row.id)"
         >
-          <MessagesAvatar :name="row.name" :online="row.online" />
+          <PersonAvatar :name="row.name" :online="row.online" />
           <span class="min-w-0 flex-1">
             <span class="flex items-baseline justify-between gap-2">
               <span class="truncate text-sm" :class="row.unread ? 'font-bold' : 'font-medium'">
