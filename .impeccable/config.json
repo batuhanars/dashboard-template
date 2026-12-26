@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/shared/KeyCap.vue"
+        ],
+        "createdAt": "2026-12-26T16:17:34.515Z",
+        "reason": "Claude decided: the thicker bottom border draws a keyboard key's edge, it is not a card accent"
+      }
+    ]
+  }
+}
