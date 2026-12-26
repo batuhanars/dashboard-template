@@ -12,6 +12,11 @@ const FUTURE_DAYS = 28
 const CLIENT_COUNT = 260
 /** İlk günden beri gelenler; kalanlar altı ay içinde katılır. */
 const FOUNDING_CLIENTS = 70
+/** Her beş danışandan biri bir süre sonra gelmeyi bırakır. */
+const LEAVING_EVERY = 5
+const MIN_STAY_DAYS = 30
+const MAX_EXTRA_STAY_DAYS = 90
+const INTRO = 'intro'
 /** Adı tekrarlanmayan 400 kişilik listenin sonu: e-ticaret müşterileriyle az çakışır. */
 const FIRST_PERSON = 400 - CLIENT_COUNT
 const CANCEL_RATE = 0.05
@@ -23,7 +28,7 @@ const BASE_LOAD = 0.62
 /** Hizmetin yarım saatlik boşluk başına seçilme ağırlığı: kısa görüşmeler daha seyrek. */
 // prettier-ignore
 const POPULAR: Record<string, number> = {
-  intro: 1, check: 1, physio: 4, manual: 2, therapy: 4, nutrition: 3,
+  check: 1, physio: 4, manual: 2, therapy: 4, nutrition: 3,
 }
 
 export const createClients = (): Client[] =>
@@ -32,13 +37,29 @@ export const createClients = (): Client[] =>
     ...personAt(FIRST_PERSON + i),
   }))
 
-/** O güne kadar kayıt olmuş danışanlar. */
-function joinedBy(dayOffset: number, clients: Client[]): Client[] {
-  const progress = Math.min(1, (dayOffset + PAST_DAYS) / PAST_DAYS)
-  const count =
-    FOUNDING_CLIENTS + Math.round((clients.length - FOUNDING_CLIENTS) * progress ** 1.15)
-  return clients.slice(0, count)
+/** Örnek adlar 20'de bir tekrarlanır; kaydırmak aynı adları tek uzmanda toplamaz. */
+const NAME_CYCLE = 20
+const spread = (index: number) => index + Math.floor(index / NAME_CYCLE)
+
+/** Danışanın ilk ve son geldiği günler, bugüne göre. Sıra numarasından türer. */
+function stayOf(index: number) {
+  const progress = (index - FOUNDING_CLIENTS) / (CLIENT_COUNT - FOUNDING_CLIENTS)
+  const joined = index < FOUNDING_CLIENTS ? -Infinity : -PAST_DAYS * (1 - progress ** (1 / 1.15))
+  const leaves = spread(index) % LEAVING_EVERY === 0
+  const stay = MIN_STAY_DAYS + ((index * 13) % MAX_EXTRA_STAY_DAYS)
+  return { joined, left: leaves ? Math.max(joined, -PAST_DAYS) + stay : Infinity }
 }
+
+/** Uzmanın o gün görüştüğü danışanlar; herkesin tek bir uzmanı vardır. */
+const clientsOf = (specialistIndex: number, dayOffset: number, clients: Client[]): Client[] =>
+  clients.filter((_, index) => {
+    const { joined, left } = stayOf(index)
+    return (
+      spread(index) % specialists.length === specialistIndex &&
+      joined <= dayOffset &&
+      dayOffset < left
+    )
+  })
 
 function statusOf(slot: TimeSlot, now: Date, random: Random): AppointmentStatus {
   const chance = random.next()
@@ -62,26 +83,30 @@ function createDay(
   date: string,
   load: number,
   clients: Client[],
-  /** O gün başka randevusu olanlar; bir kişi günde bir kez gelir. */
-  busy: Set<string>,
+  /** Daha önce gelmiş olanlar; ilk kez gelenle ön görüşme yapılır. */
+  known: Set<string>,
   now: Date,
   random: Random,
 ): Omit<Appointment, 'id'>[] {
   const choices = services
-    .filter(({ id }) => specialist.serviceIds.includes(id))
+    .filter(({ id }) => id !== INTRO && specialist.serviceIds.includes(id))
     .flatMap((service) => Array.from({ length: POPULAR[service.id] ?? 1 }, () => service))
+  const intro = services.find(({ id }) => id === INTRO)
   const day: Omit<Appointment, 'id'>[] = []
+  // Bir kişi günde bir kez gelir
+  const busy = new Set<string>()
 
   let minute = OPENING_HOUR * 60
   while (minute < CLOSING_HOUR * 60) {
-    const service = random.pick(choices)
-    const isBooked = random.next() < load && minute + service.minutes <= CLOSING_HOUR * 60
-    // Her adım aynı sayıda rastgele değer tüketir: saat ilerledikçe diğer kayıtlar değişmez
     const client = pickClient(clients, busy, random)
+    const regular = random.pick(choices)
+    const service = known.has(client.id) ? regular : (intro ?? regular)
+    const isBooked = random.next() < load && minute + service.minutes <= CLOSING_HOUR * 60
     const slot = { date, start: toTime(minute), end: toTime(minute + service.minutes) }
     const status = statusOf(slot, now, random)
     if (isBooked) {
       busy.add(client.id)
+      if (status !== 'cancelled') known.add(client.id)
       day.push({
         ...slot,
         client,
@@ -101,20 +126,29 @@ function createDay(
 export function createAppointments(clients: Client[], now = new Date()): Appointment[] {
   const random = createRandom(SEED)
   const today = dayjs(now).startOf('day')
+  const known = new Set(clients.slice(0, FOUNDING_CLIENTS).map(({ id }) => id))
 
   return Array.from({ length: PAST_DAYS + FUTURE_DAYS + 1 }, (_, i) => i - PAST_DAYS)
     .flatMap((offset) => {
       const date = today.add(offset, 'day').format('YYYY-MM-DD')
-      const joined = joinedBy(offset, clients)
-      const busy = new Set<string>()
       // Geçmişte yavaş bir büyüme, ileride giderek boşalan takvim
       const load =
         offset > 0
           ? BASE_LOAD * (1 - offset / (FUTURE_DAYS * 1.15))
           : BASE_LOAD * (1 + offset / (PAST_DAYS * 2.5))
-      return specialists
-        .filter((specialist) => !isDayOff(specialist, date))
-        .flatMap((specialist) => createDay(specialist, date, load, joined, busy, now, random))
+      return specialists.flatMap((specialist, index) =>
+        isDayOff(specialist, date)
+          ? []
+          : createDay(
+              specialist,
+              date,
+              load,
+              clientsOf(index, offset, clients),
+              known,
+              now,
+              random,
+            ),
+      )
     })
     .map((appointment, i) => ({ ...appointment, id: `appointment-${i + 1}` }))
 }

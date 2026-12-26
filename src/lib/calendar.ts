@@ -109,7 +109,7 @@ export function shiftAnchor(anchor: string, view: CalendarView, direction: 1 | -
   return dayjs(anchor).add(direction, view).format(DATE_KEY)
 }
 
-export function eventStart(event: TimeSlot): Date {
+export function eventStart(event: Pick<TimeSlot, 'date' | 'start'>): Date {
   return dayjs(`${event.date}T${event.start}`).toDate()
 }
 

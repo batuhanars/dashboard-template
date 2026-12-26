@@ -1,27 +1,22 @@
 <script setup lang="ts">
 import { CalendarCheck2, Check, UserX } from 'lucide-vue-next'
-import { toast } from 'vue-sonner'
 import { eventStart } from '@/lib/calendar'
 import { formatDayMonth } from '@/lib/format'
-import type { Appointment, AppointmentStatus } from '../appointments'
+import type { Appointment } from '../appointments'
 import { useBookingStore } from '../store'
 import AppointmentStatusBadge from './AppointmentStatusBadge.vue'
+import { useAppointmentActions } from './useAppointmentActions'
 import type { BookingOverview } from './useBookingOverview'
 
 const props = defineProps<{ overview: BookingOverview }>()
 const emit = defineEmits<{ edit: [id: string] }>()
 
-const { t } = useI18n()
 const store = useBookingStore()
+const { apply } = useAppointmentActions()
 const { upcoming, today, now } = props.overview
 
 const isRunning = (item: Appointment) => eventStart(item) <= now.value
 const specialistName = (id: string) => store.specialists.find((item) => item.id === id)?.name
-
-function finish(item: Appointment, status: AppointmentStatus) {
-  store.setStatus(item.id, status)
-  toast.success(t(`booking.toast.${status}`, { name: item.client.name }))
-}
 </script>
 
 <template>
@@ -63,11 +58,11 @@ function finish(item: Appointment, status: AppointmentStatus) {
           </span>
         </button>
         <div v-if="isRunning(item)" class="flex gap-1.5">
-          <Button size="sm" variant="outline" @click="finish(item, 'done')">
-            <Check />{{ $t('booking.overview.came') }}
+          <Button size="sm" variant="outline" @click="apply(item, 'done')">
+            <Check />{{ $t('booking.action.done') }}
           </Button>
-          <Button size="sm" variant="ghost" @click="finish(item, 'noShow')">
-            <UserX />{{ $t('booking.overview.missed') }}
+          <Button size="sm" variant="ghost" @click="apply(item, 'noShow')">
+            <UserX />{{ $t('booking.action.noShow') }}
           </Button>
         </div>
         <AppointmentStatusBadge v-else :status="item.status" />

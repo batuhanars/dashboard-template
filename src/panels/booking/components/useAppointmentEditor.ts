@@ -4,7 +4,7 @@ import { isOpen, type Appointment, type AppointmentDraft, type Specialist } from
 import { conflictOf, firstOpening } from '../schedule'
 import { useBookingStore } from '../store'
 
-/** Randevu açma, düzenleme ve taşıma; Özet ve Takvim aynı davranışı kullanır. */
+/** Randevu açma, düzenleme ve taşıma; bütün sayfalar aynı davranışı kullanır. */
 export function useAppointmentEditor() {
   const { t } = useI18n()
   const store = useBookingStore()
@@ -28,7 +28,7 @@ export function useAppointmentEditor() {
       : firstOpening(from, candidates, minutesOf, store.appointments, store.now)
     const specialist = opening?.specialist ?? candidates[0]
     return {
-      clientId: '',
+      clientId: preset.clientId ?? '',
       serviceId: specialist ? mainService(specialist) : '',
       specialistId: specialist?.id ?? '',
       date: opening?.date ?? from,
@@ -52,6 +52,12 @@ export function useAppointmentEditor() {
       ...(startMinute !== undefined && { start: toTime(startMinute) }),
       ...(specialistId && { specialistId }),
     })
+    open.value = true
+  }
+
+  function createFor(clientId: string) {
+    editing.value = null
+    draft.value = emptyDraft({ clientId })
     open.value = true
   }
 
@@ -100,7 +106,7 @@ export function useAppointmentEditor() {
     })
   }
 
-  return { open, editing, draft, create, edit, save, move }
+  return { open, editing, draft, create, createFor, edit, save, move }
 }
 
 export type AppointmentEditor = ReturnType<typeof useAppointmentEditor>

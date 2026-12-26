@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { formatCurrency } from '@/lib/format'
 import { toDateKey } from '@/lib/calendar'
-import { APPOINTMENT_STATUSES, type AppointmentDraft } from '../appointments'
+import type { AppointmentDraft } from '../appointments'
 import { useBookingStore } from '../store'
 import { useAppointmentForm } from './useAppointmentForm'
 
@@ -9,7 +9,7 @@ const props = defineProps<{ initial: AppointmentDraft; editingId?: string }>()
 const emit = defineEmits<{ save: [draft: AppointmentDraft]; cancel: [] }>()
 
 const store = useBookingStore()
-const { fields, errors, minutes, services, specialists, starts, isOff, submit } =
+const { fields, errors, minutes, services, specialists, starts, isOff, statuses, submit } =
   useAppointmentForm(props, (draft) => emit('save', draft))
 const { clientId, specialistId, serviceId, date, start, status, note } = fields
 
@@ -97,7 +97,7 @@ const minDate = props.editingId && props.initial.date < today ? props.initial.da
         <Select v-model="status">
           <SelectTrigger id="appointment-status" class="w-full"><SelectValue /></SelectTrigger>
           <SelectContent>
-            <SelectItem v-for="item in APPOINTMENT_STATUSES" :key="item" :value="item">
+            <SelectItem v-for="item in statuses" :key="item" :value="item">
               {{ $t(`booking.status.${item}`) }}
             </SelectItem>
           </SelectContent>

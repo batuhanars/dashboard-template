@@ -19,6 +19,16 @@ export const bookingPanel: Panel = {
         labelKey: 'booking.nav.calendar',
         path: '/panels/booking/calendar',
       },
+      {
+        name: 'booking-appointments',
+        labelKey: 'booking.nav.appointments',
+        path: '/panels/booking/appointments',
+      },
+      {
+        name: 'booking-clients',
+        labelKey: 'booking.nav.clients',
+        path: '/panels/booking/clients',
+      },
     ],
   },
   route: {
@@ -38,6 +48,28 @@ export const bookingPanel: Panel = {
         name: 'booking-calendar',
         component: () => import('./CalendarView.vue'),
         meta: { requiresAuth: true, titleKey: 'booking.nav.calendar' },
+      },
+      {
+        path: 'appointments',
+        name: 'booking-appointments',
+        component: () => import('./AppointmentsView.vue'),
+        meta: { requiresAuth: true, titleKey: 'booking.nav.appointments' },
+      },
+      {
+        path: 'clients',
+        name: 'booking-clients',
+        component: () => import('./ClientsView.vue'),
+        meta: { requiresAuth: true, titleKey: 'booking.nav.clients' },
+      },
+      {
+        path: 'clients/:id',
+        name: 'booking-client',
+        component: () => import('./ClientView.vue'),
+        meta: {
+          requiresAuth: true,
+          titleKey: 'booking.client.detail',
+          parent: 'booking-clients',
+        },
       },
     ],
   },

@@ -12,13 +12,17 @@ const { open, editing, draft } = props.editor
     <SheetContent class="w-full sm:max-w-md">
       <SheetHeader>
         <SheetTitle>{{ $t(editing ? 'booking.form.edit' : 'booking.form.new') }}</SheetTitle>
-        <SheetDescription>
-          {{
-            editing
-              ? `${editing.client.phone} · ${formatCurrency(editing.price)}`
-              : $t('booking.form.newDesc')
-          }}
+        <SheetDescription v-if="editing">
+          <RouterLink
+            :to="{ name: 'booking-client', params: { id: editing.client.id } }"
+            class="text-primary font-medium hover:underline"
+            @click="open = false"
+          >
+            {{ editing.client.name }}
+          </RouterLink>
+          {{ ` · ${editing.client.phone} · ${formatCurrency(editing.price)}` }}
         </SheetDescription>
+        <SheetDescription v-else>{{ $t('booking.form.newDesc') }}</SheetDescription>
       </SheetHeader>
       <AppointmentForm
         :initial="draft"

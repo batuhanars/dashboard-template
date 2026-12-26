@@ -1,7 +1,12 @@
 {
   "booking": {
     "title": "Randevu",
-    "nav": { "overview": "Özet", "calendar": "Takvim" },
+    "nav": {
+      "overview": "Özet",
+      "calendar": "Takvim",
+      "appointments": "Randevular",
+      "clients": "Danışanlar"
+    },
     "off": "İzinli",
     "minutes": "{count} dk",
     "status": {
@@ -11,7 +16,11 @@
       "noShow": "Gelmedi",
       "cancelled": "İptal"
     },
-    "role": { "physio": "Fizyoterapist", "psychology": "Psikolog", "nutrition": "Diyetisyen" },
+    "role": {
+      "physio": "Fizyoterapist",
+      "psychology": "Psikolog",
+      "nutrition": "Diyetisyen"
+    },
     "service": {
       "intro": "İlk görüşme",
       "physio": "Fizyoterapi seansı",
@@ -27,7 +36,8 @@
       "date": "Tarih",
       "start": "Saat",
       "status": "Durum",
-      "note": "Not"
+      "note": "Not",
+      "price": "Ücret"
     },
     "form": {
       "new": "Yeni randevu",
@@ -53,7 +63,10 @@
       "notMoved": "Randevu taşınamadı",
       "confirmed": "{name} için randevu onaylandı",
       "done": "{name} geldi olarak işaretlendi",
-      "noShow": "{name} gelmedi olarak işaretlendi"
+      "noShow": "{name} gelmedi olarak işaretlendi",
+      "cancelled": "{name} için randevu iptal edildi",
+      "clientAdded": "Danışan eklendi",
+      "clientUpdated": "Danışan güncellendi"
     },
     "calendar": {
       "subtitle": "Randevuyu sürükleyerek taşıyın, boş bir saate tıklayarak yenisini açın",
@@ -73,12 +86,9 @@
       "upcomingDesc": "Süren ve yaklaşan görüşmeler",
       "openCalendar": "Takvimi aç",
       "noUpcoming": "Yaklaşan randevu yok",
-      "came": "Geldi",
-      "missed": "Gelmedi",
       "pending": "Onay bekleyenler",
       "pendingDesc": "{count} randevu yanıt bekliyor",
       "noPending": "Onay bekleyen randevu yok",
-      "confirm": "Onayla",
       "confirmNamed": "{name} randevusunu onayla",
       "loads": "Uzman doluluğu",
       "loadsDesc": "Bugün dahil önümüzdeki 7 gün",
@@ -86,7 +96,56 @@
       "appointments": "{count} randevu",
       "busy": "En yoğun saatler",
       "busyDesc": "Son 30 günde başlayan randevular; koyu renk daha yoğun",
-      "busyCell": "{day} {time}: {count} randevu"
+      "busyCell": "{day} {time}: {count} randevu",
+      "all": "Tümünü gör"
+    },
+    "action": {
+      "edit": "Düzenle",
+      "confirmed": "Onayla",
+      "done": "Geldi",
+      "noShow": "Gelmedi",
+      "cancelled": "İptal et"
+    },
+    "segment": {
+      "active": "Devam eden",
+      "new": "Yeni",
+      "inactive": "Uzun süredir gelmeyen"
+    },
+    "list": {
+      "subtitle": "Randevuları duruma, uzmana ve tarihe göre süzün",
+      "upcoming": "Yaklaşan",
+      "anyDate": "Tüm tarihler",
+      "actionsOf": "{name} randevusunun işlemleri"
+    },
+    "client": {
+      "subtitle": "Kim ne sıklıkta geliyor, kim uzaklaşıyor",
+      "detail": "Danışan detayı",
+      "new": "Yeni danışan",
+      "edit": "Danışanı düzenle",
+      "formDesc": "Randevu verirken bu bilgiler kullanılır.",
+      "name": "Ad soyad",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "emailOptional": "E-posta (isteğe bağlı)",
+      "invalidPhone": "Geçerli bir telefon numarası girin",
+      "phoneTaken": "Bu numara {name} adına kayıtlı",
+      "visits": "Görüşme",
+      "last": "Son görüşme",
+      "next": "Sıradaki randevu",
+      "none": "Yok",
+      "spent": "Toplam ödeme",
+      "attendance": "Gelme oranı",
+      "contact": "İletişim",
+      "services": "Aldığı hizmetler",
+      "times": "{count} kez",
+      "upcoming": "Yaklaşan randevular",
+      "history": "Geçmiş ve iptaller",
+      "noHistory": "Henüz geçmiş görüşme yok",
+      "since": "İlk randevusu: {date}",
+      "noAppointments": "Henüz randevusu yok",
+      "back": "Danışanlara dön",
+      "notFound": "Danışan bulunamadı",
+      "notFoundDesc": "Kayıt silinmiş ya da adres yanlış olabilir."
     }
   }
 }

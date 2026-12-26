@@ -1,4 +1,5 @@
-import type { AppointmentDraft } from '../appointments'
+import { eventStart } from '@/lib/calendar'
+import { APPOINTMENT_STATUSES, type AppointmentDraft } from '../appointments'
 import { endOf, freeStarts, isDayOff } from '../schedule'
 import { useBookingStore } from '../store'
 
@@ -36,6 +37,8 @@ export function useAppointmentForm(
   const keepsPlace = computed(
     () =>
       !!editingId &&
+      // İptal edilen randevunun saati başkasına verilmiş olabilir
+      (initial.status !== 'cancelled' || status.value === 'cancelled') &&
       specialistId.value === initial.specialistId &&
       serviceId.value === initial.serviceId &&
       date.value === initial.date,
@@ -61,6 +64,17 @@ export function useAppointmentForm(
     },
     { immediate: true },
   )
+
+  /** Başlamamış görüşme tamamlandı ya da gelmedi olarak işaretlenemez. */
+  const statuses = computed(() => {
+    const hasStarted =
+      !!date.value &&
+      !!start.value &&
+      eventStart({ date: date.value, start: start.value }) <= store.now
+    return APPOINTMENT_STATUSES.filter(
+      (item) => hasStarted || item === status.value || (item !== 'done' && item !== 'noShow'),
+    )
+  })
 
   const submitted = ref(false)
   const errors = computed(() => ({
@@ -91,6 +105,7 @@ export function useAppointmentForm(
     specialists: store.specialists,
     starts,
     isOff,
+    statuses,
     submit,
   }
 }

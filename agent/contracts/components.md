@@ -81,13 +81,13 @@ Detaydan listeye dönüş. `to: string` liste route adıdır; listeden gelindiys
 
 ```ts
 // Liste süzgeçleri adreste durur (q, page ve sayfanın kendi parametreleri)
-useListQuery(): { param(name); patch(changes); filter(name); search: Ref<string>; pageIndex: Ref<number> }
+useListQuery(): { param(name); patch(changes); filter(name); search: Ref<string>; range: Ref<DateRange | null>; pageIndex: Ref<number> }
 
 // Bellekteki kayıtları sıralar ve sayfalar; karşılaştırıcı adı DataTable sütun kimliğidir
 useListRows(items, comparators, pageIndex): { sorting, pageCount, rows }
 ```
 
-Süzgeç değiştiren `patch` çağrısı `page: undefined` da göndermeli. `DataTable`'a `page-index` ve `initial-filter` ver.
+`range` adresteki `from` ve `to` günleridir. Liste kısalıp açık sayfa boş kalırsa son sayfaya dönülür. Süzgeç değiştiren `patch` çağrısı `page: undefined` da göndermeli. `DataTable`'a `page-index` ve `initial-filter` ver.
 
 ## Gelen kutusu — `components/inbox/` + `composables/useInbox.ts`
 

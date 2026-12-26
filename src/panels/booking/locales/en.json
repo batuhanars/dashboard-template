@@ -1,7 +1,12 @@
 {
   "booking": {
     "title": "Appointments",
-    "nav": { "overview": "Overview", "calendar": "Calendar" },
+    "nav": {
+      "overview": "Overview",
+      "calendar": "Calendar",
+      "appointments": "Appointments",
+      "clients": "Clients"
+    },
     "off": "Day off",
     "minutes": "{count} min",
     "status": {
@@ -31,7 +36,8 @@
       "date": "Date",
       "start": "Time",
       "status": "Status",
-      "note": "Note"
+      "note": "Note",
+      "price": "Price"
     },
     "form": {
       "new": "New appointment",
@@ -57,7 +63,10 @@
       "notMoved": "Appointment not moved",
       "confirmed": "Appointment confirmed for {name}",
       "done": "{name} marked as attended",
-      "noShow": "{name} marked as a no-show"
+      "noShow": "{name} marked as a no-show",
+      "cancelled": "Appointment cancelled for {name}",
+      "clientAdded": "Client added",
+      "clientUpdated": "Client updated"
     },
     "calendar": {
       "subtitle": "Drag an appointment to move it, or click a free time to add one",
@@ -77,12 +86,9 @@
       "upcomingDesc": "Current and upcoming sessions",
       "openCalendar": "Open calendar",
       "noUpcoming": "No upcoming appointments",
-      "came": "Attended",
-      "missed": "No-show",
       "pending": "Awaiting approval",
       "pendingDesc": "{count} appointments need a reply",
       "noPending": "Nothing awaiting approval",
-      "confirm": "Confirm",
       "confirmNamed": "Confirm the appointment for {name}",
       "loads": "Specialist occupancy",
       "loadsDesc": "Next 7 days, including today",
@@ -90,7 +96,56 @@
       "appointments": "{count} appointments",
       "busy": "Busiest hours",
       "busyDesc": "Appointments started in the last 30 days; darker is busier",
-      "busyCell": "{day} {time}: {count} appointments"
+      "busyCell": "{day} {time}: {count} appointments",
+      "all": "View all"
+    },
+    "action": {
+      "edit": "Edit",
+      "confirmed": "Confirm",
+      "done": "Attended",
+      "noShow": "No-show",
+      "cancelled": "Cancel appointment"
+    },
+    "segment": {
+      "active": "Active",
+      "new": "New",
+      "inactive": "Not seen lately"
+    },
+    "list": {
+      "subtitle": "Filter appointments by status, specialist and date",
+      "upcoming": "Upcoming",
+      "anyDate": "Any date",
+      "actionsOf": "Actions for the appointment of {name}"
+    },
+    "client": {
+      "subtitle": "Who visits how often, and who is drifting away",
+      "detail": "Client details",
+      "new": "New client",
+      "edit": "Edit client",
+      "formDesc": "These details are used when booking.",
+      "name": "Full name",
+      "phone": "Phone",
+      "email": "Email",
+      "emailOptional": "Email (optional)",
+      "invalidPhone": "Enter a valid phone number",
+      "phoneTaken": "This number belongs to {name}",
+      "visits": "Sessions",
+      "last": "Last session",
+      "next": "Next appointment",
+      "none": "None",
+      "spent": "Total paid",
+      "attendance": "Attendance",
+      "contact": "Contact",
+      "services": "Services used",
+      "times": "{count}×",
+      "upcoming": "Upcoming appointments",
+      "history": "Past and cancelled",
+      "noHistory": "No past sessions yet",
+      "since": "First appointment: {date}",
+      "noAppointments": "No appointments yet",
+      "back": "Back to clients",
+      "notFound": "Client not found",
+      "notFoundDesc": "The record may have been removed or the address may be wrong."
     }
   }
 }
