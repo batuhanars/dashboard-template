@@ -3,7 +3,9 @@
     "title": "Cargo",
     "nav": {
       "overview": "Overview",
-      "shipments": "Shipments"
+      "shipments": "Shipments",
+      "couriers": "Couriers",
+      "branches": "Branches"
     },
     "status": {
       "accepted": "Accepted",
@@ -59,7 +61,8 @@
       "outForDelivery": "{no} is out for delivery",
       "undelivered": "{no} marked as delivery failed",
       "delivered": "{no} delivered",
-      "returned": "{no} returned to sender"
+      "returned": "{no} returned to sender",
+      "handedOver": "{count} shipments handed over to {name}"
     },
     "overview": {
       "title": "Cargo Overview",
@@ -127,6 +130,57 @@
       "invalidWeight": "Enter a weight between 0 and {max} kg",
       "quoteHint": "Select both branches to see the price",
       "create": "Accept shipment"
+    },
+    "courier": {
+      "subtitle": "Today's deliveries and 30-day success rate",
+      "detail": "Courier details",
+      "back": "Couriers",
+      "name": "Courier",
+      "allBranches": "All branches",
+      "tab": {
+        "busy": "Delivering",
+        "free": "Free"
+      },
+      "kpi": {
+        "busy": "Couriers delivering",
+        "pending": "Out for delivery",
+        "delivered": "Delivered today",
+        "success": "First-attempt success, 30 days"
+      },
+      "today": "Today",
+      "progress": "{done} / {total} completed",
+      "noRoute": "No deliveries today",
+      "pending": "On hand",
+      "delivered30": "Delivered in 30 days",
+      "success": "Success rate",
+      "route": "Today's deliveries",
+      "routeEmpty": "No shipments were given to this courier today",
+      "waiting": "Pending",
+      "handOver": "Hand over deliveries",
+      "handOverTo": "Hand over to",
+      "successDesc": "{count} completed attempts in the last 30 days",
+      "trend": "Daily results",
+      "trendDesc": "Last 14 days, excluding today",
+      "contact": "Contact",
+      "notFound": "Courier not found"
+    },
+    "branch": {
+      "subtitle": "Shipment volume and delivery performance over the last 30 days",
+      "map": "Volume by city",
+      "mapDesc": "Click a city to filter the branches below",
+      "provinceDesc": "{name}: {count} shipments, rank {rank}",
+      "noBranch": "No branches in this city",
+      "metric": "Direction shown",
+      "outgoing": "Outgoing",
+      "incoming": "Incoming",
+      "top": "Busiest cities",
+      "topDesc": "By the selected direction",
+      "list": "Branches",
+      "listOf": "Branches in {name}",
+      "clear": "All cities",
+      "waiting": "Waiting at branch",
+      "onTime": "On time",
+      "couriers": "Couriers"
     }
   }
 }

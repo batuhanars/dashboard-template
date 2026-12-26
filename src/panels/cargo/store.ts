@@ -1,11 +1,10 @@
 import type { Branch, Courier } from './branches'
 import { createBranches, createCouriers } from './data/branches'
 import { createShipments } from './data/shipments'
+import { deliveriesOf } from './deliveries'
 import {
-  courierIdOf,
   priceOf,
   promiseOf,
-  statusOf,
   type Shipment,
   type ShipmentDraft,
   type ShipmentEvent,
@@ -30,12 +29,13 @@ export const useCargoStore = defineStore('panel-cargo', () => {
   const plateOf = (id: string) => branchById.value.get(id)?.plate
   const courierName = (id: string | undefined) => (id && courierById.value.get(id)?.name) || ''
 
+  /** Bütün dağıtım denemeleri */
+  const deliveries = computed(() => shipments.value.flatMap(deliveriesOf))
   /** Kuryelerin üzerindeki, dağıtımda olan gönderi sayısı */
   const loads = computed(() => {
     const counts = new Map<string, number>()
-    for (const shipment of shipments.value) {
-      const id = courierIdOf(shipment)
-      if (id && statusOf(shipment) === 'outForDelivery') counts.set(id, (counts.get(id) ?? 0) + 1)
+    for (const { courierId, result } of deliveries.value) {
+      if (!result) counts.set(courierId, (counts.get(courierId) ?? 0) + 1)
     }
     return counts
   })
@@ -57,19 +57,20 @@ export const useCargoStore = defineStore('panel-cargo', () => {
     return shipment
   }
 
-  function addEvent(no: string, event: Omit<ShipmentEvent, 'at'>): void {
+  /** Aynı hareketi verilen gönderilerin hepsine işler. */
+  function addEvent(nos: readonly string[], event: Omit<ShipmentEvent, 'at'>): void {
     const at = new Date().toISOString()
     shipments.value = shipments.value.map((shipment) =>
-      shipment.no === no
+      nos.includes(shipment.no)
         ? { ...shipment, events: [...shipment.events, { ...event, at }] }
         : shipment,
     )
   }
 
-  /** Geri alma: gönderiyi verilen hâline döndürür. */
-  function restore(previous: Shipment): void {
-    shipments.value = shipments.value.map((shipment) =>
-      shipment.no === previous.no ? previous : shipment,
+  /** Geri alma: gönderileri verilen hâllerine döndürür. */
+  function restore(previous: readonly Shipment[]): void {
+    shipments.value = shipments.value.map(
+      (shipment) => previous.find(({ no }) => no === shipment.no) ?? shipment,
     )
   }
 
@@ -78,6 +79,7 @@ export const useCargoStore = defineStore('panel-cargo', () => {
     couriers,
     shipments,
     now,
+    deliveries,
     loads,
     branchName,
     plateOf,

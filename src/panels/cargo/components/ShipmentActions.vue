@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ChevronDown, Truck, Undo2 } from 'lucide-vue-next'
-import { FAIL_REASONS, nextStep, statusIcon, statusOf, type Shipment } from '../shipments'
+import { nextStep, statusIcon, statusOf, type Shipment } from '../shipments'
 import { useCargoStore } from '../store'
+import FailMenu from './FailMenu.vue'
 import { useShipmentActions } from './useShipmentActions'
 
 /** Gönderinin bulunduğu yere göre yapılabilecek işlemler. */
@@ -30,20 +31,10 @@ const couriers = computed(() =>
     >
       <Undo2 />{{ $t('cargo.action.returned') }}
     </Button>
-    <DropdownMenu v-if="status === 'outForDelivery'">
-      <DropdownMenuTrigger as-child>
-        <Button variant="outline">{{ $t('cargo.action.undelivered') }}<ChevronDown /></Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem
-          v-for="reason in FAIL_REASONS"
-          :key="reason"
-          @select="record(shipment, { status: 'undelivered', reason })"
-        >
-          {{ $t(`cargo.reason.${reason}`) }}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <FailMenu
+      v-if="status === 'outForDelivery'"
+      @select="record(shipment, { status: 'undelivered', reason: $event })"
+    />
     <DropdownMenu v-if="next === 'outForDelivery'">
       <DropdownMenuTrigger as-child>
         <Button><Truck />{{ $t('cargo.action.outForDelivery') }}<ChevronDown /></Button>

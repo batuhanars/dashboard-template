@@ -15,7 +15,8 @@ const FILTERS: ShipmentFilter[] = ['all', ...SHIPMENT_STATUSES, 'late']
 
 export function useShipmentsPage() {
   const store = useCargoStore()
-  const { param, patch, search, range, pageIndex } = useListQuery()
+  const { param, patch, filter: queryFilter, search, range, pageIndex } = useListQuery()
+  const branch = queryFilter('branch')
 
   const filter = computed<ShipmentFilter>({
     get: () => FILTERS.find((value) => value === param('status')) ?? 'all',
@@ -34,6 +35,7 @@ export function useShipmentsPage() {
     return store.shipments.filter(
       (shipment) =>
         isInRange(shipment) &&
+        (!branch.value || [shipment.fromId, shipment.toId].includes(branch.value)) &&
         (shipment.no.includes(digits) ||
           foldText(shipment.sender.name).includes(query) ||
           foldText(shipment.recipient.name).includes(query)),
@@ -58,6 +60,7 @@ export function useShipmentsPage() {
     filter,
     search,
     range,
+    branch,
     pageIndex,
     counts: computed(() => FILTERS.map((value) => ({ value, count: byFilter(value).length }))),
     ...list,

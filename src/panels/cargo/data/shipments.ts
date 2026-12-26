@@ -14,12 +14,12 @@ import {
 import { branchWeights } from './branches'
 
 const SEED = 58
-const DAYS = 45
+const DAYS = 38
 const FIRST_NO = 4_820_031_700
 const NO_STEP = 37
 const PERSON_COUNT = 300
-const WEEKDAY_COUNT = [22, 36] as const
-const SUNDAY_COUNT = [5, 9] as const
+const WEEKDAY_COUNT = [85, 125] as const
+const SUNDAY_COUNT = [18, 28] as const
 const COMPANY_RATE = 0.65
 const EXPRESS_RATE = 0.25
 /** Uzun yol: standart gönderinin bir gün daha yolda kalma olasılığı */
@@ -105,7 +105,7 @@ function createJourney(
   return [...events, { status: 'returned', at: at(day, 8, 9) }]
 }
 
-/** Son 45 günün gönderileri, yeniden eskiye. Hareketler şu ana kadar işlenmiştir. */
+/** Son 38 günün gönderileri, yeniden eskiye. Hareketler şu ana kadar işlenmiştir. */
 export function createShipments(
   branches: readonly Branch[],
   couriers: readonly Courier[],

@@ -11,6 +11,8 @@ export const cargoPanel: Panel = {
     children: [
       { name: 'cargo-overview', labelKey: 'cargo.nav.overview', path: '/panels/cargo/overview' },
       { name: 'cargo-shipments', labelKey: 'cargo.nav.shipments', path: '/panels/cargo/shipments' },
+      { name: 'cargo-couriers', labelKey: 'cargo.nav.couriers', path: '/panels/cargo/couriers' },
+      { name: 'cargo-branches', labelKey: 'cargo.nav.branches', path: '/panels/cargo/branches' },
     ],
   },
   route: {
@@ -40,6 +42,24 @@ export const cargoPanel: Panel = {
           titleKey: 'cargo.shipment.detail',
           parent: 'cargo-shipments',
         },
+      },
+      {
+        path: 'couriers',
+        name: 'cargo-couriers',
+        component: () => import('./CouriersView.vue'),
+        meta: { requiresAuth: true, titleKey: 'cargo.nav.couriers' },
+      },
+      {
+        path: 'couriers/:id',
+        name: 'cargo-courier',
+        component: () => import('./CourierView.vue'),
+        meta: { requiresAuth: true, titleKey: 'cargo.courier.detail', parent: 'cargo-couriers' },
+      },
+      {
+        path: 'branches',
+        name: 'cargo-branches',
+        component: () => import('./BranchesView.vue'),
+        meta: { requiresAuth: true, titleKey: 'cargo.nav.branches' },
       },
     ],
   },

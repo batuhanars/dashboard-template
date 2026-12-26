@@ -7,10 +7,10 @@ const FIRST_COURIER = 300
 /** Plaka, ilçe, gönderi payı ve kurye sayısı */
 // prettier-ignore
 const BRANCHES: [plate: number, district: string, weight: number, couriers: number][] = [
-  [34, 'Kadıköy', 14, 4], [34, 'Şişli', 12, 4], [34, 'Bağcılar', 11, 3],
-  [6, 'Çankaya', 11, 3], [6, 'Ostim', 6, 2], [35, 'Bornova', 10, 3],
-  [16, 'Nilüfer', 7, 2], [7, 'Muratpaşa', 7, 2], [1, 'Seyhan', 5, 2],
-  [42, 'Selçuklu', 4, 2], [27, 'Şehitkamil', 5, 2], [41, 'Gebze', 5, 2],
+  [34, 'Kadıköy', 14, 3], [34, 'Şişli', 12, 3], [34, 'Bağcılar', 11, 2],
+  [6, 'Çankaya', 11, 3], [6, 'Ostim', 6, 1], [35, 'Bornova', 10, 2],
+  [16, 'Nilüfer', 7, 2], [7, 'Muratpaşa', 7, 2], [1, 'Seyhan', 5, 1],
+  [42, 'Selçuklu', 4, 1], [27, 'Şehitkamil', 5, 1], [41, 'Gebze', 5, 1],
   [33, 'Yenişehir', 3, 1], [38, 'Melikgazi', 3, 1], [55, 'İlkadım', 3, 1],
   [61, 'Ortahisar', 2, 1], [26, 'Tepebaşı', 3, 1], [21, 'Kayapınar', 3, 1],
   [20, 'Pamukkale', 3, 1], [25, 'Yakutiye', 2, 1], [65, 'İpekyolu', 1, 1],

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { Plus } from 'lucide-vue-next'
+import BranchSelect from './components/BranchSelect.vue'
 import NewShipmentSheet from './components/NewShipmentSheet.vue'
 import { useShipmentColumns } from './components/useShipmentColumns'
 import { useShipmentsPage, type ShipmentFilter } from './components/useShipmentsPage'
 
 const { t } = useI18n()
-const { filter, search, range, sorting, pageIndex, counts, pageCount, rows } = useShipmentsPage()
+const { filter, search, range, branch, sorting, pageIndex, counts, pageCount, rows } =
+  useShipmentsPage()
 const columns = useShipmentColumns()
 const creating = ref(false)
 
@@ -37,10 +39,11 @@ const tabs = computed(() => counts.value.map((item) => ({ ...item, label: labelO
         @update:pagination="pageIndex = $event.pageIndex"
       >
         <template #toolbar>
+          <BranchSelect v-model="branch" class="w-full sm:ml-auto sm:w-52" />
           <DateRangePicker
             v-model="range"
             clearable
-            class="w-full sm:ml-auto sm:w-64"
+            class="w-full sm:w-64"
             align="end"
             :placeholder="$t('cargo.shipment.anyDate')"
           />

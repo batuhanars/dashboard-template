@@ -3,7 +3,9 @@
     "title": "Kargo",
     "nav": {
       "overview": "Özet",
-      "shipments": "Gönderiler"
+      "shipments": "Gönderiler",
+      "couriers": "Kuryeler",
+      "branches": "Şubeler"
     },
     "status": {
       "accepted": "Kabul edildi",
@@ -59,7 +61,8 @@
       "outForDelivery": "{no} dağıtıma çıktı",
       "undelivered": "{no} teslim edilemedi olarak işaretlendi",
       "delivered": "{no} teslim edildi",
-      "returned": "{no} göndericiye iade edildi"
+      "returned": "{no} göndericiye iade edildi",
+      "handedOver": "{count} gönderi {name} adlı kuryeye devredildi"
     },
     "overview": {
       "title": "Kargo Özeti",
@@ -127,6 +130,57 @@
       "invalidWeight": "0 ile {max} kg arasında bir ağırlık yazın",
       "quoteHint": "Ücret için iki şubeyi de seçin",
       "create": "Gönderiyi kabul et"
+    },
+    "courier": {
+      "subtitle": "Bugünkü dağıtım ve son 30 günün teslim başarısı",
+      "detail": "Kurye ayrıntısı",
+      "back": "Kuryeler",
+      "name": "Kurye",
+      "allBranches": "Bütün şubeler",
+      "tab": {
+        "busy": "Dağıtımda",
+        "free": "Boşta"
+      },
+      "kpi": {
+        "busy": "Dağıtımdaki kurye",
+        "pending": "Dağıtımdaki gönderi",
+        "delivered": "Bugün teslim edilen",
+        "success": "İlk denemede teslim, 30 gün"
+      },
+      "today": "Bugün",
+      "progress": "{done} / {total} sonuçlandı",
+      "noRoute": "Bugün dağıtımı yok",
+      "pending": "Üzerinde",
+      "delivered30": "30 günde teslim",
+      "success": "Teslim başarısı",
+      "route": "Bugünkü dağıtım",
+      "routeEmpty": "Bugün bu kuryeye verilen gönderi yok",
+      "waiting": "Bekliyor",
+      "handOver": "Dağıtımı devret",
+      "handOverTo": "Kime devredilsin?",
+      "successDesc": "Son 30 günde sonuçlanan {count} deneme",
+      "trend": "Günlük sonuçlar",
+      "trendDesc": "Bugün hariç son 14 gün",
+      "contact": "İletişim",
+      "notFound": "Kurye bulunamadı"
+    },
+    "branch": {
+      "subtitle": "Son 30 günün gönderi yoğunluğu ve teslim performansı",
+      "map": "Şehirlere göre yoğunluk",
+      "mapDesc": "Bir şehre tıklayınca aşağıdaki şubeler süzülür",
+      "provinceDesc": "{name}: {count} gönderi, {rank}. sırada",
+      "noBranch": "Bu şehirde şube yok",
+      "metric": "Gösterilen yön",
+      "outgoing": "Giden",
+      "incoming": "Gelen",
+      "top": "En yoğun şehirler",
+      "topDesc": "Seçili yöne göre",
+      "list": "Şubeler",
+      "listOf": "{name} şubeleri",
+      "clear": "Bütün şehirler",
+      "waiting": "Şubede bekleyen",
+      "onTime": "Zamanında teslim",
+      "couriers": "Kurye"
     }
   }
 }

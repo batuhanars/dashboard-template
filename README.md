@@ -117,6 +117,8 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | ![Kargo özeti (dark)](docs/panel-cargo-dark.webp) | ![Kargo özeti (light)](docs/panel-cargo-light.webp) |
 | ![Gönderiler (dark)](docs/panel-cargo-shipments-dark.webp) | ![Gönderiler (light)](docs/panel-cargo-shipments-light.webp) |
 | ![Gönderi ayrıntısı (dark)](docs/panel-cargo-shipment-dark.webp) | ![Gönderi ayrıntısı (light)](docs/panel-cargo-shipment-light.webp) |
+| ![Kuryeler (dark)](docs/panel-cargo-couriers-dark.webp) | ![Kuryeler (light)](docs/panel-cargo-couriers-light.webp) |
+| ![Şubeler (dark)](docs/panel-cargo-branches-dark.webp) | ![Şubeler (light)](docs/panel-cargo-branches-light.webp) |
 
 **UI Kit: Grafik ve İstatistik**
 
