@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { decimalText, parseDecimal } from '@/lib/decimal'
-import { formatCurrency } from '@/lib/format'
+import { formatCurrency, formatDecimal } from '@/lib/format'
 import { PAYMENT_METHODS, type InvoiceSummary, type Payment, type PaymentMethod } from '../invoices'
 import { useFinanceStore } from '../store'
 
@@ -41,7 +41,7 @@ function submit() {
           id="payment-amount"
           v-model="text"
           inputmode="decimal"
-          placeholder="0,00"
+          :placeholder="formatDecimal(0, 2)"
           :aria-invalid="!!error"
         />
         <p v-if="error" class="text-destructive text-xs">{{ error }}</p>

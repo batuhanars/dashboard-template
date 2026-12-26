@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { ShieldCheck } from 'lucide-vue-next'
+import { Check, ShieldCheck, X } from 'lucide-vue-next'
 import type { User, UserRole } from '@/types/api'
 
 const props = defineProps<{ user: User }>()
-
-const { t } = useI18n()
 
 const roleDescKey: Record<UserRole, string> = {
   admin: 'users.detail.permissions.adminDesc',
@@ -39,38 +37,26 @@ const permissions = computed(() => permissionsByRole[props.user.role])
 </script>
 
 <template>
-  <Card>
-    <CardHeader>
-      <CardTitle>{{ $t('users.detail.permissions.title') }}</CardTitle>
-    </CardHeader>
-    <CardContent class="space-y-4">
-      <div class="flex items-center gap-3 rounded-lg border border-border p-4">
-        <ShieldCheck class="size-8 shrink-0 text-primary" />
-        <div>
-          <p class="font-medium text-foreground">{{ $t(`users.roles.${user.role}`) }}</p>
-          <p class="text-sm text-muted-foreground">{{ $t(roleDescKey[user.role]) }}</p>
-        </div>
+  <PanelCard :title="$t('users.detail.permissions.title')" content-class="space-y-5">
+    <div class="bg-muted/40 flex items-center gap-3 rounded-lg border p-4">
+      <ShieldCheck class="text-primary size-8 shrink-0" aria-hidden="true" />
+      <div>
+        <p class="font-medium">{{ $t(`users.roles.${user.role}`) }}</p>
+        <p class="text-muted-foreground text-sm">{{ $t(roleDescKey[user.role]) }}</p>
       </div>
-
-      <div class="rounded-lg border border-border p-4">
-        <p class="mb-3 text-sm font-medium text-foreground">
-          {{ $t('users.detail.permissions.role') }}
-        </p>
-        <div class="space-y-2 text-sm">
-          <p v-for="perm in permissions" :key="perm.key" class="flex items-center gap-2">
-            <span
-              :class="
-                perm.allowed
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-rose-500 dark:text-rose-400'
-              "
-            >
-              {{ perm.allowed ? '✓' : '✗' }}
-            </span>
-            <span class="text-muted-foreground">{{ t(perm.key) }}</span>
-          </p>
-        </div>
-      </div>
-    </CardContent>
-  </Card>
+    </div>
+    <ul class="grid gap-3 text-sm sm:grid-cols-2">
+      <li v-for="item in permissions" :key="item.key" class="flex items-center gap-2.5">
+        <component
+          :is="item.allowed ? Check : X"
+          class="size-4 shrink-0"
+          :class="item.allowed ? 'text-success' : 'text-destructive'"
+          aria-hidden="true"
+        />
+        <span :class="!item.allowed && 'text-muted-foreground line-through'">
+          {{ $t(item.key) }}
+        </span>
+      </li>
+    </ul>
+  </PanelCard>
 </template>

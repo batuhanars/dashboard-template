@@ -4,8 +4,7 @@
   generic="T extends { id: string; sessions: number; cart: number; purchase: number; rate: number }"
 >
 import type { LucideIcon } from 'lucide-vue-next'
-import { formatNumber } from '@/lib/format'
-import { formatRate } from './format'
+import { formatNumber, formatPercent } from '@/lib/format'
 
 /** Dönüşümün kanala ya da cihaza göre dökümü */
 const props = defineProps<{
@@ -63,7 +62,7 @@ const iconOf = (id: T['id']) => props.icons[id]
                   :label="label(row.id)"
                 />
                 <span class="w-11 shrink-0 text-right font-semibold tabular-nums">
-                  {{ formatRate(row.rate) }}
+                  {{ formatPercent(row.rate) }}
                 </span>
               </span>
             </td>

@@ -1,75 +1,55 @@
 <script setup lang="ts">
-import { Sun, Moon } from 'lucide-vue-next'
+import { Moon, Sun } from 'lucide-vue-next'
+import type { Theme } from '@/stores/ui'
+import SettingRow from './SettingRow.vue'
 
-const { isDark, toggle: toggleTheme } = useTheme()
+const THEMES = [
+  { value: 'light', icon: Sun },
+  { value: 'dark', icon: Moon },
+] as const satisfies readonly { value: Theme; icon: unknown }[]
+
+const { theme, set: setTheme } = useTheme()
 const { locale, setLocale, available } = useLocale()
 </script>
 
 <template>
-  <Card>
-    <CardHeader>
-      <CardTitle>{{ $t('settings.appearance.title') }}</CardTitle>
-      <CardDescription>{{ $t('settings.appearance.subtitle') }}</CardDescription>
-    </CardHeader>
-    <CardContent class="space-y-6">
-      <!-- Tema -->
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="font-medium text-foreground">{{ $t('settings.appearance.theme') }}</p>
-          <p class="text-sm text-muted-foreground">{{ $t('settings.appearance.themeDesc') }}</p>
-        </div>
-        <div class="flex items-center gap-2 rounded-lg border border-border p-1">
-          <button
-            class="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors"
-            :class="
-              !isDark
-                ? 'bg-background text-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            "
-            @click="toggleTheme"
-          >
-            <Sun class="size-3.5" />
-            {{ $t('theme.light') }}
-          </button>
-          <button
-            class="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors"
-            :class="
-              isDark
-                ? 'bg-background text-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            "
-            @click="toggleTheme"
-          >
-            <Moon class="size-3.5" />
-            {{ $t('theme.dark') }}
-          </button>
-        </div>
+  <PanelCard
+    :title="$t('settings.appearance.title')"
+    :subtitle="$t('settings.appearance.subtitle')"
+    flush
+    content-class="divide-y border-t"
+  >
+    <SettingRow
+      :title="$t('settings.appearance.theme')"
+      :description="$t('settings.appearance.themeDesc')"
+    >
+      <div class="flex gap-1" role="group" :aria-label="$t('settings.appearance.theme')">
+        <Button
+          v-for="item in THEMES"
+          :key="item.value"
+          :variant="theme === item.value ? 'secondary' : 'ghost'"
+          :aria-pressed="theme === item.value"
+          @click="setTheme(item.value)"
+        >
+          <component :is="item.icon" />{{ $t(`theme.${item.value}`) }}
+        </Button>
       </div>
-
-      <Separator />
-
-      <!-- Dil -->
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="font-medium text-foreground">{{ $t('settings.appearance.locale') }}</p>
-          <p class="text-sm text-muted-foreground">{{ $t('settings.appearance.localeDesc') }}</p>
-        </div>
-        <div class="flex gap-1.5 rounded-lg border border-border p-1">
-          <button
-            v-for="lang in available"
-            :key="lang"
-            class="rounded-md px-3 py-1.5 text-sm transition-colors"
-            :class="
-              locale === lang
-                ? 'bg-background text-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            "
-            @click="setLocale(lang)"
-          >
-            {{ $t(`locale.${lang}`) }}
-          </button>
-        </div>
+    </SettingRow>
+    <SettingRow
+      :title="$t('settings.appearance.locale')"
+      :description="$t('settings.appearance.localeDesc')"
+    >
+      <div class="flex gap-1" role="group" :aria-label="$t('settings.appearance.locale')">
+        <Button
+          v-for="item in available"
+          :key="item"
+          :variant="locale === item ? 'secondary' : 'ghost'"
+          :aria-pressed="locale === item"
+          @click="setLocale(item)"
+        >
+          {{ $t(`locale.${item}`) }}
+        </Button>
       </div>
-    </CardContent>
-  </Card>
+    </SettingRow>
+  </PanelCard>
 </template>

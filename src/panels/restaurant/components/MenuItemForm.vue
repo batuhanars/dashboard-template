@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { decimalText, parseDecimal } from '@/lib/decimal'
+import { formatDecimal } from '@/lib/format'
 import { foldText } from '@/lib/search'
 import { MENU_CATEGORIES, type MenuItem, type MenuItemDraft } from '../menu'
 import { useRestaurantStore } from '../store'
@@ -76,7 +77,7 @@ function submit() {
           id="item-price"
           v-model="priceText"
           inputmode="decimal"
-          placeholder="0,00"
+          :placeholder="formatDecimal(0, 2)"
           :aria-invalid="!!errors.price"
         />
         <p v-if="errors.price" class="text-destructive text-xs">{{ errors.price }}</p>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Activity, Clock, Star, Wallet } from 'lucide-vue-next'
-import { formatCurrency } from '@/lib/format'
+import { formatCurrency, formatDecimal } from '@/lib/format'
 
 const { t } = useI18n()
 
 const asCurrency = (value: number) => formatCurrency(Math.round(value))
-const asRating = (value: number) => value.toFixed(1)
+const asRating = (value: number) => formatDecimal(value)
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 import { h } from 'vue'
 import type { ColumnDef } from '@tanstack/vue-table'
 import { RouterLink } from 'vue-router'
-import { formatNumber } from '@/lib/format'
-import { formatDuration, formatRate } from './format'
+import { formatChange, formatNumber, formatPercent } from '@/lib/format'
+import { formatDuration } from './format'
 import type { PageTableRow } from './usePagesTable'
 
 export function usePageColumns() {
@@ -11,8 +11,7 @@ export function usePageColumns() {
 
   function changeCell(change: number | undefined) {
     if (change === undefined) return number('—', 'text-muted-foreground')
-    const text = `${change > 0 ? '+' : ''}${formatRate(change)}`
-    return number(text, change < 0 ? 'text-destructive' : 'text-success')
+    return number(formatChange(change), change < 0 ? 'text-destructive' : 'text-success')
   }
 
   return computed<ColumnDef<PageTableRow, unknown>[]>(() => [
@@ -61,7 +60,7 @@ export function usePageColumns() {
       id: 'exitRate',
       accessorFn: ({ exitRate }) => exitRate,
       header: () => t('analytics.pages.exitRate'),
-      cell: ({ row }) => number(formatRate(row.original.exitRate)),
+      cell: ({ row }) => number(formatPercent(row.original.exitRate)),
     },
   ])
 }

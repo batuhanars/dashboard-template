@@ -1,36 +1,36 @@
 <script setup lang="ts">
+import { Trash2, UserX } from 'lucide-vue-next'
+
 defineProps<{
   count: number
   bulkDeactivatePending: boolean
   bulkRemovePending: boolean
 }>()
-
-const emit = defineEmits<{
-  'bulk-deactivate': []
-  'bulk-remove': []
-}>()
+defineEmits<{ bulkDeactivate: []; bulkRemove: [] }>()
 </script>
 
 <template>
-  <div class="border-border bg-muted/50 flex items-center gap-3 rounded-lg border px-4 py-2.5">
-    <span class="text-foreground text-sm font-medium">
-      {{ $t('users.list.selected', { count }) }}
-    </span>
+  <div
+    class="border-primary/30 bg-primary/5 flex flex-wrap items-center gap-3 rounded-xl border px-4 py-2.5"
+  >
+    <span class="text-sm font-medium">{{ $t('users.list.selected', { count }) }}</span>
     <div class="ml-auto flex gap-2">
-      <button
-        class="border-border bg-background hover:bg-accent rounded-md border px-3 py-1 text-xs font-medium"
+      <Button
+        variant="outline"
+        size="sm"
         :disabled="bulkDeactivatePending"
-        @click="emit('bulk-deactivate')"
+        @click="$emit('bulkDeactivate')"
       >
-        {{ $t('users.list.bulkDeactivate') }}
-      </button>
-      <button
-        class="bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-md px-3 py-1 text-xs font-medium"
+        <UserX />{{ $t('users.list.bulkDeactivate') }}
+      </Button>
+      <Button
+        variant="destructive"
+        size="sm"
         :disabled="bulkRemovePending"
-        @click="emit('bulk-remove')"
+        @click="$emit('bulkRemove')"
       >
-        {{ $t('users.list.bulkRemove') }}
-      </button>
+        <Trash2 />{{ $t('users.list.bulkRemove') }}
+      </Button>
     </div>
   </div>
 </template>

@@ -13,7 +13,6 @@
     "lessons": "{count} ders",
     "studentCount": "{count} öğrenci",
     "daysAgo": "{count} gün önce",
-    "ratingOf": "{max} üzerinden {rating}",
     "progressOf": "{name} ilerlemesi",
     "category": {
       "software": "Yazılım",
@@ -135,8 +134,6 @@
       "passed": "Öğrencilerin {share} kadarı geçti",
       "passedNamed": "{lesson} dersini geçenler",
       "reviews": "Yorumlar",
-      "reviewCount": "{count} yorum",
-      "starCount": "{rating} yıldız verenler",
       "noReviews": "Henüz yorum yok",
       "back": "Kurslara dön",
       "notFound": "Kurs bulunamadı",

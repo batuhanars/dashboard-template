@@ -1,38 +1,44 @@
 <script setup lang="ts">
+import type { UserStatus } from '@/types/api'
 import { useUsersColumns } from './components/useUsersColumns'
 import UsersFilterBar from './components/UsersFilterBar.vue'
 import UsersBulkActionBar from './components/UsersBulkActionBar.vue'
 
-const router = useRouter()
+const STATUS_TABS: (UserStatus | 'all')[] = ['all', 'active', 'pending', 'inactive']
 
+const { t } = useI18n()
 const {
   filterRole,
   filterStatus,
+  range,
+  search,
+  sorting,
+  pageIndex,
   selectedRows,
   data,
   isPending,
   pageCount,
-  pageIndex,
   bulkRemoveMutation,
   bulkDeactivateMutation,
   handleDelete,
   handleBulkRemove,
   handleBulkDeactivate,
-  onPagination,
-  onSorting,
-  onGlobalFilter,
 } = useUsersList()
 
-const { columns } = useUsersColumns(
-  (user) => router.push(`/users/${user.id}`),
-  handleDelete,
+const columns = useUsersColumns(handleDelete)
+const tabs = computed(() =>
+  STATUS_TABS.map((value) => ({
+    value,
+    label: value === 'all' ? t('common.all') : t(`users.statuses.${value}`),
+  })),
 )
 </script>
 
 <template>
   <div class="space-y-5">
     <div>
-      <h1 class="text-foreground text-xl font-bold tracking-tight">{{ $t('users.list.title') }}</h1>
+      <h1 class="text-xl font-bold tracking-tight">{{ $t('users.list.title') }}</h1>
+      <p class="text-muted-foreground mt-0.5 text-sm">{{ $t('users.list.subtitle') }}</p>
     </div>
 
     <Transition name="fade">
@@ -46,27 +52,25 @@ const { columns } = useUsersColumns(
       />
     </Transition>
 
-    <DataTable
-      :columns="columns"
-      :data="data?.data ?? []"
-      :loading="isPending"
-      :page-count="pageCount"
-      :page-index="pageIndex"
-      enable-row-selection
-      @update:pagination="onPagination"
-      @update:sorting="onSorting"
-      @update:global-filter="onGlobalFilter"
-      @row-selection-change="(rows) => (selectedRows = rows)"
-    >
-      <template #toolbar>
-        <UsersFilterBar
-          :filter-role="filterRole"
-          :filter-status="filterStatus"
-          @update:filter-role="(v) => (filterRole = v)"
-          @update:filter-status="(v) => (filterStatus = v)"
-        />
-      </template>
-    </DataTable>
+    <FolderTabs v-model="filterStatus" :items="tabs">
+      <DataTable
+        :columns="columns"
+        :data="data?.data ?? []"
+        :loading="isPending"
+        :page-count="pageCount"
+        :page-index="pageIndex"
+        :initial-filter="search"
+        enable-row-selection
+        @update:pagination="pageIndex = $event.pageIndex"
+        @update:sorting="sorting = $event"
+        @update:global-filter="search = $event"
+        @row-selection-change="selectedRows = $event"
+      >
+        <template #toolbar>
+          <UsersFilterBar v-model:role="filterRole" v-model:range="range" />
+        </template>
+      </DataTable>
+    </FolderTabs>
   </div>
 </template>
 

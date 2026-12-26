@@ -1,31 +1,34 @@
 import dayjs from 'dayjs'
-import { daysBetween, shiftDate, weekOf, type PhaseId } from '../projects'
+import type { RouteLocationRaw } from 'vue-router'
+import type { ChartColor } from '@/lib/chart-colors'
+import { daysBetween, shiftDate, weekOf } from '@/lib/day'
 
-export interface TimelineBar {
+export interface GanttBar {
   id: string
-  phase: PhaseId
   label: string
+  color: ChartColor
+  /** YYYY-MM-DD; iki uç da dahil */
   start: string
   end: string
-  /** 0–100 */
+  /** Dolu kısım, 0–100 */
   progress: number
 }
-export interface TimelineRow {
+export interface GanttRow<B extends GanttBar = GanttBar> {
   id: string
   name: string
   hint?: string
-  /** Verilirse ad projeye bağlanır. */
-  projectId?: string
-  bars: TimelineBar[]
+  /** Verilirse ad bağlantı olur. */
+  to?: RouteLocationRaw
+  bars: readonly B[]
 }
 
 /** Şeridin iki ucunda bırakılan boşluk, gün */
 const MARGIN_DAYS = 7
 /** Her günün en az genişliği */
-export const DAY_PX = 7
+const DAY_PX = 7
 
 /** Çubukların ve ay başlıklarının yerini, görünen aralığın yüzdesi olarak hesaplar. */
-export function useTimeline(rows: () => readonly TimelineRow[], today: () => string) {
+export function useGantt(rows: () => readonly GanttRow[], today: () => string) {
   const { locale } = useI18n()
 
   const range = computed(() => {

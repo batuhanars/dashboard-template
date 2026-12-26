@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatShare } from '@/lib/format'
 import type { Tone } from '@/lib/tones'
 
 const usage: { key: string; value: number; tone: Tone }[] = [
@@ -13,6 +14,8 @@ const funnel = [
   { key: 'checkout', value: 2980 },
   { key: 'paid', value: 2140 },
 ]
+
+const roundedShare = (value: number) => formatShare(Math.round(value))
 
 function funnelShare(value: number): number {
   return Math.round((value / funnel[0].value) * 100)
@@ -38,7 +41,9 @@ function funnelShare(value: number): number {
       <div v-for="item in usage" :key="item.key">
         <div class="mb-1.5 flex justify-between text-sm">
           <span class="text-muted-foreground">{{ $t(`uiKit.charts.resource.${item.key}`) }}</span>
-          <span class="font-semibold tabular-nums"><AnimatedNumber :value="item.value" />%</span>
+          <span class="font-semibold tabular-nums"
+            ><AnimatedNumber :value="item.value" :format="roundedShare"
+          /></span>
         </div>
         <ProgressBar
           :value="item.value"
@@ -58,7 +63,9 @@ function funnelShare(value: number): number {
           <span class="text-muted-foreground">{{ $t(`uiKit.charts.step.${step.key}`) }}</span>
           <span class="tabular-nums">
             <span class="font-semibold"><AnimatedNumber :value="step.value" /></span>
-            <span class="text-muted-foreground ml-1.5 text-xs">{{ funnelShare(step.value) }}%</span>
+            <span class="text-muted-foreground ml-1.5 text-xs">{{
+              formatShare(funnelShare(step.value))
+            }}</span>
           </span>
         </div>
         <ProgressBar

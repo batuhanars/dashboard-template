@@ -18,7 +18,9 @@ const props = defineProps<{
 
 const { theme, animation, tooltip, cartesianOptions } = useChartTheme()
 
-const chartKey = computed(() => `${props.type}-${theme.value}`)
+const { locale } = useI18n()
+// Eksen yazıları temaya ve dile göre yeniden çizilir
+const chartKey = computed(() => `${props.type}-${theme.value}-${locale.value}`)
 
 const mergedOptions = computed(() => {
   const base =

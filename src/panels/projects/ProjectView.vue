@@ -10,7 +10,7 @@ import TaskSheet from './components/TaskSheet.vue'
 import { usePhaseEditor } from './components/usePhaseEditor'
 import { useProjectSummary } from './components/useProjectSummary'
 import { useTaskEditor } from './components/useTaskEditor'
-import { projectEnd, projectStart } from './projects'
+import { phaseColor, projectEnd, projectStart } from './projects'
 import { useProjectsStore } from './store'
 import { progressOf, totalHours } from './tasks'
 
@@ -40,7 +40,7 @@ const rows = computed(() =>
       id: phase.id,
       name: label,
       hint: t('projects.taskCount', items.length),
-      bars: [{ ...phase, phase: phase.id, label, progress }],
+      bars: [{ ...phase, phase: phase.id, color: phaseColor[phase.id], label, progress }],
     }
   }),
 )

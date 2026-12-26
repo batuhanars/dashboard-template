@@ -1,7 +1,7 @@
 import { createRandom } from '@/lib/mocks/random'
 import { exitRateOf, nextPageOf, pickLandingPage, pickProfile } from '../data/sessions'
 import type { Channel, Device } from '../sessions'
-import { countBy } from '../stats'
+import { countBy } from '@/lib/count'
 
 const START_COUNT = 34
 /** Bir adımda sayfa değiştirme ya da çıkma olasılığı */

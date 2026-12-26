@@ -1,12 +1,11 @@
-import type { Tone } from '@/lib/tones'
-import { shiftDate, weekOf, type Member } from '../projects'
+import { shiftDate, weekOf } from '@/lib/day'
+import { type Member } from '../projects'
 import { useProjectsStore } from '../store'
 import { totalHours, type Task } from '../tasks'
 
 export const WEEK_COUNT = 6
 /** Bir kişinin haftalık proje saati */
 export const CAPACITY = 32
-const BUSY_SHARE = 0.75
 
 /** Kişilerin önümüzdeki haftalardaki yükü: iş, teslim tarihinin haftasına yazılır. */
 export function useWorkload() {
@@ -64,9 +63,3 @@ export function useWorkload() {
 }
 
 export type WorkloadRow = ReturnType<typeof useWorkload>['rows']['value'][number]
-
-export function loadTone(hours: number): Tone {
-  if (!hours) return 'neutral'
-  if (hours > CAPACITY) return 'danger'
-  return hours >= CAPACITY * BUSY_SHARE ? 'warning' : 'success'
-}

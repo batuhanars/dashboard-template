@@ -3,11 +3,15 @@ import 'dayjs/locale/tr'
 import { i18n } from '@/lib/i18n'
 import type { Granularity } from '@/types/api'
 
+/** Sayılar seçili dilin yazımıyla gösterilir: 1.644,5 ya da 1,644.5. */
+const numberLocale = () => (i18n.global.locale.value === 'tr' ? 'tr-TR' : 'en-US')
+
 export function formatCurrency(amount: number, currency = 'TRY'): string {
-  const locale = currency === 'USD' ? 'en-US' : currency === 'EUR' ? 'de-DE' : 'tr-TR'
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(numberLocale(), {
     style: 'currency',
     currency,
+    // İngilizcede "TRY" yerine "₺" yazılır
+    currencyDisplay: 'narrowSymbol',
     // Kuruş varsa iki hane: 161,50 (161,5 değil)
     minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     maximumFractionDigits: 2,
@@ -15,7 +19,15 @@ export function formatCurrency(amount: number, currency = 'TRY'): string {
 }
 
 export function formatNumber(value: number): string {
-  return new Intl.NumberFormat('tr-TR').format(value)
+  return new Intl.NumberFormat(numberLocale()).format(value)
+}
+
+/** Ondalık hanesi sabit sayı: puan için 4,0 gibi. */
+export function formatDecimal(value: number, digits = 1): string {
+  return new Intl.NumberFormat(numberLocale(), {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(value)
 }
 
 /** Seçili dilde yazar; şablonda çağrıldığında dil değişince kendiliğinden yenilenir. */
@@ -47,13 +59,26 @@ export function formatDateShort(dateStr: string | null | undefined): string {
   return dayjs(dateStr).format('DD.MM.YYYY')
 }
 
+/** 0–100 arası değeri yüzde olarak yazar: %2,4 ya da 2.4%. */
 export function formatPercent(value: number, digits = 1): string {
-  return `${value.toFixed(digits)}%`
+  return new Intl.NumberFormat(numberLocale(), {
+    style: 'percent',
+    maximumFractionDigits: digits,
+  }).format(value / 100)
+}
+
+/** İşaretli değişim: +%2,4 ya da +2.4%. */
+export function formatChange(value: number): string {
+  return new Intl.NumberFormat(numberLocale(), {
+    style: 'percent',
+    maximumFractionDigits: 1,
+    signDisplay: 'exceptZero',
+  }).format(value / 100)
 }
 
 /** 0–100 arası değeri tam yüzde olarak dilin yazımıyla verir: %42, 42%. */
 export function formatShare(value: number): string {
-  return new Intl.NumberFormat(i18n.global.locale.value, { style: 'percent' }).format(value / 100)
+  return new Intl.NumberFormat(numberLocale(), { style: 'percent' }).format(value / 100)
 }
 
 export function formatCompact(value: number, locale: string): string {

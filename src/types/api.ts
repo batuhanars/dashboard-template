@@ -124,6 +124,9 @@ export interface UserListParams {
   search?: string
   role?: UserRole
   status?: UserStatus
+  /** Kayıt tarihi aralığı, `YYYY-MM-DD`; iki uç da dahil */
+  createdFrom?: string
+  createdTo?: string
   sortBy?: keyof User
   sortDir?: 'asc' | 'desc'
 }

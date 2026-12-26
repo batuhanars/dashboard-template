@@ -1,9 +1,8 @@
 import { foldText } from '@/lib/search'
-import { PHASES, PROJECT_STATUSES, projectEnd, type ProjectStatus } from '../projects'
+import { PHASES, phaseColor, PROJECT_STATUSES, projectEnd, type ProjectStatus } from '../projects'
 import { useProjectsStore } from '../store'
 import { progressOf } from '../tasks'
 import { useProjectSummary, type ProjectSummary } from './useProjectSummary'
-import type { TimelineRow } from './useTimeline'
 
 export const VIEWS = ['cards', 'timeline'] as const
 export type ProjectsViewMode = (typeof VIEWS)[number]
@@ -37,22 +36,22 @@ export function useProjectsPage() {
   )
 
   const rows = computed(() =>
-    projects.value.map(
-      (project): TimelineRow => ({
-        id: project.id,
-        projectId: project.id,
-        name: project.name,
-        hint: project.client,
-        bars: phaseBars(project),
-      }),
-    ),
+    projects.value.map((project) => ({
+      id: project.id,
+      to: { name: 'projects-project', params: { id: project.id } },
+      name: project.name,
+      hint: project.client,
+      bars: phaseBars(project),
+    })),
   )
   function phaseBars({ id: projectId, phases }: ProjectSummary) {
     const tasks = store.tasksOf(projectId)
     return PHASES.flatMap((id) => {
       const phase = phases.find((item) => item.id === id)
       const progress = progressOf(tasks.filter((task) => task.phase === id))
-      return phase ? [{ ...phase, phase: id, progress, label: t(`projects.phase.${id}`) }] : []
+      if (!phase) return []
+      const label = t(`projects.phase.${id}`)
+      return [{ ...phase, phase: id, color: phaseColor[id], progress, label }]
     })
   }
 

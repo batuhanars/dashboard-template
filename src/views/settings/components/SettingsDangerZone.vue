@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { toast } from 'vue-sonner'
+import SettingRow from './SettingRow.vue'
 
 const { t } = useI18n()
 const { confirm } = useConfirm()
@@ -18,23 +19,19 @@ async function handleDeleteAccount() {
 </script>
 
 <template>
-  <Card class="border-destructive/40">
-    <CardHeader>
-      <CardTitle class="text-destructive">{{ $t('settings.danger.title') }}</CardTitle>
-      <CardDescription>{{ $t('settings.danger.subtitle') }}</CardDescription>
-    </CardHeader>
-    <CardContent>
-      <div
-        class="flex items-center justify-between rounded-lg border border-destructive/30 bg-destructive/5 p-4"
-      >
-        <div>
-          <p class="font-medium text-foreground">{{ $t('settings.danger.deleteAccount') }}</p>
-          <p class="text-sm text-muted-foreground">{{ $t('settings.danger.deleteDesc') }}</p>
-        </div>
-        <Button variant="destructive" @click="handleDeleteAccount">
-          {{ $t('settings.danger.deleteAccount') }}
-        </Button>
-      </div>
-    </CardContent>
-  </Card>
+  <PanelCard
+    :title="$t('settings.danger.title')"
+    :subtitle="$t('settings.danger.subtitle')"
+    flush
+    content-class="border-t"
+  >
+    <SettingRow
+      :title="$t('settings.danger.deleteAccount')"
+      :description="$t('settings.danger.deleteDesc')"
+    >
+      <Button variant="destructive" @click="handleDeleteAccount">
+        {{ $t('settings.danger.deleteAccount') }}
+      </Button>
+    </SettingRow>
+  </PanelCard>
 </template>

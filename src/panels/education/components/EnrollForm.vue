@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { decimalText, parseDecimal } from '@/lib/decimal'
-import { formatCurrency } from '@/lib/format'
+import { formatCurrency, formatDecimal } from '@/lib/format'
 import type { CourseSummary } from '../courses'
 
 const props = defineProps<{ courses: readonly CourseSummary[] }>()
@@ -55,7 +55,7 @@ function submit() {
           id="enroll-paid"
           v-model="paidText"
           inputmode="decimal"
-          placeholder="0,00"
+          :placeholder="formatDecimal(0, 2)"
           :aria-invalid="!!errors.paid"
         />
         <p v-if="errors.paid" class="text-destructive text-xs">{{ errors.paid }}</p>

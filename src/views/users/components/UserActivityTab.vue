@@ -1,52 +1,39 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query'
+import { History } from 'lucide-vue-next'
 import { api } from '@/lib/api'
-import { formatDate } from '@/lib/format'
+import { formatDateTime } from '@/lib/format'
+import { toneClass } from '@/lib/tones'
+import { activityLook } from '../user-look'
 
+const SKELETON_ROWS = 5
 const props = defineProps<{ userId: string }>()
 
 const { data: activities, isPending } = useQuery({
   queryKey: computed(() => ['users', 'activities', props.userId]),
   queryFn: () => api.users.activities(props.userId),
 })
-
-const activityTypeIcon: Record<string, string> = {
-  login: '🔐',
-  update: '✏️',
-  create: '➕',
-  delete: '🗑️',
-  comment: '💬',
-}
 </script>
 
 <template>
-  <Card>
-    <CardHeader>
-      <CardTitle>{{ $t('users.detail.activity.title') }}</CardTitle>
-    </CardHeader>
-    <CardContent>
-      <div v-if="isPending" class="space-y-3">
-        <Skeleton v-for="i in 5" :key="i" class="h-12 rounded-lg" />
-      </div>
-      <div
-        v-else-if="!activities?.length"
-        class="py-10 text-center text-sm text-muted-foreground"
-      >
-        {{ $t('users.detail.activity.empty') }}
-      </div>
-      <ul v-else class="space-y-2">
-        <li
-          v-for="act in activities"
-          :key="act.id"
-          class="flex items-start gap-3 rounded-lg border border-border p-3"
+  <PanelCard :title="$t('users.detail.activity.title')" flush>
+    <div v-if="isPending" class="space-y-3 px-5 pb-5">
+      <Skeleton v-for="i in SKELETON_ROWS" :key="i" class="h-10 rounded-lg" />
+    </div>
+    <ul v-else-if="activities?.length" class="divide-border/60 divide-y border-t">
+      <li v-for="item in activities" :key="item.id" class="flex items-center gap-3 px-5 py-3">
+        <span
+          class="flex size-8 shrink-0 items-center justify-center rounded-lg"
+          :class="toneClass[activityLook[item.type].tone]"
         >
-          <span class="text-base leading-none">{{ activityTypeIcon[act.type] ?? '📋' }}</span>
-          <div class="min-w-0 flex-1">
-            <p class="text-sm text-foreground">{{ act.description }}</p>
-            <p class="mt-0.5 text-xs text-muted-foreground">{{ formatDate(act.createdAt) }}</p>
-          </div>
-        </li>
-      </ul>
-    </CardContent>
-  </Card>
+          <component :is="activityLook[item.type].icon" class="size-4" aria-hidden="true" />
+        </span>
+        <p class="min-w-0 flex-1 text-sm">{{ item.description }}</p>
+        <time class="text-muted-foreground shrink-0 text-xs" :datetime="item.createdAt">
+          {{ formatDateTime(item.createdAt) }}
+        </time>
+      </li>
+    </ul>
+    <EmptyState v-else :icon="History" :title="$t('users.detail.activity.empty')" />
+  </PanelCard>
 </template>

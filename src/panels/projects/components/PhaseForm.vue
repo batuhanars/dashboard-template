@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { daysBetween, type Phase } from '../projects'
+import { daysBetween } from '@/lib/day'
+import { type Phase } from '../projects'
 
 const props = defineProps<{ phase: Phase }>()
 const emit = defineEmits<{ save: [phase: Phase, withNext: boolean]; cancel: [] }>()

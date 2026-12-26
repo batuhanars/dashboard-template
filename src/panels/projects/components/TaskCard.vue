@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Flag, ListChecks, Trash2 } from 'lucide-vue-next'
 import { formatNumber } from '@/lib/format'
-import { phaseStyle } from '../projects'
+import { chartColorClass } from '@/lib/chart-colors'
+import { phaseColor } from '../projects'
 import { useProjectsStore } from '../store'
 import { TASK_STATUSES, statusDotClass, type Task, type TaskStatus } from '../tasks'
 import DueDate from './DueDate.vue'
@@ -41,7 +42,7 @@ const doneItems = computed(() => props.task.checklist.filter(({ done }) => done)
         <span class="text-muted-foreground mt-0.5 flex items-center gap-1.5 text-xs">
           <span
             class="size-2 shrink-0 rounded-full"
-            :class="phaseStyle[task.phase].dot"
+            :class="chartColorClass[phaseColor[task.phase]].dot"
             :title="$t(`projects.phase.${task.phase}`)"
           />
           <span class="truncate">{{ store.findProject(task.projectId)?.name }}</span>

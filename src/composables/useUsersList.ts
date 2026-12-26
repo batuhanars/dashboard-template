@@ -1,62 +1,72 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/vue-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import type { SortingState } from '@tanstack/vue-table'
 import { api } from '@/lib/api'
 import { toast } from 'vue-sonner'
-import type { User, UserRole, UserStatus, UserListParams } from '@/types/api'
+import { userRoleSchema, userStatusSchema } from '@/types/api'
+import type { User, UserListParams, UserRole, UserStatus } from '@/types/api'
+
+const PAGE_SIZE = 10
 
 export function useUsersList() {
   const { t } = useI18n()
   const queryClient = useQueryClient()
   const { confirm } = useConfirm()
 
-  // ── Sorgu parametreleri ──────────────────────────────────────────────────
+  // ── Süzgeçler: adreste durur, detaydan dönünce liste kaldığı gibi açılır ──
 
-  const params = reactive<UserListParams>({
-    page: 1,
-    pageSize: 10,
-    search: undefined,
-    role: undefined,
-    status: undefined,
-    sortBy: undefined,
-    sortDir: 'asc',
+  const { param, filter, search, range, pageIndex } = useListQuery()
+
+  /** Adresteki değer tanınmıyorsa süzgeç yok sayılır. */
+  const roleParam = filter('role')
+  const filterRole = computed<UserRole | 'all'>({
+    get: () => userRoleSchema.safeParse(param('role')).data ?? 'all',
+    set: (value) => (roleParam.value = value === 'all' ? '' : value),
   })
-
-  const filterRole = ref<UserRole | 'all'>('all')
-  const filterStatus = ref<UserStatus | 'all'>('all')
-
-  watch(filterRole, (v) => {
-    params.role = v === 'all' ? undefined : v
-    params.page = 1
+  const statusParam = filter('status')
+  const filterStatus = computed<UserStatus | 'all'>({
+    get: () => userStatusSchema.safeParse(param('status')).data ?? 'all',
+    set: (value) => (statusParam.value = value === 'all' ? '' : value),
   })
+  const sorting = ref<SortingState>([])
 
-  watch(filterStatus, (v) => {
-    params.status = v === 'all' ? undefined : v
-    params.page = 1
+  const params = computed((): UserListParams => {
+    const [sort] = sorting.value
+    return {
+      page: pageIndex.value + 1,
+      pageSize: PAGE_SIZE,
+      search: search.value || undefined,
+      role: filterRole.value === 'all' ? undefined : filterRole.value,
+      status: filterStatus.value === 'all' ? undefined : filterStatus.value,
+      createdFrom: range.value?.from,
+      createdTo: range.value?.to,
+      sortBy: sort?.id as keyof User | undefined,
+      sortDir: sort?.desc ? 'desc' : 'asc',
+    }
   })
 
   const selectedRows = ref<User[]>([])
 
   // ── Vue Query ────────────────────────────────────────────────────────────
 
-  const queryKey = computed(() => ['users', 'list', { ...params }])
-
   const { data, isPending } = useQuery({
-    queryKey,
-    queryFn: () => api.users.list({ ...params }),
+    queryKey: computed(() => ['users', 'list', params.value]),
+    queryFn: () => api.users.list(params.value),
+    // Süzgeç değişirken eski satırlar kalır, tablo yanıp sönmez
+    placeholderData: keepPreviousData,
   })
 
-  const pageCount = computed(() =>
-    data.value ? Math.ceil(data.value.total / params.pageSize) : -1,
-  )
-
-  const pageIndex = computed(() => params.page - 1)
+  const pageCount = computed(() => (data.value ? Math.ceil(data.value.total / PAGE_SIZE) : -1))
+  // Son sayfadaki kayıtlar silinince boş sayfada kalınmaz
+  watch(pageCount, (count) => {
+    if (count > 0 && pageIndex.value >= count) pageIndex.value = count - 1
+  })
 
   // ── Mutasyonlar ──────────────────────────────────────────────────────────
 
   const removeMutation = useMutation({
     mutationFn: (id: string) => api.users.remove(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users', 'list'] })
+      queryClient.invalidateQueries({ queryKey: ['users'] })
       toast.success(t('users.list.deleted'))
     },
     onError: () => toast.error(t('common.error')),
@@ -65,7 +75,7 @@ export function useUsersList() {
   const bulkRemoveMutation = useMutation({
     mutationFn: (ids: string[]) => api.users.bulkRemove(ids),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users', 'list'] })
+      queryClient.invalidateQueries({ queryKey: ['users'] })
       selectedRows.value = []
       toast.success(t('users.list.bulkRemoved'))
     },
@@ -75,7 +85,7 @@ export function useUsersList() {
   const bulkDeactivateMutation = useMutation({
     mutationFn: (ids: string[]) => api.users.bulkDeactivate(ids),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users', 'list'] })
+      queryClient.invalidateQueries({ queryKey: ['users'] })
       selectedRows.value = []
       toast.success(t('users.list.bulkDeactivated'))
     },
@@ -107,48 +117,27 @@ export function useUsersList() {
   async function handleBulkDeactivate() {
     const ok = await confirm({
       title: t('users.list.confirmDeactivateTitle', { count: selectedRows.value.length }),
+      description: t('users.list.confirmDeactivateDesc'),
       confirmLabel: t('common.confirm'),
     })
     if (ok) bulkDeactivateMutation.mutate(selectedRows.value.map((u) => u.id))
   }
 
-  // ── Tablo emit işleyiciler ───────────────────────────────────────────────
-
-  function onPagination({ pageIndex, pageSize }: { pageIndex: number; pageSize: number }) {
-    params.page = pageIndex + 1
-    params.pageSize = pageSize
-  }
-
-  function onSorting(sorting: SortingState) {
-    if (sorting.length > 0) {
-      params.sortBy = sorting[0].id as keyof User
-      params.sortDir = sorting[0].desc ? 'desc' : 'asc'
-    } else {
-      params.sortBy = undefined
-    }
-    params.page = 1
-  }
-
-  function onGlobalFilter(search: string) {
-    params.search = search || undefined
-    params.page = 1
-  }
-
   return {
     filterRole,
     filterStatus,
+    range,
+    search,
+    sorting,
+    pageIndex,
     selectedRows,
     data,
     isPending,
     pageCount,
-    pageIndex,
     bulkRemoveMutation,
     bulkDeactivateMutation,
     handleDelete,
     handleBulkRemove,
     handleBulkDeactivate,
-    onPagination,
-    onSorting,
-    onGlobalFilter,
   }
 }

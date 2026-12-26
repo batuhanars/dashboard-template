@@ -103,8 +103,6 @@
       "subtitle": "The path from visit to order, and where people leave",
       "title": "Path to purchase",
       "desc": "Pick a step to see where people gave up",
-      "left": "{share} went no further",
-      "done": "Path completed",
       "rate": "Conversion rate",
       "purchases": "Orders",
       "abandoned": "Abandoned carts",

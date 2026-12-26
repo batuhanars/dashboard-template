@@ -49,6 +49,12 @@ const router = createRouter({
               meta: { requiresAuth: true, titleKey: 'nav.uiKitCharts' },
             },
             {
+              path: 'process',
+              name: 'ui-kit-process',
+              component: () => import('@/views/ui-kit/UiKitProcessView.vue'),
+              meta: { requiresAuth: true, titleKey: 'nav.uiKitProcess' },
+            },
+            {
               path: 'tables',
               name: 'ui-kit-tables',
               component: () => import('@/views/ui-kit/UiKitTablesView.vue'),

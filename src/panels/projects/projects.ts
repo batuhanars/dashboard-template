@@ -1,4 +1,5 @@
-import dayjs from 'dayjs'
+import type { ChartColor } from '@/lib/chart-colors'
+import { shiftDate } from '@/lib/day'
 import type { Tone } from '@/lib/tones'
 
 export const ROLES = ['manager', 'designer', 'developer', 'tester'] as const
@@ -36,12 +37,12 @@ export interface Project extends ProjectDraft {
   phases: Phase[]
 }
 
-export const phaseStyle: Record<PhaseId, { bar: string; fill: string; dot: string }> = {
-  discovery: { bar: 'bg-chart-5/20', fill: 'bg-chart-5/45', dot: 'bg-chart-5' },
-  design: { bar: 'bg-chart-2/20', fill: 'bg-chart-2/45', dot: 'bg-chart-2' },
-  development: { bar: 'bg-chart-1/20', fill: 'bg-chart-1/45', dot: 'bg-chart-1' },
-  testing: { bar: 'bg-chart-4/20', fill: 'bg-chart-4/45', dot: 'bg-chart-4' },
-  launch: { bar: 'bg-chart-3/20', fill: 'bg-chart-3/45', dot: 'bg-chart-3' },
+export const phaseColor: Record<PhaseId, ChartColor> = {
+  discovery: 5,
+  design: 2,
+  development: 1,
+  testing: 4,
+  launch: 3,
 }
 
 /** Aşamaların toplam süredeki payı */
@@ -52,14 +53,6 @@ const PHASE_SHARES: Record<PhaseId, number> = {
   testing: 0.16,
   launch: 0.1,
 }
-
-const DATE_KEY = 'YYYY-MM-DD'
-
-export const shiftDate = (date: string, days: number): string =>
-  dayjs(date).add(days, 'day').format(DATE_KEY)
-export const daysBetween = (from: string, to: string): number => dayjs(to).diff(from, 'day')
-/** Haftanın pazartesisi */
-export const weekOf = (date: string): string => shiftDate(date, -((dayjs(date).day() + 6) % 7))
 
 export const projectStart = ({ phases }: Project): string => phases[0]?.start ?? ''
 export const projectEnd = ({ phases }: Project): string => phases.at(-1)?.end ?? ''

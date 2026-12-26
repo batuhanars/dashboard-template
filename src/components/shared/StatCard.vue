@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import { ArrowUpRight, ArrowDownRight } from 'lucide-vue-next'
+import { formatChange } from '@/lib/format'
 
 defineProps<{
   label: string
@@ -38,7 +39,7 @@ defineProps<{
       >
         <ArrowUpRight v-if="deltaPct >= 0" class="size-3.5" />
         <ArrowDownRight v-else class="size-3.5" />
-        {{ deltaPct > 0 ? '+' : '' }}{{ deltaPct }}%
+        {{ formatChange(deltaPct) }}
       </span>
       <span v-if="deltaLabel" class="text-muted-foreground truncate">{{ deltaLabel }}</span>
     </p>

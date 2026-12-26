@@ -88,7 +88,6 @@
       "empty": "Proje bulunamadı"
     },
     "timeline": {
-      "today": "Bugün",
       "hint": "Tarihini değiştirmek için aşamaya tıklayın",
       "end": "Bitiş",
       "later": "Bitiş {count} gün ileri alınıyor, açık görevleri de kayar.",
@@ -156,12 +155,6 @@
       "workloadDesc": "Teslimi o haftada olan açık görevler. Kişi başı kapasite {count} saat.",
       "member": "Kişi",
       "thisWeek": "Bu hafta",
-      "cell": "{name}, {week} haftası, {hours} saat",
-      "legend": {
-        "free": "Yer var",
-        "busy": "Dolu",
-        "over": "Kapasiteyi aşıyor"
-      },
       "weekTasks": "{week} haftası: {count} görev, {hours} saat",
       "allTasks": "{count} açık görev, {hours} saat",
       "noTasks": "Açık görev yok",

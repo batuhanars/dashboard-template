@@ -3,6 +3,7 @@ import '@/lib/chart-register'
 import { Doughnut } from 'vue-chartjs'
 import type { Component } from 'vue'
 import type { ChartData, ChartOptions } from 'chart.js'
+import { formatShare } from '@/lib/format'
 
 export interface DonutSegment {
   label: string
@@ -55,7 +56,13 @@ const options = computed(
   <PanelCard :title="title" :subtitle="subtitle" content-class="flex items-center">
     <div class="flex w-full flex-wrap items-center justify-center gap-x-8 gap-y-4">
       <div class="relative size-40 shrink-0">
-        <Doughnut :key="theme" :aria-label="title" class="relative z-10" :data="data" :options="options" />
+        <Doughnut
+          :key="theme"
+          :aria-label="title"
+          class="relative z-10"
+          :data="data"
+          :options="options"
+        />
         <div class="absolute inset-0 flex flex-col items-center justify-center">
           <span class="text-xl font-bold tracking-tight"><AnimatedNumber :value="total" /></span>
           <span class="text-muted-foreground text-xs">{{ totalLabel }}</span>
@@ -63,7 +70,11 @@ const options = computed(
       </div>
 
       <ul class="min-w-40 flex-1 space-y-3">
-        <li v-for="segment in segments" :key="segment.label" class="flex items-center gap-2 text-sm">
+        <li
+          v-for="segment in segments"
+          :key="segment.label"
+          class="flex items-center gap-2 text-sm"
+        >
           <component
             :is="segment.icon"
             v-if="segment.icon"
@@ -78,7 +89,7 @@ const options = computed(
           <span class="text-muted-foreground flex-1 truncate">{{ segment.label }}</span>
           <span class="font-semibold tabular-nums"><AnimatedNumber :value="segment.value" /></span>
           <span class="text-muted-foreground w-9 text-right text-xs tabular-nums">
-            {{ share(segment.value) }}%
+            {{ formatShare(share(segment.value)) }}
           </span>
         </li>
       </ul>

@@ -11,7 +11,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
-- **UI Kit** — `/ui-kit` altında grafik, tablo, bildirim, form, hazır kart, takvim, Türkiye il haritası, mesajlaşma, gelen kutusu ve Kanban panosu örnekleri
+- **UI Kit** — `/ui-kit` altında grafik, süreç ve akış (Gantt, dönüşüm hunisi, doluluk tablosu), tablo, bildirim, form, hazır kart, takvim, Türkiye il haritası, mesajlaşma, gelen kutusu ve Kanban panosu örnekleri
 - **Animasyonlu veriler** — sayılar ve grafikler açılışta ve filtre değişiminde baştan oynar (`prefers-reduced-motion` desteklenir)
 - **Type-safe** — TypeScript strict, Zod şemaları, VeeValidate form validasyonu
 
@@ -156,6 +156,12 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 | Dark | Light |
 |------|-------|
 | ![UI Kit: Grafik ve İstatistik (dark)](docs/ui-kit-charts-dark.webp) | ![UI Kit: Grafik ve İstatistik (light)](docs/ui-kit-charts-light.webp) |
+
+**UI Kit: Süreç ve Akış**
+
+| Dark | Light |
+|------|-------|
+| ![UI Kit: Süreç ve Akış (dark)](docs/ui-kit-process-dark.webp) | ![UI Kit: Süreç ve Akış (light)](docs/ui-kit-process-light.webp) |
 
 **UI Kit: Tablolar**
 

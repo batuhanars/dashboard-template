@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { Clock, Eye, LogOut, SearchX, Users } from 'lucide-vue-next'
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatPercent } from '@/lib/format'
 import { changePct } from '@/lib/period'
 import AnalyticsFilters from './components/AnalyticsFilters.vue'
-import PageFlow from './components/PageFlow.vue'
 import TrendChart from './components/TrendChart.vue'
-import { formatDuration, formatRate } from './components/format'
+import { formatDuration } from './components/format'
 import type { Session } from './sessions'
-import { countBy, pageRows } from './stats'
+import { countBy } from '@/lib/count'
+import { flowOf, pageRows } from './stats'
 import { useAnalyticsStore } from './store'
 
 const { t } = useI18n()
@@ -32,7 +32,13 @@ const cards = computed(() => {
     },
     { key: 'time', value: now.time, change: change('time'), icon: Clock, format: formatDuration },
     // Çıkışın artması iyi haber sayılmadığı için yönü gösterilmez
-    { key: 'exitRate', value: now.exitRate, change: undefined, icon: LogOut, format: formatRate },
+    {
+      key: 'exitRate',
+      value: now.exitRate,
+      change: undefined,
+      icon: LogOut,
+      format: formatPercent,
+    },
   ]
 })
 
@@ -44,6 +50,20 @@ const viewsOf = (sessions: Session[]) =>
 const readers = computed(() =>
   store.current.filter(({ pages }) => page.value && pages.includes(page.value.id)),
 )
+function flow(direction: 1 | -1) {
+  if (!page.value) return []
+  const edgeLabel = t(`analytics.page.${direction === -1 ? 'entry' : 'exit'}`)
+  return flowOf(store.current, page.value.id, direction).map(({ id, value }) =>
+    id
+      ? {
+          id,
+          value,
+          label: store.findPage(id)?.title ?? id,
+          to: { name: 'analytics-page', params: { id } },
+        }
+      : { id: 'edge', value, label: edgeLabel, edge: true },
+  )
+}
 const lists = computed(() => [
   {
     key: 'channels',
@@ -93,7 +113,15 @@ const lists = computed(() => [
       :measure="viewsOf"
       height="h-60"
     />
-    <PageFlow :page="page" />
+    <FlowCard
+      :title="$t('analytics.page.flow')"
+      :subtitle="$t('analytics.page.flowDesc')"
+      :center="page.title"
+      :before-label="$t('analytics.page.before')"
+      :after-label="$t('analytics.page.after')"
+      :before="flow(-1)"
+      :after="flow(1)"
+    />
     <div class="grid items-start gap-5 lg:grid-cols-2">
       <RankedList
         v-for="list in lists"

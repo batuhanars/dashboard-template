@@ -1,4 +1,5 @@
 import type { DateRange } from '@/lib/date-range'
+import { funnelStages } from '@/lib/funnel'
 import type { Granularity } from '@/types/api'
 import { STEPS, type Page, type Session, type Step } from './sessions'
 
@@ -17,19 +18,6 @@ export function summarize(sessions: readonly Session[]) {
     /** Birden çok sayfa gezenlerin yüzdesi */
     engagedRate: share(engaged, count),
   }
-}
-
-/** Aynı anahtarı verenleri sayar, çoktan aza sıralar. */
-export function countBy<T, K extends string | number>(
-  items: readonly T[],
-  keyOf: (item: T) => K,
-): { id: K; value: number }[] {
-  const counts = new Map<K, number>()
-  for (const item of items) {
-    const key = keyOf(item)
-    counts.set(key, (counts.get(key) ?? 0) + 1)
-  }
-  return [...counts].map(([id, value]) => ({ id, value })).sort((a, b) => b.value - a.value)
 }
 
 /** Oturumun `bucketsOf` ile aynı biçimdeki dilimi */
@@ -107,19 +95,7 @@ export const depthOf = ({ pages }: Session, stepOf: StepOf): number =>
 export function funnelOf(sessions: readonly Session[], stepOf: StepOf) {
   const depths = sessions.map((session) => depthOf(session, stepOf))
   const counts = STEPS.map((_, i) => depths.filter((depth) => depth >= i).length)
-  return STEPS.map((step, i) => {
-    const count = counts[i] ?? 0
-    const next = counts[i + 1]
-    return {
-      step,
-      count,
-      /** Bütün ziyaretlere oranı */
-      share: share(count, counts[0] ?? 0),
-      /** Sonraki basamağa geçmeyenler; son basamakta yoktur */
-      lost: next === undefined ? null : count - next,
-      lostShare: next === undefined ? null : share(count - next, count),
-    }
-  })
+  return funnelStages(counts).map((stage, i) => ({ step: STEPS[i] ?? 'visit', ...stage }))
 }
 
 export const conversionRate = (sessions: readonly Session[], stepOf: StepOf): number =>

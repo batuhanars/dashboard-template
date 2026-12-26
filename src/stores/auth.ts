@@ -34,5 +34,11 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { user, isAuthenticated, login, logout, fetchCurrentUser }
+  /** Kendi profilini kaydeder; menüdeki ad da yenilenir. */
+  async function updateProfile(patch: Pick<User, 'name' | 'email'>): Promise<void> {
+    if (!user.value) return
+    user.value = await api.users.update(user.value.id, patch)
+  }
+
+  return { user, isAuthenticated, login, logout, fetchCurrentUser, updateProfile }
 })

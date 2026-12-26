@@ -26,7 +26,22 @@
     "noData": "No data",
     "yesterday": "Yesterday",
     "online": "Online",
-    "undo": "Undo"
+    "undo": "Undo",
+    "today": "Today",
+    "funnel": {
+      "left": "{share} went no further",
+      "done": "Path completed"
+    },
+    "load": {
+      "free": "Has room",
+      "busy": "Busy",
+      "over": "Over capacity"
+    },
+    "rating": {
+      "of": "{rating} out of {max}",
+      "stars": "Gave {rating} stars",
+      "count": "{count} review | {count} reviews"
+    }
   },
   "picker": {
     "clear": "Clear",
@@ -66,7 +81,8 @@
     "uiKitMaps": "Maps",
     "uiKitMessages": "Messages",
     "uiKitInbox": "Inbox",
-    "uiKitKanban": "Kanban"
+    "uiKitKanban": "Kanban",
+    "uiKitProcess": "Process & Flow"
   },
   "auth": {
     "login": {
@@ -166,11 +182,13 @@
       "confirmRemoveDesc": "This action cannot be undone.",
       "confirmBulkRemoveTitle": "Delete {count} users?",
       "confirmDeactivateTitle": "Deactivate {count} users?",
-      "filterRole": "Filter by role",
-      "filterStatus": "Filter by status",
       "deleted": "User deleted",
       "bulkRemoved": "Users deleted",
-      "bulkDeactivated": "Users deactivated"
+      "bulkDeactivated": "Users deactivated",
+      "subtitle": "Who can enter the dashboard, and with which role",
+      "allRoles": "All roles",
+      "createdRange": "Registration date",
+      "confirmDeactivateDesc": "Inactive users cannot sign in. You can activate them again at any time."
     },
     "columns": {
       "name": "Name",
@@ -178,7 +196,8 @@
       "role": "Role",
       "status": "Status",
       "createdAt": "Joined",
-      "actions": "Actions"
+      "actions": "Actions",
+      "lastActive": "Last sign-in"
     },
     "roles": {
       "admin": "Admin",
@@ -233,8 +252,11 @@
           "reportsView": "View reports",
           "editCreate": "Editing & creation"
         }
-      }
-    }
+      },
+      "notFoundDesc": "The link may be wrong, or the user may have been deleted.",
+      "summary": "Summary"
+    },
+    "never": "Not yet"
   },
   "settings": {
     "title": "Settings",
@@ -266,9 +288,32 @@
       "email": "Email Notifications",
       "emailDesc": "Important updates sent via email",
       "push": "Push Notifications",
-      "pushDesc": "Browser push notifications",
+      "pushDesc": "Shown on the desktop while the browser is open",
       "marketing": "Marketing Emails",
-      "marketingDesc": "News about new features and campaigns"
+      "marketingDesc": "News about new features and campaigns",
+      "digest": "Email frequency",
+      "digestDesc": "Get updates one by one or bundled",
+      "digests": {
+        "instant": "Instantly",
+        "daily": "Once a day",
+        "weekly": "Once a week"
+      },
+      "topics": "Topics",
+      "topicsDesc": "You only hear about the ones you pick",
+      "topic": {
+        "orders": "Orders",
+        "payments": "Payments",
+        "messages": "Messages",
+        "tasks": "Tasks",
+        "security": "Security"
+      },
+      "pause": "Pause notifications",
+      "pauseDesc": "No notifications on the days you pick, such as while on leave",
+      "pauseFrom": "Start",
+      "pauseTo": "End",
+      "pauseClear": "Remove pause",
+      "paused": "Paused now",
+      "upcoming": "Scheduled"
     },
     "danger": {
       "title": "Danger Zone",
@@ -278,7 +323,8 @@
       "confirmTitle": "Are you sure you want to delete your account?",
       "confirmDesc": "This action cannot be undone. All your data and content will be permanently deleted.",
       "deleteRequested": "Account deletion request received"
-    }
+    },
+    "subtitle": "Your profile, appearance and notification preferences"
   },
   "foundation": {
     "title": "Foundation Ready",
@@ -502,8 +548,8 @@
       "yearly": "Yearly",
       "notify": "Email notifications",
       "terms": "I accept the terms of use",
-      "pickers": "Search and date pickers",
-      "pickersDesc": "Search in long lists, single day and date range",
+      "pickers": "Pickers",
+      "pickersDesc": "Searchable list, date, date range, single and multiple choice",
       "province": "Province",
       "provincePlaceholder": "Type a province or plate code",
       "deliveryDate": "Delivery date",
@@ -512,7 +558,21 @@
       "validationDesc": "Submit it empty to see the errors",
       "projectName": "Project name",
       "projectPlaceholder": "e.g. New website",
-      "reset": "Reset"
+      "reset": "Reset",
+      "priorityLabel": "Priority",
+      "priority": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "features": "Features (multiple choice)",
+      "feature": {
+        "parking": "Parking",
+        "elevator": "Elevator",
+        "balcony": "Balcony",
+        "garden": "Garden",
+        "pool": "Pool"
+      }
     },
     "widgets": {
       "description": "Ready-made cards to drop into your pages.",
@@ -575,7 +635,9 @@
         "reports": "Basic reports",
         "export": "Data export",
         "support": "Priority support"
-      }
+      },
+      "rating": "Rating summary",
+      "ratingDesc": "Average and spread across stars"
     },
     "calendar": {
       "description": "Calendar with month, week and day views for events, tasks and reminders.",
@@ -775,6 +837,50 @@
         "easternAnatolia": "Eastern Anatolia",
         "southeasternAnatolia": "Southeastern Anatolia"
       }
+    },
+    "process": {
+      "description": "Parts that show how work moves through time, steps and people.",
+      "gantt": "Timeline (Gantt)",
+      "ganttDesc": "The filled part is finished work, the red line is today",
+      "ganttHint": "Click a bar to see its dates",
+      "days": "{count} days",
+      "stage": {
+        "plan": "Planning",
+        "design": "Design",
+        "build": "Development",
+        "test": "Testing",
+        "launch": "Launch"
+      },
+      "funnel": "Conversion funnel",
+      "funnelDesc": "How much is lost at each step; steps can be selected",
+      "people": "{count} person | {count} people",
+      "step": {
+        "application": "Application",
+        "screening": "Screening",
+        "interview": "Interview",
+        "offer": "Offer",
+        "hired": "Hired"
+      },
+      "flow": "Flow",
+      "flowDesc": "What happened right before and after a step",
+      "before": "Where they came from",
+      "after": "Where they went",
+      "place": {
+        "product": "Product page",
+        "search": "Came from a search engine",
+        "home": "Home page",
+        "email": "Newsletter",
+        "blog": "Blog post",
+        "cart": "Cart",
+        "leave": "Left the site",
+        "compare": "Similar products",
+        "support": "Support"
+      },
+      "load": "Load table",
+      "loadDesc": "People, rooms or vehicles; daily capacity is {count} hours",
+      "room": "Room",
+      "seats": "Seats {count}",
+      "hours": "{count}h"
     }
   },
   "inbox": {

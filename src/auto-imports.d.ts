@@ -202,6 +202,7 @@ declare global {
   const useFps: typeof import('@vueuse/core').useFps
   const useFullscreen: typeof import('@vueuse/core').useFullscreen
   const useGamepad: typeof import('@vueuse/core').useGamepad
+  const useGantt: typeof import('./composables/useGantt').useGantt
   const useGeolocation: typeof import('@vueuse/core').useGeolocation
   const useI18n: typeof import('vue-i18n').useI18n
   const useId: typeof import('vue').useId
@@ -346,6 +347,9 @@ declare global {
   // @ts-ignore
   export type { LineFields, DocumentLines } from './composables/useDocumentLines'
   import('./composables/useDocumentLines')
+  // @ts-ignore
+  export type { GanttBar, GanttRow } from './composables/useGantt'
+  import('./composables/useGantt')
   // @ts-ignore
   export type { Theme, Locale } from './stores/ui'
   import('./stores/ui')
@@ -552,6 +556,7 @@ declare module 'vue' {
     readonly useFps: UnwrapRef<typeof import('@vueuse/core')['useFps']>
     readonly useFullscreen: UnwrapRef<typeof import('@vueuse/core')['useFullscreen']>
     readonly useGamepad: UnwrapRef<typeof import('@vueuse/core')['useGamepad']>
+    readonly useGantt: UnwrapRef<typeof import('./composables/useGantt')['useGantt']>
     readonly useGeolocation: UnwrapRef<typeof import('@vueuse/core')['useGeolocation']>
     readonly useI18n: UnwrapRef<typeof import('vue-i18n')['useI18n']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { formatDayMonth } from '@/lib/format'
-import RatingStars from './RatingStars.vue'
 
 /** Öğrenci yorumları; `course` verilirse altında kursa bağlantı çizilir. */
 defineProps<{

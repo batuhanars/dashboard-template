@@ -25,7 +25,6 @@ export const navGroups: NavGroup[] = [
   {
     items: [{ name: 'home', labelKey: 'nav.dashboard', icon: LayoutDashboard, path: '/' }],
   },
-  { labelKey: 'nav.group.panels', items: panels.map((panel) => panel.nav) },
   {
     labelKey: 'nav.group.management',
     items: [
@@ -33,6 +32,7 @@ export const navGroups: NavGroup[] = [
       { name: 'settings', labelKey: 'nav.settings', icon: Settings, path: '/settings' },
     ],
   },
+  { labelKey: 'nav.group.panels', items: panels.map((panel) => panel.nav) },
   {
     labelKey: 'nav.group.resources',
     items: [
@@ -42,6 +42,7 @@ export const navGroups: NavGroup[] = [
         icon: Blocks,
         children: [
           { name: 'ui-kit-charts', labelKey: 'nav.uiKitCharts', path: '/ui-kit/charts' },
+          { name: 'ui-kit-process', labelKey: 'nav.uiKitProcess', path: '/ui-kit/process' },
           { name: 'ui-kit-tables', labelKey: 'nav.uiKitTables', path: '/ui-kit/tables' },
           { name: 'ui-kit-feedback', labelKey: 'nav.uiKitFeedback', path: '/ui-kit/feedback' },
           { name: 'ui-kit-forms', labelKey: 'nav.uiKitForms', path: '/ui-kit/forms' },

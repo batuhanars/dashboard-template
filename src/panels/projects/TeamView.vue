@@ -1,15 +1,28 @@
 <script setup lang="ts">
 import { Gauge, Hourglass, TriangleAlert } from 'lucide-vue-next'
-import { formatNumber, formatShare } from '@/lib/format'
+import { formatDayMonth, formatNumber, formatShare } from '@/lib/format'
 import MemberTasks from './components/MemberTasks.vue'
 import TaskSheet from './components/TaskSheet.vue'
-import WorkloadGrid from './components/WorkloadGrid.vue'
 import { useTaskEditor } from './components/useTaskEditor'
-import { useWorkload } from './components/useWorkload'
+import { CAPACITY, useWorkload } from './components/useWorkload'
 
 const { t } = useI18n()
 const editor = useTaskEditor()
 const { weeks, rows, selectedMember, selectedWeek, selectedTasks, select, kpis } = useWorkload()
+const weekColumns = computed(() =>
+  weeks.value.map((week, i) => ({
+    id: week,
+    label: i ? formatDayMonth(week) : t('projects.team.thisWeek'),
+  })),
+)
+const loadRows = computed(() =>
+  rows.value.map(({ id, name, role, cells }) => ({
+    id,
+    name,
+    hint: t(`projects.role.${role}`),
+    values: cells.map(({ hours }) => hours),
+  })),
+)
 const hoursText = (value: number) => t('projects.hours', { count: formatNumber(Math.round(value)) })
 </script>
 
@@ -35,11 +48,16 @@ const hoursText = (value: number) => t('projects.hours', { count: formatNumber(M
       />
     </div>
     <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
-      <WorkloadGrid
-        :weeks="weeks"
-        :rows="rows"
-        :member-id="selectedMember?.id"
-        :week="selectedWeek"
+      <LoadGrid
+        :title="$t('projects.team.workload')"
+        :subtitle="$t('projects.team.workloadDesc', { count: CAPACITY })"
+        :heading="$t('projects.team.member')"
+        :columns="weekColumns"
+        :rows="loadRows"
+        :capacity="CAPACITY"
+        :format="hoursText"
+        :selected-row="selectedMember?.id"
+        :selected-column="selectedWeek"
         @select="select"
       />
       <MemberTasks

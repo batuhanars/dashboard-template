@@ -13,7 +13,6 @@
     "lessons": "{count} lessons",
     "studentCount": "{count} students",
     "daysAgo": "{count} days ago",
-    "ratingOf": "{rating} out of {max}",
     "progressOf": "{name}'s progress",
     "category": {
       "software": "Software",
@@ -135,8 +134,6 @@
       "passed": "{share} of students passed",
       "passedNamed": "Students who passed {lesson}",
       "reviews": "Reviews",
-      "reviewCount": "{count} reviews",
-      "starCount": "Gave {rating} stars",
       "noReviews": "No reviews yet",
       "back": "Back to courses",
       "notFound": "Course not found",

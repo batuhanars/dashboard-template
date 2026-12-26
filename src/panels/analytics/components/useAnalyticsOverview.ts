@@ -1,6 +1,7 @@
 import { changePct } from '@/lib/period'
 import { CHANNELS, DEVICES } from '../sessions'
-import { countBy, pageRows, summarize } from '../stats'
+import { countBy } from '@/lib/count'
+import { pageRows, summarize } from '../stats'
 import { useAnalyticsStore } from '../store'
 
 const TOP_PAGES = 6

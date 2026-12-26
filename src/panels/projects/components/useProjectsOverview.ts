@@ -1,5 +1,6 @@
 import { changePct } from '@/lib/period'
-import { daysBetween, projectEnd, shiftDate, weekOf } from '../projects'
+import { daysBetween, shiftDate, weekOf } from '@/lib/day'
+import { projectEnd } from '../projects'
 import { useProjectsStore } from '../store'
 import { TASK_STATUSES, isOverdue } from '../tasks'
 import { useProjectSummary } from './useProjectSummary'

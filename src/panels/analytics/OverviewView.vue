@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Clock, Eye, MousePointerClick, Users } from 'lucide-vue-next'
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatPercent } from '@/lib/format'
 import HourHeatmap from './components/HourHeatmap.vue'
 import PageHeading from './components/PageHeading.vue'
 import TopPages from './components/TopPages.vue'
 import TrendChart from './components/TrendChart.vue'
-import { formatDuration, formatRate } from './components/format'
+import { formatDuration } from './components/format'
 import { useAnalyticsOverview } from './components/useAnalyticsOverview'
 import { deviceIcon, type Channel, type Session } from './sessions'
 import { useAnalyticsStore } from './store'
@@ -40,7 +40,7 @@ const cards = computed(() => [
   { key: 'visitors', ...kpis.value.visitors, icon: Users, format: formatNumber },
   { key: 'views', ...kpis.value.views, icon: Eye, format: formatNumber },
   { key: 'duration', ...kpis.value.duration, icon: Clock, format: formatDuration },
-  { key: 'engagedRate', ...kpis.value.engagedRate, icon: MousePointerClick, format: formatRate },
+  { key: 'engagedRate', ...kpis.value.engagedRate, icon: MousePointerClick, format: formatPercent },
 ])
 </script>
 

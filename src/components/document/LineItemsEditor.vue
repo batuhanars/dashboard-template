@@ -2,7 +2,7 @@
 import { Plus, Trash2 } from 'lucide-vue-next'
 import type { DocumentLines } from '@/composables/useDocumentLines'
 import { lineTotal } from '@/lib/documents'
-import { formatCurrency } from '@/lib/format'
+import { formatCurrency, formatDecimal } from '@/lib/format'
 
 /** Belge kalemleri: ürün, açıklama, miktar, birim fiyat. Durumu `useDocumentLines` tutar. */
 const props = defineProps<{
@@ -57,7 +57,7 @@ const LINE_GRID =
         <Input
           v-model="line.unitPrice"
           inputmode="decimal"
-          placeholder="0,00"
+          :placeholder="formatDecimal(0, 2)"
           class="text-right tabular-nums"
           :aria-label="$t('document.unitPrice')"
           :aria-invalid="errors.lines[index]?.unitPrice"

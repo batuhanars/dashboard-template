@@ -1,6 +1,7 @@
 import { changePct } from '@/lib/period'
 import { CHANNELS, DEVICES, STEPS, type Session, type Step } from '../sessions'
-import { conversionRate, countBy, depthOf, funnelOf } from '../stats'
+import { countBy } from '@/lib/count'
+import { conversionRate, depthOf, funnelOf } from '../stats'
 import { useAnalyticsStore } from '../store'
 
 const LAST_PAGES = 5
@@ -18,14 +19,15 @@ export function useConversions() {
         .filter(({ step }) => step !== 'visit')
         .sort((a, b) => (b.lostShare ?? 0) - (a.lostShare ?? 0))[0]?.step ?? 'product',
   )
-  const selected = computed<Step>({
+  const selected = computed<Step | null>({
     get: () => lossSteps.find((step) => step === param('step')) ?? largestLoss.value,
-    set: (value) => patch({ step: value }),
+    set: (value) => patch({ step: value ?? undefined }),
   })
   /** Seçili basamağa kadar gelip ilerlemeyen ziyaretler */
   const lost = computed(() =>
     store.current.filter(
-      (session) => depthOf(session, store.stepOf) === STEPS.indexOf(selected.value),
+      (session) =>
+        depthOf(session, store.stepOf) === STEPS.indexOf(selected.value ?? largestLoss.value),
     ),
   )
   const rateOf = (sessions: readonly Session[]) => conversionRate(sessions, store.stepOf)

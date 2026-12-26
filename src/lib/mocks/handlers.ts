@@ -76,6 +76,9 @@ export async function mockUsersList(params: UserListParams): Promise<Paginated<U
 
   if (params.role) result = result.filter((u) => u.role === params.role)
   if (params.status) result = result.filter((u) => u.status === params.status)
+  const { createdFrom, createdTo } = params
+  if (createdFrom) result = result.filter((u) => u.createdAt.slice(0, 10) >= createdFrom)
+  if (createdTo) result = result.filter((u) => u.createdAt.slice(0, 10) <= createdTo)
 
   if (params.sortBy) {
     const dir = params.sortDir === 'desc' ? -1 : 1

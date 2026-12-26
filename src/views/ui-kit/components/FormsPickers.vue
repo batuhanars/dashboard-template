@@ -9,6 +9,24 @@ const provinces = turkeyProvinces
 const id = useId()
 const province = ref<number | null>(null)
 const date = ref<string | null>(null)
+const FEATURES = ['parking', 'elevator', 'balcony', 'garden', 'pool'] as const
+type Feature = (typeof FEATURES)[number]
+const PRIORITIES = ['low', 'medium', 'high'] as const
+
+const { t } = useI18n()
+const priority = ref<(typeof PRIORITIES)[number]>('medium')
+const priorities = computed(() =>
+  PRIORITIES.map((value) => ({ value, label: t(`uiKit.forms.priority.${value}`) })),
+)
+const features = ref<Feature[]>(['parking', 'balcony'])
+const featureItems = computed(() =>
+  FEATURES.map((value) => ({ value, label: t(`uiKit.forms.feature.${value}`) })),
+)
+function toggleFeature(value: Feature) {
+  features.value = features.value.includes(value)
+    ? features.value.filter((item) => item !== value)
+    : [...features.value, value]
+}
 const range = ref<DateRange | null>(presetRange('last30'))
 </script>
 
@@ -32,6 +50,21 @@ const range = ref<DateRange | null>(presetRange('last30'))
       <div class="space-y-2">
         <Label :for="`${id}-range`">{{ $t('uiKit.forms.reportRange') }}</Label>
         <DateRangePicker :id="`${id}-range`" v-model="range" clearable align="end" />
+      </div>
+      <ChoiceSelect
+        :id="`${id}-priority`"
+        v-model="priority"
+        :label="$t('uiKit.forms.priorityLabel')"
+        :items="priorities"
+      />
+      <div class="space-y-2 md:col-span-2">
+        <p class="text-sm font-medium">{{ $t('uiKit.forms.features') }}</p>
+        <ChipToggle
+          :items="featureItems"
+          :selected="features"
+          :label="$t('uiKit.forms.features')"
+          @toggle="toggleFeature"
+        />
       </div>
     </div>
   </PanelCard>

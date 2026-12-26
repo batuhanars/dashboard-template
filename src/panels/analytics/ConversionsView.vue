@@ -1,15 +1,20 @@
 <script setup lang="ts">
 import { PackageCheck, ShoppingCart, Target } from 'lucide-vue-next'
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatPercent } from '@/lib/format'
 import ConversionTable from './components/ConversionTable.vue'
-import FunnelChart from './components/FunnelChart.vue'
 import PageHeading from './components/PageHeading.vue'
 import TrendChart from './components/TrendChart.vue'
-import { formatRate } from './components/format'
 import { useConversions } from './components/useConversions'
 import { channelIcon, deviceIcon } from './sessions'
 
+const { t } = useI18n()
 const { funnel, selected, rateOf, kpis, lostPages, channels, devices } = useConversions()
+
+const steps = computed(() =>
+  funnel.value.map(({ step, count }) => ({ id: step, label: t(`analytics.step.${step}`), count })),
+)
+const sessionsText = (count: number) =>
+  t('analytics.sessionCount', { count: formatNumber(count) }, count)
 </script>
 
 <template>
@@ -22,7 +27,7 @@ const { funnel, selected, rateOf, kpis, lostPages, channels, devices } = useConv
       <StatCard
         :label="$t('analytics.funnel.rate')"
         :value="kpis.rate.value"
-        :format="formatRate"
+        :format="formatPercent"
         :delta-pct="kpis.rate.change"
         :delta-label="$t('analytics.vsPrevious')"
         :icon="Target"
@@ -38,11 +43,18 @@ const { funnel, selected, rateOf, kpis, lostPages, channels, devices } = useConv
       <StatCard
         :label="$t('analytics.funnel.abandoned')"
         :value="kpis.abandoned"
-        :format="formatRate"
+        :format="formatPercent"
         :icon="ShoppingCart"
       />
     </div>
-    <FunnelChart v-model:selected="selected" :steps="funnel" />
+    <FunnelChart
+      v-model:selected="selected"
+      :title="$t('analytics.funnel.title')"
+      :subtitle="$t('analytics.funnel.desc')"
+      :steps="steps"
+      :format-lost="sessionsText"
+      selectable
+    />
     <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
       <TrendChart
         class="xl:col-span-2"
@@ -50,7 +62,7 @@ const { funnel, selected, rateOf, kpis, lostPages, channels, devices } = useConv
         :subtitle="$t('analytics.overview.trendDesc')"
         :label="$t('analytics.funnel.rate')"
         :measure="rateOf"
-        :format="formatRate"
+        :format="formatPercent"
       />
       <RankedList
         :title="$t('analytics.funnel.lastPages')"

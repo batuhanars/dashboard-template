@@ -88,7 +88,6 @@
       "empty": "No projects found"
     },
     "timeline": {
-      "today": "Today",
       "hint": "Click a phase to change its dates",
       "end": "End",
       "later": "The end moves {count} days later, and so do its open tasks.",
@@ -156,12 +155,6 @@
       "workloadDesc": "Open tasks due that week. Capacity is {count} hours per person.",
       "member": "Person",
       "thisWeek": "This week",
-      "cell": "{name}, week of {week}, {hours} hours",
-      "legend": {
-        "free": "Has room",
-        "busy": "Busy",
-        "over": "Over capacity"
-      },
       "weekTasks": "Week of {week}: {count} tasks, {hours} hours",
       "allTasks": "{count} open tasks, {hours} hours",
       "noTasks": "No open tasks",

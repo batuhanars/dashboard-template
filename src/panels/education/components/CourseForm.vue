@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDecimal } from '@/lib/format'
 import { CATEGORIES, LEVELS, type CourseDraft } from '../courses'
 import { useEducationStore } from '../store'
 import CoursePlanEditor from './CoursePlanEditor.vue'
@@ -77,7 +78,7 @@ const { title, description, category, level, instructorId, price } = form.fields
               id="course-price"
               v-model="price"
               inputmode="decimal"
-              placeholder="0,00"
+              :placeholder="formatDecimal(0, 2)"
               :aria-invalid="!!errors.price"
             />
             <p v-if="errors.price" class="text-destructive text-xs">{{ errors.price }}</p>

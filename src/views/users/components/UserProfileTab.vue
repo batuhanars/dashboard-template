@@ -24,22 +24,30 @@ const updateSchema = computed(() =>
   ),
 )
 
-const { handleSubmit, isSubmitting, setValues } = useForm({
+function valuesOf({ name, email, role, status }: User) {
+  return { name, email, role, status }
+}
+const { handleSubmit, setValues } = useForm({
   validationSchema: updateSchema,
+  initialValues: valuesOf(props.user),
 })
 
-const { value: roleVal } = useField<UserRole>('role')
-const { value: statusVal } = useField<UserStatus>('status')
+const { value: role } = useField<UserRole>('role')
+const { value: status } = useField<UserStatus>('status')
+const roles = computed(() =>
+  userRoleSchema.options.map((value) => ({ value, label: t(`users.roles.${value}`) })),
+)
+const statuses = computed(() =>
+  userStatusSchema.options.map((value) => ({ value, label: t(`users.statuses.${value}`) })),
+)
 
 watch(
   () => props.user,
-  (u) => setValues({ name: u.name, email: u.email, role: u.role, status: u.status }),
-  { immediate: true },
+  (user) => setValues(valuesOf(user)),
 )
 
 const updateMutation = useMutation({
-  mutationFn: (patch: Partial<User>) =>
-    api.users.update(props.user.id, patch as Parameters<typeof api.users.update>[1]),
+  mutationFn: (patch: Partial<User>) => api.users.update(props.user.id, patch),
   onSuccess: () => {
     queryClient.invalidateQueries({ queryKey: ['users'] })
     toast.success(t('users.detail.profile.saved'))
@@ -53,60 +61,27 @@ const onSubmit = handleSubmit((values) => {
 </script>
 
 <template>
-  <Card>
-    <CardHeader>
-      <CardTitle>{{ $t('users.detail.profile.title') }}</CardTitle>
-    </CardHeader>
-    <CardContent>
-      <form class="max-w-md space-y-4" @submit="onSubmit">
-        <FormField name="name" :label="$t('users.detail.profile.name')" placeholder="Ad Soyad" />
-        <FormField
-          name="email"
-          type="email"
-          :label="$t('users.detail.profile.email')"
-          placeholder="ornek@eposta.com"
-        />
-
-        <div class="space-y-1.5">
-          <Label>{{ $t('users.detail.profile.role') }}</Label>
-          <Select
-            :model-value="roleVal"
-            @update:model-value="(v) => (roleVal = v as UserRole)"
-          >
-            <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="admin">{{ $t('users.roles.admin') }}</SelectItem>
-              <SelectItem value="editor">{{ $t('users.roles.editor') }}</SelectItem>
-              <SelectItem value="viewer">{{ $t('users.roles.viewer') }}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div class="space-y-1.5">
-          <Label>{{ $t('users.detail.profile.status') }}</Label>
-          <Select
-            :model-value="statusVal"
-            @update:model-value="(v) => (statusVal = v as UserStatus)"
-          >
-            <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="active">{{ $t('users.statuses.active') }}</SelectItem>
-              <SelectItem value="inactive">{{ $t('users.statuses.inactive') }}</SelectItem>
-              <SelectItem value="pending">{{ $t('users.statuses.pending') }}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div class="pt-2">
-          <Button type="submit" :disabled="isSubmitting || updateMutation.isPending.value">
-            {{
-              isSubmitting || updateMutation.isPending.value
-                ? $t('common.loading')
-                : $t('users.detail.profile.save')
-            }}
-          </Button>
-        </div>
-      </form>
-    </CardContent>
-  </Card>
+  <PanelCard :title="$t('users.detail.profile.title')">
+    <form class="grid max-w-2xl gap-4 sm:grid-cols-2" @submit="onSubmit">
+      <FormField name="name" :label="$t('users.detail.profile.name')" />
+      <FormField name="email" type="email" :label="$t('users.detail.profile.email')" />
+      <ChoiceSelect
+        id="user-role"
+        v-model="role"
+        :label="$t('users.detail.profile.role')"
+        :items="roles"
+      />
+      <ChoiceSelect
+        id="user-status"
+        v-model="status"
+        :label="$t('users.detail.profile.status')"
+        :items="statuses"
+      />
+      <div class="pt-1 sm:col-span-2">
+        <Button type="submit" :disabled="updateMutation.isPending.value">
+          {{ $t(updateMutation.isPending.value ? 'common.loading' : 'users.detail.profile.save') }}
+        </Button>
+      </div>
+    </form>
+  </PanelCard>
 </template>

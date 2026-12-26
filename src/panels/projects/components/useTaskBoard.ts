@@ -1,6 +1,6 @@
 import { formatNumber } from '@/lib/format'
 import { foldText } from '@/lib/search'
-import { shiftDate } from '../projects'
+import { shiftDate } from '@/lib/day'
 import { useProjectsStore } from '../store'
 import { TASK_STATUSES, statusDotClass, totalHours, type Task, type TaskStatus } from '../tasks'
 import { useUndoable } from './useUndoable'

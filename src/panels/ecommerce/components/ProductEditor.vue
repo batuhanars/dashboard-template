@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDecimal } from '@/lib/format'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useField, useForm } from 'vee-validate'
 import { z } from 'zod'
@@ -67,7 +68,7 @@ const onSubmit = handleSubmit((values) =>
         <FormField
           name="price"
           inputmode="decimal"
-          placeholder="0,00"
+          :placeholder="formatDecimal(0, 2)"
           :label="$t('ecommerce.products.priceField')"
         />
         <FormField name="stock" inputmode="numeric" :label="$t('ecommerce.products.stock')" />

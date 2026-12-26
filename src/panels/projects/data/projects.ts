@@ -1,5 +1,6 @@
 import { personAt } from '@/lib/mocks/people'
-import { planPhases, shiftDate, weekOf, type Member, type Project, type Role } from '../projects'
+import { shiftDate, weekOf } from '@/lib/day'
+import { planPhases, type Member, type Project, type Role } from '../projects'
 
 const FIRST_PERSON = 140
 // prettier-ignore

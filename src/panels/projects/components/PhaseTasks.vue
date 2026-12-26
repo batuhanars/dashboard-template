@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ChevronDown, Plus } from 'lucide-vue-next'
 import { formatNumber } from '@/lib/format'
-import { phaseStyle, type Phase } from '../projects'
+import { chartColorClass } from '@/lib/chart-colors'
+import { phaseColor, type Phase } from '../projects'
 import { useProjectsStore } from '../store'
 import { statusDotClass, type Task } from '../tasks'
 import DueDate from './DueDate.vue'
@@ -39,7 +40,7 @@ const toggle = (task: Task) =>
         :aria-controls="listId"
         @click="open = !open"
       >
-        <span class="size-2.5 rounded-full" :class="phaseStyle[phase.id].dot" />
+        <span class="size-2.5 rounded-full" :class="chartColorClass[phaseColor[phase.id]].dot" />
         {{ $t(`projects.phase.${phase.id}`) }}
         <span class="text-muted-foreground text-xs font-medium tabular-nums">
           {{ doneCount }}/{{ tasks.length }}

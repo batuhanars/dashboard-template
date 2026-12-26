@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Trash2 } from 'lucide-vue-next'
 import { decimalText, parseDecimal } from '@/lib/decimal'
+import { formatDecimal } from '@/lib/format'
 import { EXPENSE_CATEGORIES, type ExpenseCategory, type ExpenseDraft } from '../expenses'
 import { useFinanceStore } from '../store'
 
@@ -90,7 +91,7 @@ function submit() {
             id="expense-amount"
             v-model="amountText"
             inputmode="decimal"
-            placeholder="0,00"
+            :placeholder="formatDecimal(0, 2)"
             :aria-invalid="!!errors.amount"
           />
           <p v-if="errors.amount" class="text-destructive text-xs">{{ errors.amount }}</p>

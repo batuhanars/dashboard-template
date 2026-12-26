@@ -1,14 +1,7 @@
 import dayjs from 'dayjs'
 import { createRandom, type Random } from '@/lib/mocks/random'
-import {
-  daysBetween,
-  shiftDate,
-  type Member,
-  type Phase,
-  type PhaseId,
-  type Project,
-  type Role,
-} from '../projects'
+import { daysBetween, shiftDate } from '@/lib/day'
+import { type Member, type Phase, type PhaseId, type Project, type Role } from '../projects'
 import type { Priority, Task, TaskStatus } from '../tasks'
 
 const SEED = 29

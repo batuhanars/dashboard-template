@@ -2,7 +2,8 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { useField, useForm } from 'vee-validate'
 import { z } from 'zod'
 import { decimalText, parseDecimal } from '@/lib/decimal'
-import { PHASES, shiftDate, type PhaseId } from '../projects'
+import { shiftDate } from '@/lib/day'
+import { PHASES, type PhaseId } from '../projects'
 import { useProjectsStore } from '../store'
 import {
   PRIORITIES,
