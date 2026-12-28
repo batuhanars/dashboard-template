@@ -1,6 +1,7 @@
 import { i18n } from '@/lib/i18n'
 
-const THOUSANDS = /^\d{1,3}(\.\d{3})+$/
+// `0.450` binlik değildir: sıfırla başlayan gruplanmaz
+const THOUSANDS = /^[1-9]\d{0,2}(\.\d{3})+$/
 const PLAIN = /^\d{1,9}(\.\d{1,2})?$/
 
 const isTurkish = () => i18n.global.locale.value === 'tr'

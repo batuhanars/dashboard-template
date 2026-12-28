@@ -7,6 +7,7 @@ import { crmPanel } from './crm'
 import { ecommercePanel } from './ecommerce'
 import { educationPanel } from './education'
 import { financePanel } from './finance'
+import { healthPanel } from './health'
 import { projectsPanel } from './projects'
 import { realEstatePanel } from './realestate'
 import { restaurantPanel } from './restaurant'
@@ -17,6 +18,7 @@ export const panels: Panel[] = [
   contentPanel,
   ecommercePanel,
   bookingPanel,
+  healthPanel,
   crmPanel,
   financePanel,
   educationPanel,

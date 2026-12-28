@@ -207,6 +207,7 @@ defineProps<{
   format?: (value: number) => string  // sayı biçimi (Intl)
   deltaPct?: number        // pozitifse yeşil ↑, negatifse kırmızı ↓
   deltaLabel?: string      // örn. "geçen aya göre"
+  lowerIsBetter?: boolean  // düşüşün iyi olduğu değerler (bekleme süresi): renkler ters döner
   icon?: Component         // lucide component
   trend?: number[]         // mini çizgi grafik
 }>()

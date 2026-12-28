@@ -14,7 +14,7 @@ Vitrin kalitesinde, "Use this template" ile çoğaltılmaya hazır Vue 3 admin p
 - **TR/EN i18n** — `vue-i18n` ile her metin çevrilebilir, hard-coded string yok
 - **Auth akışı** — login → korumalı sayfa → logout → redirect (mock dahil)
 - **Showcase sayfaları** — Dashboard KPI + Chart, Users CRUD + Bulk actions, Settings, User Detail
-- **12 panel** — açılışta gelen klasik yönetim paneli (gösterge paneli, kullanıcılar, ayarlar) ve 11 örnek iş paneli: içerik yönetimi, e-ticaret, randevu, satış takibi, finans, eğitim, restoran, kargo, emlak, proje yönetimi, analitik
+- **13 panel** — açılışta gelen klasik yönetim paneli (gösterge paneli, kullanıcılar, ayarlar) ve 12 örnek iş paneli: içerik yönetimi, e-ticaret, randevu, sağlık, satış takibi, finans, eğitim, restoran, kargo, emlak, proje yönetimi, analitik
 - **Bileşenler** — `/components` altında en küçük parçalar: buton, şifre ve sayı kutusu, doğrulama kodu, resim yükleme, kaydırmalı aralık, pencere, sağ tık menüsü, akordeon… Her birinin yanında kodda aranacak adı yazar
 - **UI Kit** — `/ui-kit` altında bileşenlerden kurulan hazır bölümler: grafik, süreç ve akış (Gantt, dönüşüm hunisi, doluluk tablosu), tablo, form, içerik editörü, hazır kart, takvim, Türkiye il haritası, mesajlaşma, gelen kutusu ve Kanban panosu
 - **İpucu** — herhangi bir öğeye `data-tip="Metin"` yazmak yeter; yönü `data-tip-side` ile seçilir
@@ -256,7 +256,7 @@ Görmek istediğiniz grubu açın.
 </details>
 
 <details>
-<summary><b>Paneller</b> (11)</summary>
+<summary><b>Paneller</b> (12)</summary>
 
 **İçerik Yönetimi**
 
@@ -280,6 +280,15 @@ Görmek istediğiniz grubu açın.
 |------|-------|
 | ![Randevu özeti (dark)](docs/panel-booking-dark.webp) | ![Randevu özeti (light)](docs/panel-booking-light.webp) |
 | ![Randevu takvimi (dark)](docs/panel-booking-calendar-dark.webp) | ![Randevu takvimi (light)](docs/panel-booking-calendar-light.webp) |
+
+**Sağlık**
+
+| Dark | Light |
+|------|-------|
+| ![Poliklinik özeti (dark)](docs/panel-health-dark.webp) | ![Poliklinik özeti (light)](docs/panel-health-light.webp) |
+| ![Hasta akışı (dark)](docs/panel-health-flow-dark.webp) | ![Hasta akışı (light)](docs/panel-health-flow-light.webp) |
+| ![Hasta dosyası (dark)](docs/panel-health-patient-dark.webp) | ![Hasta dosyası (light)](docs/panel-health-patient-light.webp) |
+| ![Tahlil sonucu (dark)](docs/panel-health-lab-dark.webp) | ![Tahlil sonucu (light)](docs/panel-health-lab-light.webp) |
 
 **Satış Takibi**
 

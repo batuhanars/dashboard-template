@@ -10,6 +10,8 @@ defineProps<{
   format?: (value: number) => string
   deltaPct?: number
   deltaLabel?: string
+  /** Bekleme süresi gibi azalması iyi olan değerler: düşüş yeşil, artış kırmızı yazılır. */
+  lowerIsBetter?: boolean
   icon?: Component
   trend?: number[]
 }>()
@@ -35,7 +37,9 @@ defineProps<{
     <p v-if="deltaPct !== undefined" class="mt-1.5 flex items-center gap-1.5 text-xs">
       <span
         class="inline-flex shrink-0 items-center gap-0.5 font-semibold tabular-nums"
-        :class="deltaPct >= 0 ? 'text-success' : 'text-destructive'"
+        :class="
+          (lowerIsBetter ? deltaPct <= 0 : deltaPct >= 0) ? 'text-success' : 'text-destructive'
+        "
       >
         <ArrowUpRight v-if="deltaPct >= 0" class="size-3.5" />
         <ArrowDownRight v-else class="size-3.5" />
